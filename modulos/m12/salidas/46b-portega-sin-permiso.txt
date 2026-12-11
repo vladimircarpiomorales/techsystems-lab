@@ -1,0 +1,6 @@
+PS C:\> whoami
+Get-LapsADPassword -Identity CLI -AsPlainText | Format-List ComputerName,Account,Password,Source,DecryptionStatus
+"(nada: portega no puede leer los atributos msLAPS-* de CLI)"
+techsystems\portega
+(nada: portega no puede leer los atributos msLAPS-* de CLI)
+

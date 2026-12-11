@@ -1,0 +1,29 @@
+PS C:\> logman create counter TS-Base -c "\Processor(_Total)\% Processor Time" "\Memory\Available MBytes" "\PhysicalDisk(_Total)\Avg. Disk sec/Transfer" "\Network Interface(*)\Bytes Total/sec" -si 00:00:05 -f bincirc -max 100 -o C:\PerfLogs\TS-Base
+logman start TS-Base
+logman query TS-Base
+The command completed successfully.
+The command completed successfully.
+
+Name:                 TS-Base
+Status:               Running
+Root Path:            C:\PerfLogs\
+Segment:              Off
+Schedules:            On
+Segment Max Size:     100 MB
+Run as:               SYSTEM
+
+Name:                 TS-Base\TS-Base
+Type:                 Counter
+Output Location:      C:\PerfLogs\TS-Base_000001.blg
+Append:               Off
+Circular:             On
+Overwrite:            Off
+Sample Interval:      5 second(s)
+
+Counters:
+  \Processor(_Total)\% Processor Time
+  \Memory\Available MBytes
+  \PhysicalDisk(_Total)\Avg. Disk sec/Transfer
+  \Network Interface(*)\Bytes Total/sec
+
+The command completed successfully.

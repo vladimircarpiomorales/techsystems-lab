@@ -1,0 +1,27 @@
+PS C:\> Get-WinEvent -FilterHashtable @{LogName="Microsoft-Windows-SMBServer/Operational"; Id=1061,1062} -MaxEvents 2 | Format-List TimeCreated,Id,Message
+
+
+TimeCreated : 09/12/2026 0:57:02
+Id          : 1061
+Message     : SMB2 Request Negotiate Dialect Failure
+              
+              Session ID: 0
+              Client Address: 192.168.80.50:50003
+              Client Name:\\192.168.80.50
+              Client Dialects: 
+              Minimum dialect required by server: 0x311
+              Maximum dialect required by server: 0xFFFF
+              
+              Guidance:
+              
+              You should expect this error when servers don't meet the dialects requested by client. Please check the 
+              minimum and maximum dialects set by the client and ensure the server supports the dialects.
+
+TimeCreated : 09/12/2026 0:57:00
+Id          : 1062
+Message     : SMB Dialect Change 
+              
+              MinSmb2Dialect was changed from 0x0 to 0x311.
+
+
+

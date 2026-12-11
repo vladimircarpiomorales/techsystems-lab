@@ -1,0 +1,19 @@
+PS C:\> Set-DhcpServerv4OptionValue -DnsServer 192.168.80.10,192.168.80.11 -DnsDomain techsystems.internal
+Set-DhcpServerv4OptionValue -ScopeId 192.168.80.0 -Router 192.168.80.1
+Get-DhcpServerv4OptionValue | Format-Table OptionId,Name,Value -AutoSize
+Get-DhcpServerv4OptionValue -ScopeId 192.168.80.0 | Format-Table OptionId,Name,Value -AutoSize
+
+OptionId Name            Value                         
+-------- ----            -----                         
+      15 DNS Domain Name {techsystems.internal}        
+       6 DNS Servers     {192.168.80.10, 192.168.80.11}
+
+
+
+OptionId Name   Value         
+-------- ----   -----         
+      51 Lease  {28800}       
+       3 Router {192.168.80.1}
+
+
+

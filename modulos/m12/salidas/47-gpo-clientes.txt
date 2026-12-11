@@ -1,0 +1,22 @@
+PS C:\> $g = New-GPO -Name "TS-LAPS-Clientes" -Comment "LAPS en clientes: cuenta propia TSAdmin, passphrase, descifra GG-Soporte, acciones tras usarla"
+$k = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS"
+@{AutomaticAccountManagementEnabled=1; AutomaticAccountManagementTarget=1; AutomaticAccountManagementEnableAccount=1; PasswordComplexity=6; PassphraseLength=4; PostAuthenticationResetDelay=1; PostAuthenticationActions=3}.GetEnumerator() | ForEach-Object { Set-GPRegistryValue -Guid $g.Id -Key $k -ValueName $_.Key -Type DWord -Value $_.Value | Out-Null }
+Set-GPRegistryValue -Guid $g.Id -Key $k -ValueName AutomaticAccountManagementNameOrPrefix -Type String -Value "TSAdmin" | Out-Null
+Set-GPRegistryValue -Guid $g.Id -Key $k -ValueName ADPasswordEncryptionPrincipal -Type String -Value "TECHSYSTEMS\GG-Soporte" | Out-Null
+New-GPLink -Guid $g.Id -Target "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Order 1 | Out-Null
+Get-GPRegistryValue -Guid $g.Id -Key $k | Sort-Object ValueName | Format-Table ValueName,Type,Value -AutoSize
+
+ValueName                                 Type Value                 
+---------                                 ---- -----                 
+ADPasswordEncryptionPrincipal           String TECHSYSTEMS\GG-Soporte
+AutomaticAccountManagementEnableAccount  DWord 1                     
+AutomaticAccountManagementEnabled        DWord 1                     
+AutomaticAccountManagementNameOrPrefix  String TSAdmin               
+AutomaticAccountManagementTarget         DWord 1                     
+PassphraseLength                         DWord 4                     
+PasswordComplexity                       DWord 6                     
+PostAuthenticationActions                DWord 3                     
+PostAuthenticationResetDelay             DWord 1                     
+
+
+

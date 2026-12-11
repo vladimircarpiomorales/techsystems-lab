@@ -1,0 +1,8 @@
+PS C:\> Clear-DnsClientCache; Resolve-DnsName www.debian.org -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+
+Name           Type IPAddress             
+----           ---- ---------             
+www.debian.org AAAA 2001:67c:2564:a119::77
+www.debian.org    A 130.89.148.77         
+
+

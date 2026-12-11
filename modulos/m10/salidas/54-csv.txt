@@ -1,0 +1,33 @@
+PS C:\> Add-ClusterSharedVolume -Name VMs | Format-Table Name,State,OwnerNode -AutoSize
+Rename-Item C:\ClusterStorage\Volume1 VMs
+Get-ClusterSharedVolume | Format-List Name,State,@{n="Ruta";e={$_.SharedVolumeInfo.FriendlyVolumeName}}
+"--- desde SRV2:"; Invoke-Command SRV2 { Get-ChildItem C:\ClusterStorage | Format-Table Name,Attributes -AutoSize }
+Get-Volume -FileSystemLabel VMs | Format-Table FileSystemLabel,FileSystem,FileSystemType -AutoSize
+
+Name  State OwnerNode
+----  ----- ---------
+VMs  Online SRV2     
+
+
+
+
+Name  : VMs
+State : Online
+Ruta  : C:\ClusterStorage\VMs
+
+
+
+--- desde SRV2:
+
+Name              Attributes
+----              ----------
+VMs  Directory, ReparsePoint
+
+
+
+FileSystemLabel FileSystem FileSystemType
+--------------- ---------- --------------
+VMs             CSVFS      CSVFS_NTFS    
+
+
+

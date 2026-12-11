@@ -1,0 +1,69 @@
+PS C:\> "--- convertir un disco conectado:"; Convert-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx -DestinationPath C:\Hyper-V\Discos\datos-convertido.vhdx -VHDType Fixed
+"--- borrar los ficheros dentro de WEB01:"; Invoke-Command -VMName WEB01 -Credential $g { Remove-Item E:\*.bin }
+Get-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx | Format-Table @{n="FileSizeMB";e={[int]($_.FileSize/1MB)}} -AutoSize
+"--- TRIM desde dentro (Optimize-Volume -ReTrim):"; Invoke-Command -VMName WEB01 -Credential $g { Optimize-Volume -DriveLetter E -ReTrim -Verbose 4>&1 | Select-Object -Last 3; Write-VolumeCache E }
+Start-Sleep 10
+Get-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx | Format-Table @{n="FileSizeMB";e={[int]($_.FileSize/1MB)}} -AutoSize
+Remove-VMHardDiskDrive -VMName WEB01 -ControllerType SCSI -ControllerNumber 0 -ControllerLocation 1
+"--- antes de compactar:"; Get-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx | Format-Table @{n="FileSizeMB";e={[int]($_.FileSize/1MB)}} -AutoSize
+Mount-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx -ReadOnly; Optimize-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx -Mode Full; Dismount-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx
+"--- después de Optimize-VHD -Mode Full:"; Get-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx | Format-Table @{n="FileSizeMB";e={[int]($_.FileSize/1MB)}} -AutoSize
+Convert-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx -DestinationPath C:\Hyper-V\Discos\datos-convertido.vhdx -VHDType Fixed
+Get-VHD C:\Hyper-V\Discos\datos-convertido.vhdx | Format-Table Path,VhdType,@{n="FileSizeMB";e={[int]($_.FileSize/1MB)}} -AutoSize
+Test-VHD C:\Hyper-V\Discos\datos-convertido.vhdx
+"--- de VHDX a VHD (formato antiguo):"; Convert-VHD C:\Hyper-V\Discos\datos-fijo.vhdx -DestinationPath C:\Hyper-V\Discos\datos-viejo.vhd
+Get-VHD C:\Hyper-V\Discos\datos-viejo.vhd | Format-Table VhdFormat,VhdType,@{n="SizeMB";e={$_.Size/1MB}} -AutoSize
+--- convertir un disco conectado:
+--- borrar los ficheros dentro de WEB01:
+
+FileSizeMB
+----------
+       708
+
+
+--- TRIM desde dentro (Optimize-Volume -ReTrim):
+
+FileSizeMB
+----------
+       708
+
+
+--- antes de compactar:
+
+FileSizeMB
+----------
+       644
+
+
+--- después de Optimize-VHD -Mode Full:
+
+FileSizeMB
+----------
+       292
+
+
+
+Path                                    VhdType FileSizeMB
+----                                    ------- ----------
+C:\Hyper-V\Discos\datos-convertido.vhdx   Fixed       2052
+
+
+True
+--- de VHDX a VHD (formato antiguo):
+
+VhdFormat VhdType SizeMB
+--------- ------- ------
+      VHD   Fixed   2048
+
+
+Convert-VHD : Failed to convert the virtual disk.
+The system failed to convert 'C:\Hyper-V\Discos\datos-dinamico.vhdx'.
+Failed to convert the virtual disk.
+The system failed to convert 'C:\Hyper-V\Discos\datos-dinamico.vhdx': The process cannot access the file because it is 
+being used by another process. (0x80070020).
+At line:1 char:509
++ ... onectado:"; Convert-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx -Destin ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceBusy: (:) [Convert-VHD], VirtualizationException
+    + FullyQualifiedErrorId : ObjectInUse,Microsoft.Vhd.PowerShell.Cmdlets.ConvertVhd
+ 

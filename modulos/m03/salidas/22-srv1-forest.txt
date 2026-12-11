@@ -1,0 +1,11 @@
+PS C:\> Get-ADForest | Format-List Name,ForestMode,RootDomain,Domains,GlobalCatalogs
+
+
+Name           : datacorp.internal
+ForestMode     : Windows2025Forest
+RootDomain     : datacorp.internal
+Domains        : {datacorp.internal}
+GlobalCatalogs : {SRV1.datacorp.internal}
+
+
+

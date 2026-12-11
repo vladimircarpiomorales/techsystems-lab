@@ -1,0 +1,27 @@
+PS C:\> Get-SmbServerConfiguration | Format-List EnableSMB1Protocol,EnableSMB2Protocol,Smb2DialectMin,Smb2DialectMax,RequireSecuritySignature,EnableSecuritySignature,EncryptData,RejectUnencryptedAccess,InvalidAuthenticationDelayTimeInMs,EnableSMBQUIC,DisableCompression,AuditSmb1Access
+Get-WindowsFeature FS-SMB1* | Format-Table Name,InstallState -AutoSize
+
+
+EnableSMB1Protocol                 : False
+EnableSMB2Protocol                 : True
+Smb2DialectMin                     : 0
+Smb2DialectMax                     : 65535
+RequireSecuritySignature           : False
+EnableSecuritySignature            : False
+EncryptData                        : False
+RejectUnencryptedAccess            : True
+InvalidAuthenticationDelayTimeInMs : 2000
+EnableSMBQUIC                      : True
+DisableCompression                 : False
+AuditSmb1Access                    : False
+
+
+
+
+Name           InstallState
+----           ------------
+FS-SMB1           Available
+FS-SMB1-CLIENT    Available
+FS-SMB1-SERVER    Available
+
+

@@ -1,0 +1,25 @@
+PS C:\> Get-VM WEB01 | Format-List Name,CheckpointType,AutomaticCheckpointsEnabled,SnapshotFileLocation
+Checkpoint-VM WEB01 -SnapshotName "antes-de-cambio"
+Get-VMSnapshot WEB01 | Format-Table VMName,Name,SnapshotType,IsAutomaticCheckpoint,CreationTime -AutoSize
+Get-VMHardDiskDrive WEB01 | Format-Table ControllerType,Path -AutoSize
+
+
+Name                        : WEB01
+CheckpointType              : Production
+AutomaticCheckpointsEnabled : False
+SnapshotFileLocation        : C:\Hyper-V\VMs
+
+
+
+
+VMName Name            SnapshotType IsAutomaticCheckpoint CreationTime       
+------ ----            ------------ --------------------- ------------       
+WEB01  antes-de-cambio     Standard                 False 08/12/2026 19:04:04
+
+
+
+ControllerType Path                                                              
+-------------- ----                                                              
+          SCSI C:\Hyper-V\Discos\WEB01_65105DB1-BCF6-41D6-BF43-E75CB80ADF00.avhdx
+
+

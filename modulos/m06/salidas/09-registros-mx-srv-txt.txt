@@ -1,0 +1,26 @@
+PS C:\> Add-DnsServerResourceRecordA -ZoneName techsystems.internal -Name correo -IPv4Address 192.168.80.22
+Add-DnsServerResourceRecordMX -ZoneName techsystems.internal -Name "." -MailExchange correo.techsystems.internal -Preference 10
+Add-DnsServerResourceRecord -ZoneName techsystems.internal -Srv -Name _intranet._tcp -DomainName intranet.techsystems.internal -Priority 0 -Weight 100 -Port 443
+Add-DnsServerResourceRecord -ZoneName techsystems.internal -Txt -Name "." -DescriptiveText "v=spf1 mx -all"
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -RRType Mx | Format-Table HostName,RecordType,@{n="Datos";e={"$($_.RecordData.Preference) $($_.RecordData.MailExchange)"}} -AutoSize
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -Name _intranet._tcp -RRType Srv | Format-Table HostName,RecordType,@{n="Datos";e={"$($_.RecordData.Priority) $($_.RecordData.Weight) $($_.RecordData.Port) $($_.RecordData.DomainName)"}} -AutoSize
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -RRType Txt | Format-Table HostName,RecordType,@{n="Datos";e={$_.RecordData.DescriptiveText}} -AutoSize
+
+HostName RecordType Datos                          
+-------- ---------- -----                          
+@        MX         10 correo.techsystems.internal.
+
+
+
+HostName       RecordType Datos                                   
+--------       ---------- -----                                   
+_intranet._tcp SRV        0 100 443 intranet.techsystems.internal.
+
+
+
+HostName RecordType Datos         
+-------- ---------- -----         
+@        TXT        v=spf1 mx -all
+
+
+

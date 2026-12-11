@@ -1,0 +1,26 @@
+PS C:\> Invoke-InsightsCapability -Name "CPU capacity forecasting" -Confirm:$false
+Start-Sleep 20
+Get-InsightsCapabilityResult -Name "CPU capacity forecasting" | Format-List
+Get-InsightsCapabilitySchedule -Name "CPU capacity forecasting" | Format-List
+
+
+Name              : CPU capacity forecasting
+Status            : None
+StatusDescription : Check back again later -  we don’t have enough recent data to make predictions.
+LastRun           : 09/12/2026 15:18:11
+Output            : C:\ProgramData\Microsoft\Windows\SystemInsights\CPU capacity forecasting_134412994916853329.json
+
+
+
+
+
+Name         : CPU capacity forecasting
+Enabled      : True
+ScheduleType : Daily
+Interval     : 
+DaysOfWeek   : Everyday
+NextRunTime  : 10/12/2026 3:00:00
+State        : Enabled
+
+
+

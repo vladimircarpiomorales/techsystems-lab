@@ -1,0 +1,26 @@
+PS C:\> Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue
+Test-NetConnection srv1.techsystems.internal -Port 445 -WarningAction SilentlyContinue | Format-List RemoteAddress,RemotePort,TcpTestSucceeded
+$t = Get-Date; net use \\srv1.techsystems.internal\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd; Start-Sleep 2
+Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-SMBClient/Connectivity'; StartTime=$t} | Where-Object Message -match 'srv1' | Sort-Object TimeCreated,RecordId | Format-Table Id,@{n='Evento';e={($_.Message -split "`n" | Select-String '^[A-Z]|Error:|Server address|Server socket|Connection type')[0..2] -join ' | '}} -Wrap
+net use * /delete /y 2>&1 | Out-Null
+
+
+RemoteAddress    : 192.168.80.21
+RemotePort       : 445
+TcpTestSucceeded : False
+
+
+
+The command completed successfully.
+
+
+   Id Evento                                                                                                                                                                    
+   -- ------                                                                                                                                                                    
+30827 Could not find a certificate mapping that matches the server name.  | Connection type: Quic | Server name: srv1.techsystems.internal.                                     
+30832 The SMB connection was successfully established. | Server name: srv1.techsystems.internal | Server socket address: 192.168.80.21:443                                      
+30830 The SMB redirector selected the connection initiated with the following parameters: | Server name: srv1.techsystems.internal | Server socket address: 192.168.80.21:443   
+30803 Failed to establish a network connection. | Error: The I/O request was canceled. | Server name: srv1.techsystems.internal                                                 
+30833 The initial connection to the share was established. | Share name: \srv1.techsystems.internal\Departamentos | Server address: 192.168.80.21:443                           
+
+
+

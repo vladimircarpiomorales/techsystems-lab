@@ -1,0 +1,8 @@
+PS C:\> Select-String -Path "C:\Windows\SYSVOL\domain\Policies\{31B2F340-016D-11D2-945F-00C04FB984F9}\MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf" -Pattern "Max|TicketValidate" | ForEach-Object Line
+MaximumPasswordAge = 42
+MaxTicketAge = 10
+MaxRenewAge = 7
+MaxServiceAge = 600
+MaxClockSkew = 5
+TicketValidateClient = 1
+

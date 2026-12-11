@@ -1,0 +1,15 @@
+PS C:\> dcdiag /q
+         There are warning or error events within the last 24 hours after the
+         SYSVOL has been shared.  Failing SYSVOL replication problems may cause
+         Group Policy problems. 
+         ......................... DC2 failed test DFSREvent
+         An error event occurred.  EventID: 0xC0001B6F
+            Time Generated: 12/08/2026   08:54:14
+            Event String:
+            The netprofm service terminated with the following error: 
+         An error event occurred.  EventID: 0xC0000007
+            Time Generated: 12/08/2026   09:16:44
+            Event String:
+            The Security Account Manager failed a KDC request in an unexpected way. The error is in the data field. The account name was  and lookup type 0x108.
+         ......................... DC2 failed test SystemLog
+exit=0

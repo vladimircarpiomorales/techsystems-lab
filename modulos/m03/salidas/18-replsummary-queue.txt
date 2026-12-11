@@ -1,0 +1,21 @@
+PS C:\> repadmin /replsummary; repadmin /queue DC1
+Replication Summary Start Time: 2026-12-08 09:45:16
+
+Beginning data collection for replication summary, this may take awhile:
+  ......
+
+
+Source DSA          largest delta    fails/total %%   error
+ DC1                       01m:07s    0 /   5    0  
+ DC2                          :59s    0 /   5    0  
+
+
+Destination DSA     largest delta    fails/total %%   error
+ DC1                          :59s    0 /   5    0  
+ DC2                       01m:07s    0 /   5    0  
+
+
+Experienced the following operational errors trying to retrieve replication information:
+          58 - RODC1.techsystems.internal
+Queue contains 0 items.
+

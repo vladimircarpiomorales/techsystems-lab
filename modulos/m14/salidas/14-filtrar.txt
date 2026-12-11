@@ -1,0 +1,41 @@
+PS C:\> Get-WinEvent -FilterHashtable @{LogName="System"; Level=1,2; StartTime=(Get-Date).AddDays(-1)} -MaxEvents 8 | Format-Table TimeCreated,Id,ProviderName,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -AutoSize | Out-String -Width 220
+"--- lo mismo con XPath (lo que guarda una custom view):"
+Get-WinEvent -LogName System -FilterXPath "*[System[(Level=1 or Level=2) and TimeCreated[timediff(@SystemTime) <= 86400000]]]" -MaxEvents 3 | Format-Table TimeCreated,Id,ProviderName -AutoSize
+"--- arranques y apagados (6005/6006/6008/1074):"
+Get-WinEvent -FilterHashtable @{LogName="System"; Id=6005,6006,6008,1074} -MaxEvents 6 | Format-Table TimeCreated,Id,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -AutoSize | Out-String -Width 220
+
+TimeCreated         Id ProviderName Mensaje                                                                                     
+-----------         -- ------------ -------                                                                                     
+09/12/2026 14:22:06 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+09/12/2026 14:22:06 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+09/12/2026 14:22:06 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+09/12/2026 13:52:21 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+09/12/2026 13:52:21 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+09/12/2026 13:52:21 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+09/12/2026 13:52:21 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+09/12/2026 13:52:20 24 iScsiPrt     Target sent an iSCSI PDU with an invalid opcode. Dump data contains the entire iSCSI header.
+
+
+
+--- lo mismo con XPath (lo que guarda una custom view):
+
+TimeCreated         Id ProviderName
+-----------         -- ------------
+09/12/2026 14:22:06 24 iScsiPrt    
+09/12/2026 14:22:06 24 iScsiPrt    
+09/12/2026 14:22:06 24 iScsiPrt    
+
+
+--- arranques y apagados (6005/6006/6008/1074):
+
+TimeCreated           Id Mensaje                                                                                                                                                              
+-----------           -- -------                                                                                                                                                              
+09/12/2026 13:51:10 6005 The Event log service was started.                                                                                                                                   
+09/12/2026 13:49:06 6006 The Event log service was stopped.                                                                                                                                   
+09/12/2026 13:47:55 1074 The process wininit.exe (127.0.0.1) has initiated the power off of computer SRV1 on behalf of user NT AUTHORITY\SYSTEM for the following reason: Legacy API shutdo...
+09/12/2026 12:57:50 6005 The Event log service was started.                                                                                                                                   
+09/12/2026 12:26:38 6006 The Event log service was stopped.                                                                                                                                   
+09/12/2026 12:25:29 1074 The process wininit.exe (127.0.0.1) has initiated the power off of computer SRV1 on behalf of user NT AUTHORITY\SYSTEM for the following reason: Legacy API shutdo...
+
+
+

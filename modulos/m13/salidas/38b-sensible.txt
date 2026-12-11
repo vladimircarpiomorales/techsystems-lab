@@ -1,0 +1,14 @@
+PS C:\> Set-ADUser Administrator -AccountNotDelegated $true; klist purge | Out-Null
+Invoke-Command -ComputerName SRV1 { "en SRV1 como $(whoami)"; Get-ChildItem \\DC2\SYSVOL -ErrorAction Stop | Select-Object -ExpandProperty Name } 2>&1 | Out-String
+Set-ADUser Administrator -AccountNotDelegated $false; "Administrator vuelve a ser delegable"
+en SRV1 como techsystems\administrator
+Access is denied
+    + CategoryInfo          : PermissionDenied: (\\DC2\SYSVOL:String) [Get-ChildItem], Unauthoriz 
+   edAccessException
+    + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.Get 
+   ChildItemCommand
+    + PSComputerName        : SRV1
+ 
+
+Administrator vuelve a ser delegable
+

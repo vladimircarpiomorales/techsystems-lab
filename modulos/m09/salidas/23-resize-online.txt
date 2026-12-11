@@ -1,0 +1,26 @@
+PS C:\> Get-VMHardDiskDrive WEB01 | Format-Table VMName,ControllerType,ControllerNumber,ControllerLocation,Path -AutoSize
+Resize-VHD C:\Hyper-V\Discos\WEB01.vhdx -SizeBytes 50GB
+Get-VHD C:\Hyper-V\Discos\WEB01.vhdx | Format-Table VhdType,@{n="SizeGB";e={$_.Size/1GB}} -AutoSize
+Invoke-Command -VMName WEB01 -Credential $g {
+  Update-HostStorageCache
+  $max = (Get-PartitionSupportedSize -DriveLetter C).SizeMax
+  Resize-Partition -DriveLetter C -Size $max
+  Get-Volume C | Format-Table DriveLetter,@{n="SizeGB";e={[math]::Round($_.Size/1GB,1)}} -AutoSize }
+
+VMName ControllerType ControllerNumber ControllerLocation Path                        
+------ -------------- ---------------- ------------------ ----                        
+WEB01            SCSI                0                  0 C:\Hyper-V\Discos\WEB01.vhdx
+
+
+
+     VhdType SizeGB
+     ------- ------
+Differencing     50
+
+
+
+DriveLetter SizeGB
+----------- ------
+          C   49.9
+
+

@@ -1,0 +1,4 @@
+PS C:\> net use \\SRV1\IPC$ /user:TECHSYSTEMS\portega Pa55w.rd 2>&1 | Select-String "error|successfully" | ForEach-Object Line
+net use * /delete /y 2>&1 | Out-Null
+The command completed successfully.
+

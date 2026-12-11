@@ -1,0 +1,22 @@
+PS C:\> Get-WinEvent Microsoft-Windows-NTLM/Operational -MaxEvents 1 | Format-List TimeCreated,Id,Message
+Set-ItemProperty HKLM:\System\CurrentControlSet\Control\Lsa\MSV1_0 -Name RestrictReceivingNTLMTraffic -Value 0 -Type DWord; "SRV1 vuelve a aceptar NTLM (sigue auditando)"
+
+
+TimeCreated : 09/12/2026 13:46:28
+Id          : 4002
+Message     : NTLM server blocked: Incoming NTLM traffic to servers that is blocked
+              Calling process PID: 4
+              Calling process name: -
+              Calling process LUID: 0x3E7
+              Calling process user identity: SRV1$
+              Calling process domain identity: TECHSYSTEMS
+              Mechanism OID: 1.3.6.1.4.1.311.2.2.10
+              
+              NTLM authentication requests to this server have been blocked.
+              
+              If you want this server to allow NTLM authentication, set the security policy Network Security: Restrict 
+              NTLM: Incoming NTLM Traffic to Allow all.
+
+
+
+SRV1 vuelve a aceptar NTLM (sigue auditando)

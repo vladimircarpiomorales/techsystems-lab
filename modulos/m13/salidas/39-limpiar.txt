@@ -1,0 +1,10 @@
+PS C:\> Set-ADComputer SRV1 -Clear msDS-AllowedToDelegateTo
+Get-ADComputer SRV1 -Properties msDS-AllowedToDelegateTo | Format-List Name,msDS-AllowedToDelegateTo
+
+
+Name                     : SRV1
+msDS-AllowedToDelegateTo : {}
+
+
+
+

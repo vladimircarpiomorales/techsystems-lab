@@ -1,0 +1,10 @@
+PS C:\> net use \\srv1\Contabilidad /user:TECHSYSTEMS\lromero Pa55w.rd | Out-Null; Get-ChildItem \\srv1\Contabilidad | Out-Null
+Get-SmbConnection | Format-Table ServerName,ShareName,Credential,Dialect,Signed,Encrypted -AutoSize
+net use * /delete /y 2>&1 | Out-Null
+
+ServerName ShareName    Credential          Dialect Signed Encrypted
+---------- ---------    ----------          ------- ------ ---------
+srv1       Contabilidad TECHSYSTEMS\lromero 3.1.1     True     False
+
+
+

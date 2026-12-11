@@ -1,0 +1,42 @@
+PS C:\> ntdsutil "activate instance ntds" "authoritative restore" "restore subtree OU=Proyectos,OU=TechSystems,DC=techsystems,DC=internal" quit quit
+"--- ficheros para los backlinks:"; Get-ChildItem C:\Windows\System32\ar_*, C:\Users\Public\ar_* -EA SilentlyContinue | Format-Table Name,Length -AutoSize
+C:\WINDOWS\system32\ntdsutil.exe: activate instance ntds
+Active instance set to "ntds".
+C:\WINDOWS\system32\ntdsutil.exe: authoritative restore
+authoritative restore: restore subtree OU=Proyectos,OU=TechSystems,DC=techsystems,DC=internal
+
+Opening DIT database... Done.
+
+The current time is 12-09-26 17:37.23.
+Most recent database update occured at 12-09-26 15:56.19.
+Increasing attribute version numbers by 100000.
+
+Counting records that need updating...
+Records found: 00000000000000000004
+Done.
+
+
+Found 4 records to update.
+
+Updating records...
+Records remaining: 000000000400000000000000000000
+Done.
+
+
+Successfully updated 4 records.
+
+The following text file with a list of authoritatively restored objects has been created in the current working directory:
+	ar_20261209-173723_objects.txt
+None of the specified objects have back-links in this domain. No link restore file has been created.
+authoritative restore: quit
+C:\WINDOWS\system32\ntdsutil.exe: quit
+--- ficheros para los backlinks:
+
+Name                           Length
+----                           ------
+ar_20261209-173723_objects.txt    814
+
+
+
+Authoritative Restore completed successfully.
+

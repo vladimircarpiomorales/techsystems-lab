@@ -1,0 +1,22 @@
+PS C:\> repadmin /syncall DC2 /Aed | Select-Object -Last 1
+Start-Sleep 190
+Get-DnsServerZoneScope -ZoneName techsystems.internal | Format-Table ZoneScope -AutoSize
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -ZoneScope Puestos -EA SilentlyContinue | Format-Table HostName,RecordType,@{n="IP";e={$_.RecordData.IPv4Address}} -AutoSize
+
+
+ZoneScope           
+---------           
+techsystems.internal
+Puestos             
+
+
+
+HostName RecordType IP           
+-------- ---------- --           
+@        NS                      
+@        NS                      
+@        SOA                     
+intranet A          192.168.80.22
+
+
+

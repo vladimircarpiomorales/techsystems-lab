@@ -1,0 +1,20 @@
+PS C:\> Add-DnsServerZoneScope -ZoneName techsystems.internal -Name Puestos
+Get-DnsServerZoneScope -ZoneName techsystems.internal | Format-Table ZoneScope,FileName -AutoSize
+Add-DnsServerResourceRecordA -ZoneName techsystems.internal -ZoneScope Puestos -Name intranet -IPv4Address 192.168.80.22
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -ZoneScope Puestos | Format-Table HostName,RecordType,@{n="IP";e={$_.RecordData.IPv4Address}} -AutoSize
+
+ZoneScope            FileName
+---------            --------
+techsystems.internal         
+Puestos                      
+
+
+
+HostName RecordType IP           
+-------- ---------- --           
+@        NS                      
+@        SOA                     
+intranet A          192.168.80.22
+
+
+

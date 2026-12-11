@@ -1,0 +1,44 @@
+PS C:\> Add-Content C:\Windows\System32\drivers\etc\hosts "`r`n192.168.80.99`tsrv2.techsystems.internal"
+Clear-DnsClientCache
+"--- el usuario dice: no puedo entrar en SRV2"; Test-NetConnection srv2.techsystems.internal -Port 445 -WarningAction SilentlyContinue | Format-List RemoteAddress,TcpTestSucceeded
+"--- Resolve-DnsName normal:"; Resolve-DnsName srv2.techsystems.internal | Format-Table Name,IPAddress,Section -AutoSize
+"--- solo DNS:"; Resolve-DnsName srv2.techsystems.internal -DnsOnly | Format-Table Name,IPAddress -AutoSize
+"--- la caché lo delata (Section Answer, Data .99, sin consultar DNS):"; Get-DnsClientCache srv2.techsystems.internal | Format-Table Entry,Data,TimeToLive,Section -AutoSize
+"--- culpable:"; Select-String srv2 C:\Windows\System32\drivers\etc\hosts | % Line
+(Get-Content C:\Windows\System32\drivers\etc\hosts) | ? { $_ -notmatch "srv2" } | Set-Content C:\Windows\System32\drivers\etc\hosts
+Clear-DnsClientCache; "--- arreglado:"; (Resolve-DnsName srv2.techsystems.internal).IPAddress
+--- el usuario dice: no puedo entrar en SRV2
+
+
+RemoteAddress    : 192.168.80.99
+TcpTestSucceeded : False
+
+
+
+--- Resolve-DnsName normal:
+
+Name                      IPAddress     Section
+----                      ---------     -------
+srv2.techsystems.internal 192.168.80.99  Answer
+
+
+--- solo DNS:
+
+Name                      IPAddress    
+----                      ---------    
+srv2.techsystems.internal 192.168.80.22
+
+
+--- la caché lo delata (Section Answer, Data .99, sin consultar DNS):
+
+Entry                     Data          TimeToLive Section
+-----                     ----          ---------- -------
+srv2.techsystems.internal ::                598068       1
+srv2.techsystems.internal 192.168.80.99     598068       1
+
+
+--- culpable:
+192.168.80.99	srv2.techsystems.internal
+--- arreglado:
+192.168.80.22
+

@@ -1,0 +1,25 @@
+PS C:\> New-VM -Name VMHA01 -Generation 2 -MemoryStartupBytes 512MB -Path C:\ClusterStorage\VMs -NewVHDPath C:\ClusterStorage\VMs\VMHA01\VMHA01.vhdx -NewVHDSizeBytes 1GB | Out-Null
+Start-VM VMHA01
+Add-ClusterVirtualMachineRole -VMName VMHA01 | Format-Table Name,OwnerNode,State -AutoSize
+Get-ClusterGroup VMHA01 | Get-ClusterResource | Format-Table Name,ResourceType,State -AutoSize
+Get-VM VMHA01 | Format-Table Name,State,Path,Uptime -AutoSize
+
+Name   OwnerNode  State
+----   ---------  -----
+VMHA01 SRV1      Online
+
+
+
+Name                                 ResourceType                   State
+----                                 ------------                   -----
+Virtual Machine Configuration VMHA01 Virtual Machine Configuration Online
+Virtual Machine VMHA01               Virtual Machine               Online
+
+
+
+Name     State Path                         Uptime          
+----     ----- ----                         ------          
+VMHA01 Running C:\ClusterStorage\VMs\VMHA01 00:00:09.2020000
+
+
+

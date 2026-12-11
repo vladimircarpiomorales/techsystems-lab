@@ -1,0 +1,3 @@
+PS C:\> Disable-WSManCredSSP -Role Client; Get-WSManCredSSP
+The machine is not configured to allow delegating fresh credentials. 
+This computer is not configured to receive credentials from a remote client computer.

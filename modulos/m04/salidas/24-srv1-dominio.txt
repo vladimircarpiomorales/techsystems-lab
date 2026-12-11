@@ -1,0 +1,10 @@
+PS C:\> Get-CimInstance Win32_ComputerSystem | Format-List Name,Domain,PartOfDomain; Test-ComputerSecureChannel -Verbose 4>&1
+
+
+Name         : SRV1
+Domain       : techsystems.internal
+PartOfDomain : True
+
+
+
+True

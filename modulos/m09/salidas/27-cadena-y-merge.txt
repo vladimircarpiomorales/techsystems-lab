@@ -1,0 +1,25 @@
+PS C:\> Copy-Item C:\Hyper-V\Base\ws2025-core.vhdx C:\Hyper-V\Discos\base-copia.vhdx; Set-ItemProperty C:\Hyper-V\Discos\base-copia.vhdx IsReadOnly $false
+New-VHD C:\Hyper-V\Discos\hijo.vhdx -ParentPath C:\Hyper-V\Discos\base-copia.vhdx -Differencing | Out-Null
+Get-VHD C:\Hyper-V\Discos\hijo.vhdx | Format-List Path,VhdType,ParentPath
+Merge-VHD -Path C:\Hyper-V\Discos\hijo.vhdx -DestinationPath C:\Hyper-V\Discos\base-copia.vhdx
+"--- después de Merge-VHD:"; Test-Path C:\Hyper-V\Discos\hijo.vhdx
+Get-VHD C:\Hyper-V\Discos\base-copia.vhdx | Format-List Path,VhdType,ParentPath
+Remove-Item C:\Hyper-V\Discos\base-copia.vhdx,C:\Hyper-V\Discos\datos-*.vhd*
+
+
+Path       : C:\Hyper-V\Discos\hijo.vhdx
+VhdType    : Differencing
+ParentPath : C:\Hyper-V\Discos\base-copia.vhdx
+
+
+
+--- después de Merge-VHD:
+False
+
+
+Path       : C:\Hyper-V\Discos\base-copia.vhdx
+VhdType    : Dynamic
+ParentPath : 
+
+
+

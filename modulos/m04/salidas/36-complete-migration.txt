@@ -1,0 +1,20 @@
+PS C:\> $s = (Get-ADUser svc-informes).DistinguishedName
+Complete-ADServiceAccountMigration -Identity dmsa-informes -SupersededAccount $s -Credential $c
+Get-ADServiceAccount dmsa-informes -Properties msDS-DelegatedMSAState,ServicePrincipalNames | Format-List Name,msDS-DelegatedMSAState,ServicePrincipalNames
+Get-ADUser svc-informes -Properties msDS-SupersededServiceAccountState,Enabled | Format-List Name,Enabled,msDS-SupersededServiceAccountState
+
+
+Name                   : dmsa-informes
+msDS-DelegatedMSAState : 2
+ServicePrincipalNames  : {HTTP/informes.techsystems.internal}
+
+
+
+
+
+Name                               : svc-informes
+Enabled                            : False
+msDS-SupersededServiceAccountState : 2
+
+
+

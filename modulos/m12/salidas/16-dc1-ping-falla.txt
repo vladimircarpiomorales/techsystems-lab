@@ -1,0 +1,16 @@
+PS C:\> Test-Connection CLI -Count 2 -ErrorAction Continue | Format-Table Address,ResponseTime -AutoSize
+Test-Connection : Testing connection to computer 'CLI' failed: Error due to lack of resources
+At line:1 char:94
++ ... tinue'; & { Test-Connection CLI -Count 2 -ErrorAction Continue | Form ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (CLI:String) [Test-Connection], PingException
+    + FullyQualifiedErrorId : TestConnectionException,Microsoft.PowerShell.Commands.TestConnectionCommand
+ 
+Test-Connection : Testing connection to computer 'CLI' failed: Error due to lack of resources
+At line:1 char:94
++ ... tinue'; & { Test-Connection CLI -Count 2 -ErrorAction Continue | Form ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (CLI:String) [Test-Connection], PingException
+    + FullyQualifiedErrorId : TestConnectionException,Microsoft.PowerShell.Commands.TestConnectionCommand
+ 
+

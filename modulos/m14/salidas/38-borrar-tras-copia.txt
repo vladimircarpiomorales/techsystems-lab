@@ -1,0 +1,8 @@
+PS C:\> $base = "OU=TechSystems,DC=techsystems,DC=internal"
+"--- la copia de DC2 es de antes; ahora alguien borra la OU Proyectos (sin protección) con sus usuarios:"
+Remove-ADOrganizationalUnit "OU=Proyectos,$base" -Recursive -Confirm:$false
+repadmin /syncall DC1 /AdeP | Select -Last 1
+"--- en DC2:"; Get-ADOrganizationalUnit -LDAPFilter "(ou=Proyectos)" -Server DC2 | Measure-Object | % Count
+--- la copia de DC2 es de antes; ahora alguien borra la OU Proyectos (sin protección) con sus usuarios:
+--- en DC2:
+0

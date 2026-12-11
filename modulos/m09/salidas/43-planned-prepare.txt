@@ -1,0 +1,9 @@
+PS C:\> Stop-VM WEB01
+Start-VMFailover -VMName WEB01 -Prepare -Confirm:$false
+Get-VMReplication WEB01 | Format-Table VMName,State,Mode -AutoSize
+
+VMName               State    Mode
+------               -----    ----
+WEB01  PreparedForFailover Primary
+
+

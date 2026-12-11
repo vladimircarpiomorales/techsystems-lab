@@ -1,0 +1,89 @@
+PS C:\> nslookup -type=soa techsystems.internal 2>&1
+nslookup -debug intranet.techsystems.internal 2>&1 | Select-Object -First 75
+Server:  DC1.techsystems.internal
+Address:  192.168.80.10
+
+techsystems.internal
+	primary name server = dc1.techsystems.internal
+	responsible mail addr = hostmaster.techsystems.internal
+	serial  = 91
+	refresh = 900 (15 mins)
+	retry   = 600 (10 mins)
+	expire  = 86400 (1 day)
+	default TTL = 3600 (1 hour)
+dc1.techsystems.internal	internet address = 192.168.80.10
+------------
+Got answer:
+    HEADER:
+	opcode = QUERY, id = 1, rcode = NOERROR
+	header flags:  response, auth. answer, want recursion, recursion avail.
+	questions = 1,  answers = 1,  authority records = 0,  additional = 0
+
+    QUESTIONS:
+	10.80.168.192.in-addr.arpa, type = PTR, class = IN
+    ANSWERS:
+    ->  10.80.168.192.in-addr.arpa
+	name = DC1.techsystems.internal
+	ttl = 1200 (20 mins)
+
+------------
+Server:  DC1.techsystems.internal
+Address:  192.168.80.10
+
+------------
+Got answer:
+    HEADER:
+	opcode = QUERY, id = 2, rcode = NXDOMAIN
+	header flags:  response, auth. answer, want recursion, recursion avail.
+	questions = 1,  answers = 0,  authority records = 1,  additional = 0
+
+    QUESTIONS:
+	intranet.techsystems.internal.techsystems.internal, type = A, class = IN
+    AUTHORITY RECORDS:
+    ->  techsystems.internal
+	ttl = 3600 (1 hour)
+	primary name server = dc1.techsystems.internal
+	responsible mail addr = hostmaster.techsystems.internal
+	serial  = 91
+	refresh = 900 (15 mins)
+	retry   = 600 (10 mins)
+	expire  = 86400 (1 day)
+	default TTL = 3600 (1 hour)
+
+------------
+------------
+Got answer:
+    HEADER:
+	opcode = QUERY, id = 3, rcode = NXDOMAIN
+	header flags:  response, auth. answer, want recursion, recursion avail.
+	questions = 1,  answers = 0,  authority records = 1,  additional = 0
+
+    QUESTIONS:
+	intranet.techsystems.internal.techsystems.internal, type = AAAA, class = IN
+    AUTHORITY RECORDS:
+    ->  techsystems.internal
+	ttl = 3600 (1 hour)
+	primary name server = dc1.techsystems.internal
+	responsible mail addr = hostmaster.techsystems.internal
+	serial  = 91
+	refresh = 900 (15 mins)
+	retry   = 600 (10 mins)
+	expire  = 86400 (1 day)
+	default TTL = 3600 (1 hour)
+
+------------
+------------
+Got answer:
+    HEADER:
+	opcode = QUERY, id = 4, rcode = NOERROR
+	header flags:  response, auth. answer, want recursion, recursion avail.
+	questions = 1,  answers = 1,  authority records = 0,  additional = 0
+
+    QUESTIONS:
+	intranet.techsystems.internal, type = A, class = IN
+    ANSWERS:
+    ->  intranet.techsystems.internal
+	internet address = 192.168.80.21
+	ttl = 3600 (1 hour)
+
+------------

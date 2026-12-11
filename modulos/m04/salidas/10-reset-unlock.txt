@@ -1,0 +1,13 @@
+PS C:\> Set-ADAccountPassword mgil -Reset -NewPassword (ConvertTo-SecureString "Nu3va.Clave" -AsPlainText -Force) -Credential $c
+Set-ADUser mgil -ChangePasswordAtLogon $true -Credential $c
+Unlock-ADAccount mgil -Credential $c
+Get-ADUser mgil -Properties LockedOut,pwdLastSet,PasswordExpired | Format-List Name,LockedOut,pwdLastSet,PasswordExpired
+
+
+Name            : Marta Gil
+LockedOut       : False
+pwdLastSet      : 0
+PasswordExpired : True
+
+
+

@@ -1,0 +1,9 @@
+PS C:\> foreach ($n in "WEB01","APP01") { New-VHD -Path C:\Hyper-V\Discos\$n.vhdx -ParentPath C:\Hyper-V\Base\ws2025-core.vhdx -Differencing | Out-Null }
+Get-VHD C:\Hyper-V\Discos\*.vhdx | Format-Table Path,VhdType,ParentPath,@{n="FileSizeMB";e={[int]($_.FileSize/1MB)}} -AutoSize
+
+Path                              VhdType ParentPath                       FileSizeMB
+----                              ------- ----------                       ----------
+C:\Hyper-V\Discos\APP01.vhdx Differencing C:\Hyper-V\Base\ws2025-core.vhdx          4
+C:\Hyper-V\Discos\WEB01.vhdx Differencing C:\Hyper-V\Base\ws2025-core.vhdx          4
+
+

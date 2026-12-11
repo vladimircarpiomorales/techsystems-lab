@@ -1,0 +1,9 @@
+PS C:\> New-NetFirewallRule -DisplayName "TS-Local-Ping" -Direction Inbound -Protocol ICMPv4 -IcmpType 8 -Profile Domain -Action Allow | Out-Null
+Get-NetFirewallRule -DisplayName "TS-Local-Ping" | Format-Table DisplayName,Enabled,PolicyStoreSource -AutoSize
+
+DisplayName   Enabled PolicyStoreSource
+-----------   ------- -----------------
+TS-Local-Ping    True PersistentStore  
+
+
+

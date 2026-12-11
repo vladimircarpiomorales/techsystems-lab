@@ -1,0 +1,4 @@
+PS C:\> Get-DnsServerResourceRecord -ZoneName techsystems.internal | Where-Object HostName -like "*Default-First-Site-Name*" | Remove-DnsServerResourceRecord -ZoneName techsystems.internal -Force
+@(Get-DnsServerResourceRecord -ZoneName techsystems.internal | Where-Object HostName -like "*Default-First-Site-Name*").Count
+0
+

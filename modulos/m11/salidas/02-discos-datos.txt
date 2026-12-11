@@ -1,0 +1,9 @@
+lab@host:~$ source <(sed -n "/^QV=/,/^# Probar/p" practica-m11.sh)
+disco srv1 archivos 20G; disco srv2 archivos 20G
+virsh -c qemu:///system domblklist az802-srv1 | grep archivos; virsh -c qemu:///system domblklist az802-srv2 | grep archivos
+Disk attached successfully
+
+Disk attached successfully
+
+ vdc      /var/lib/libvirt/images/az802-srv1-archivos.qcow2
+ vdc      /var/lib/libvirt/images/az802-srv2-archivos.qcow2

@@ -1,0 +1,38 @@
+PS C:\> New-Cluster -Name CLU1 -Node SRV1,SRV2 -StaticAddress 192.168.80.30 -WarningAction Continue | Format-Table Name,Domain -AutoSize
+Get-ClusterNode -Cluster CLU1 | Format-Table Name,State,NodeWeight -AutoSize
+Get-ClusterResource -Cluster CLU1 | Format-Table Name,State,OwnerGroup,ResourceType -AutoSize
+Get-ClusterQuorum -Cluster CLU1 | Format-List Cluster,QuorumResource,QuorumType
+
+Name Domain              
+---- ------              
+CLU1 techsystems.internal
+
+
+
+Name State NodeWeight
+---- ----- ----------
+SRV1    Up          1
+SRV2    Up          1
+
+
+
+Name                         State OwnerGroup         ResourceType               
+----                         ----- ----------         ------------               
+Cluster Disk 1              Online Available Storage  Physical Disk              
+Cluster Disk 2              Online Available Storage  Physical Disk              
+Cluster Disk 3              Online Cluster Group      Physical Disk              
+Cluster IP Address          Online Cluster Group      IP Address                 
+Cluster Name                Online Cluster Group      Network Name               
+User Manager                Online User Manager Group User Manager               
+Virtual Machine Cluster WMI Online Cluster Group      Virtual Machine Cluster WMI
+
+
+
+
+Cluster        : CLU1
+QuorumResource : Cluster Disk 3
+QuorumType     : Majority
+
+
+
+

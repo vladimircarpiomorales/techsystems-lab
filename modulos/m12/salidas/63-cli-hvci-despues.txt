@@ -1,0 +1,19 @@
+PS C:\> Get-CimInstance Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | Format-List VirtualizationBasedSecurityStatus,@{n="Disponible";e={$_.AvailableSecurityProperties -join ","}},@{n="Configurado";e={$_.SecurityServicesConfigured -join ","}},@{n="EnMarcha";e={$_.SecurityServicesRunning -join ","}}
+Get-CimInstance Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | Format-List CodeIntegrityPolicyEnforcementStatus,UsermodeCodeIntegrityPolicyEnforcementStatus
+
+
+VirtualizationBasedSecurityStatus : 2
+Disponible                        : 1,2,4,5
+Configurado                       : 2
+EnMarcha                          : 1,2
+
+
+
+
+
+CodeIntegrityPolicyEnforcementStatus         : 2
+UsermodeCodeIntegrityPolicyEnforcementStatus : 1
+
+
+
+

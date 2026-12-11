@@ -1,0 +1,16 @@
+PS C:\> Get-Command -Module ADDSDeployment | Format-Table CommandType,Name -AutoSize
+
+CommandType Name                                            
+----------- ----                                            
+     Cmdlet Add-ADDSReadOnlyDomainControllerAccount         
+     Cmdlet Install-ADDSDomain                              
+     Cmdlet Install-ADDSDomainController                    
+     Cmdlet Install-ADDSForest                              
+     Cmdlet Test-ADDSDomainControllerInstallation           
+     Cmdlet Test-ADDSDomainControllerUninstallation         
+     Cmdlet Test-ADDSDomainInstallation                     
+     Cmdlet Test-ADDSForestInstallation                     
+     Cmdlet Test-ADDSReadOnlyDomainControllerAccountCreation
+     Cmdlet Uninstall-ADDSDomainController                  
+
+

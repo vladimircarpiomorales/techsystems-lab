@@ -1,0 +1,31 @@
+PS C:\> Add-Type -AssemblyName System.DirectoryServices.Protocols
+$c = New-Object System.DirectoryServices.Protocols.LdapConnection "DC1"
+$r = New-Object System.DirectoryServices.Protocols.SearchRequest("CN=Deleted Objects,DC=techsystems,DC=internal","(sAMAccountName=tprueba)","OneLevel",$null)
+$r.Controls.Add((New-Object System.DirectoryServices.Protocols.DirectoryControl("1.2.840.113556.1.4.2064",$null,$true,$true))) | Out-Null   # LDAP_SERVER_SHOW_RECYCLED
+"--- Get-ADObject -IncludeDeletedObjects (control show deleted) encuentra:"; (Get-ADObject -LDAPFilter "(sAMAccountName=tprueba)" -IncludeDeletedObjects | Measure-Object).Count
+"--- con el control show recycled:"
+$c.SendRequest($r).Entries | % { $g = ($_.DistinguishedName -split "DEL:")[1].Substring(0,36); "=== $g"; repadmin /showobjmeta DC1 "<GUID=$g>" | Select-String "isDeleted|isRecycled|department|lastKnownParent" | % { $_.Line.Trim() } }
+"--- restaurar el del paso 32 (borrado ANTES de activar la Recycle Bin):"
+$g32 = ($c.SendRequest($r).Entries | ? { (repadmin /showobjmeta DC1 ("<GUID=" + ($_.DistinguishedName -split "DEL:")[1].Substring(0,36) + ">")) -match "isRecycled" } | Select -First 1).DistinguishedName
+Restore-ADObject -Identity $g32 -EA Continue
+--- Get-ADObject -IncludeDeletedObjects (control show deleted) encuentra:
+1
+--- con el control show recycled:
+=== ed3f190d-5f6e-468c-adfc-0d21f16e998e
+62016                                Madrid\DC1     62016 2026-12-09 15:51:57    1 isDeleted
+62016                                Madrid\DC1     62016 2026-12-09 15:51:57    2 department
+62016                                Madrid\DC1     62016 2026-12-09 15:51:57    1 lastKnownParent
+62016                                Madrid\DC1     62016 2026-12-09 15:51:57    1 isRecycled
+=== 607cef02-056b-48b3-b626-b9e68f5e91d3
+62040                                Madrid\DC1     62040 2026-12-09 15:52:06    1 isDeleted
+62032                                Madrid\DC1     62032 2026-12-09 15:52:06    1 department
+62040                                Madrid\DC1     62040 2026-12-09 15:52:06    1 lastKnownParent
+--- restaurar el del paso 32 (borrado ANTES de activar la Recycle Bin):
+Restore-ADObject : Directory object not found
+At line:10 char:1
++ Restore-ADObject -Identity $g32 -EA Continue } *>&1 | Out-String -Wid ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (CN=Tomas Prueba...ems,DC=internal:ADObject) [Restore-ADObject], ADIdent    ityNotFoundException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:Microsoft.ActiveDirectory.Management.ADIdentityNotFoundException,M    icrosoft.ActiveDirectory.Management.Commands.RestoreADObject
+ 
+

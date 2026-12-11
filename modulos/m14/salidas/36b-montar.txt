@@ -1,0 +1,46 @@
+PS C:\> $o = ntdsutil snapshot "list all" quit quit | Out-String
+$guid = [regex]::Matches($o, "\{[0-9a-f-]{36}\}") | Select -Last 2 | Select -First 1 | % Value
+ntdsutil snapshot "mount $guid" quit quit
+Set-ADUser tprueba -Description "CAMBIADO POR ERROR" -Title $null
+$m = (Get-ChildItem C:\ -Directory -Filter "`$SNAP_*" | Sort CreationTime | Select -Last 1).FullName
+"--- montada en $m"
+$p = Start-Process dsamain -ArgumentList "-dbpath `"$m\Windows\NTDS\ntds.dit`" -ldapport 51389" -PassThru -WindowStyle Hidden; Start-Sleep 15
+"--- ahora:"; Get-ADUser tprueba -Properties Description,Title | Format-List Description,Title
+"--- en la instantánea (puerto 51389):"; Get-ADUser tprueba -Server DC1:51389 -Properties Description,Title | Format-List Description,Title
+$v = Get-ADUser tprueba -Server DC1:51389 -Properties Description,Title; Set-ADUser tprueba -Description $v.Description -Title $v.Title
+"--- recuperado:"; Get-ADUser tprueba -Properties Description,Title | Format-List Description,Title
+Stop-Process -Id $p.Id; Start-Sleep 3; ntdsutil snapshot "unmount *" quit quit | Select -Last 3
+C:\WINDOWS\system32\ntdsutil.exe: snapshot
+snapshot: mount {deaeb37a-effa-4e93-b71e-abaff3678c88}
+Snapshot {705d309c-47e9-4d3b-a357-935ef028972d} mounted as C:\$SNAP_202612091555_VOLUMEC$\
+snapshot: quit
+C:\WINDOWS\system32\ntdsutil.exe: quit
+--- montada en C:\$SNAP_202612091555_VOLUMEC$
+--- ahora:
+
+
+Description : CAMBIADO POR ERROR
+Title       : 
+
+
+
+--- en la instantánea (puerto 51389):
+
+
+Description : Usuario para borrar
+Title       : Tecnico de pruebas
+
+
+
+--- recuperado:
+
+
+Description : Usuario para borrar
+Title       : Tecnico de pruebas
+
+
+
+Snapshot {705d309c-47e9-4d3b-a357-935ef028972d} unmounted.
+snapshot: quit
+C:\WINDOWS\system32\ntdsutil.exe: quit
+

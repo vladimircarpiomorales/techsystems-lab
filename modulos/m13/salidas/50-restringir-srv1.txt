@@ -1,0 +1,8 @@
+PS C:\> Set-ItemProperty HKLM:\System\CurrentControlSet\Control\Lsa\MSV1_0 -Name RestrictReceivingNTLMTraffic -Value 2 -Type DWord
+Get-ItemProperty HKLM:\System\CurrentControlSet\Control\Lsa\MSV1_0 | Format-List RestrictReceivingNTLMTraffic
+
+
+RestrictReceivingNTLMTraffic : 2
+
+
+

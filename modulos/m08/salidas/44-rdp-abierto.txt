@@ -1,0 +1,10 @@
+PS C:\> Test-NetConnection SRV2 -Port 3389 | Format-List ComputerName,RemotePort,TcpTestSucceeded
+
+
+ComputerName     : SRV2
+RemotePort       : 3389
+TcpTestSucceeded : True
+
+
+
+

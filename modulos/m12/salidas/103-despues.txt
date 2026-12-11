@@ -1,0 +1,26 @@
+PS C:\> $b = Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer
+$b | Group-Object { $_.Compliance.Status } | Format-Table Count,Name -AutoSize
+$b | Where-Object { $_.Compliance.Status -ne "Compliant" } | Select-Object -First 10 Name,@{n="Motivo";e={$_.Compliance.Reason}} | Format-Table -AutoSize -Wrap
+Get-ClusterNode -Cluster CLU1 -ErrorAction Continue | Format-Table Name,State -AutoSize
+
+Count Name        
+----- ----        
+  341 Compliant   
+    2 NotCompliant
+
+
+
+Name                       Motivo                                     
+----                       ------                                     
+RenameAdministratorAccount "Administrator" is equal to "Administrator"
+RenameGuestAccount         "Guest" is equal to "Guest"                
+
+
+Get-ClusterNode : You do not have administrative privileges on the cluster. Contact your network administrator to 
+request access.
+    Access is denied
+At line:4 char:1
++ Get-ClusterNode -Cluster CLU1 -ErrorAction Continue | Format-Table Na ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : AuthenticationError: (:) [Get-ClusterNode], ClusterCmdletException
+    + FullyQualifiedErrorId : ClusterAccessDenied,Microsoft.FailoverClusters.PowerShell.GetNodeCommand

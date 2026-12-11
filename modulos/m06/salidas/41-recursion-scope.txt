@@ -1,0 +1,21 @@
+PS C:\> Add-DnsServerRecursionScope -Name SinInternet -EnableRecursion $false
+Get-DnsServerRecursionScope | Format-Table Name,EnableRecursion,Forwarder -AutoSize
+Add-DnsServerQueryResolutionPolicy -Name ServidoresSinInternet -Action ALLOW -ApplyOnRecursion -RecursionScope SinInternet -ClientSubnet "EQ,Servidores" -PassThru | Format-List Name,Action,Level,Criteria,Content
+
+Name        EnableRecursion Forwarder         
+----        --------------- ---------         
+.                      True {1.1.1.1, 9.9.9.9}
+SinInternet           False                   
+
+
+
+
+Name     : ServidoresSinInternet
+Action   : Allow
+Level    : Server
+Criteria : {DnsServerPolicyCriteria}
+Content  : {DnsServerPolicyContent}
+
+
+
+

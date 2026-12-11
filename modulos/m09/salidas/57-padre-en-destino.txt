@@ -1,0 +1,23 @@
+PS C:\> "--- el disco de APP01 es un differencing disk; su padre:"
+Get-VHD C:\Hyper-V\Discos\APP01.vhdx | Format-List Path,VhdType,ParentPath
+New-Item \\SRV1\C$\Hyper-V\Base -ItemType Directory -Force | Out-Null
+$t = Get-Date; Copy-Item C:\Hyper-V\Base\ws2025-core.vhdx \\SRV1\C$\Hyper-V\Base\
+"Copia del padre a SRV1 (misma ruta): $([int]((Get-Date)-$t).TotalSeconds) s"
+Invoke-Command -ComputerName SRV1 { Get-Item C:\Hyper-V\Base\ws2025-core.vhdx | Format-Table FullName,IsReadOnly,@{n="MB";e={[int]($_.Length/1MB)}} -AutoSize }
+--- el disco de APP01 es un differencing disk; su padre:
+
+
+Path       : C:\Hyper-V\Discos\APP01.vhdx
+VhdType    : Differencing
+ParentPath : C:\Hyper-V\Base\ws2025-core.vhdx
+
+
+
+Copia del padre a SRV1 (misma ruta): 35 s
+
+FullName                         IsReadOnly   MB
+--------                         ----------   --
+C:\Hyper-V\Base\ws2025-core.vhdx       True 7652
+
+
+

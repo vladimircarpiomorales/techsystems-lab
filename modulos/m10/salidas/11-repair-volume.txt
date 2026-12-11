@@ -1,0 +1,16 @@
+PS C:\> Repair-Volume -DriveLetter E -Scan
+Repair-Volume -DriveLetter R -Scan
+"--- chkdsk en ReFS:"; chkdsk R: | Select-Object -Last 3
+NoErrorsFound
+--- chkdsk en ReFS:
+The type of the file system is REFS.
+The ReFS file system does not need to be checked.
+Repair-Volume : The specified file system is not supported
+Activity ID: {d2deac4a-8752-0001-4875-dfd25287dd01}
+At line:2 char:1
++ Repair-Volume -DriveLetter R -Scan
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (StorageWMI:ROOT/Microsoft/...age/MSFT_Volume) [Repair-Volume], CimExcepti 
+   on
+    + FullyQualifiedErrorId : StorageWMI 43001,Repair-Volume
+ 

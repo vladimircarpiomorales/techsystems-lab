@@ -1,0 +1,5 @@
+PS C:\> "Esperando 150 s..."; Start-Sleep 150
+Get-ADGroup "Schema Admins" -Properties member -ShowMemberTimeToLive | Select-Object -ExpandProperty member
+Esperando 150 s...
+CN=Administrator,CN=Users,DC=techsystems,DC=internal
+

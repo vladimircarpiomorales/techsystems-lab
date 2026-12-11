@@ -1,0 +1,7 @@
+PS C:\> Add-Computer -DomainName techsystems.internal -OUPath "OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal" -Credential $c -PassThru
+
+HasSucceeded ComputerName             
+------------ ------------             
+True         SRV2                     
+
+

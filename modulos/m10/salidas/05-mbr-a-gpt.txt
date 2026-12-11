@@ -1,0 +1,27 @@
+PS C:\> $d = Get-Disk | Where-Object SerialNumber -eq SRV1-D2
+"--- con particiones:"; $d | Set-Disk -PartitionStyle GPT
+$d | Clear-Disk -RemoveData -Confirm:$false
+$d = Get-Disk -Number $d.Number; $d | Format-Table Number,PartitionStyle -AutoSize
+$d | Initialize-Disk -PartitionStyle GPT; Get-Disk -Number $d.Number | Format-Table Number,PartitionStyle -AutoSize
+--- con particiones:
+
+Number PartitionStyle
+------ --------------
+     3 RAW           
+
+
+
+Number PartitionStyle
+------ --------------
+     3 GPT           
+
+
+Set-Disk : Not Supported
+Activity ID: {d2deac4a-8752-0001-4875-dfd25287dd01}
+At line:2 char:30
++ "--- con particiones:"; $d | Set-Disk -PartitionStyle GPT
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (StorageWMI:ROOT/Microsoft/..._StorageCmdlets) [Set-Disk], CimExceptio 
+   n
+    + FullyQualifiedErrorId : StorageWMI 1,Set-Disk
+ 

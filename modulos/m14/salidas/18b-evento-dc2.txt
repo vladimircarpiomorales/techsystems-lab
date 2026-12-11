@@ -1,0 +1,3 @@
+PS C:\> eventcreate /ID 778 /L APPLICATION /T ERROR /SO TSLab /D "Prueba de reenvio desde DC2"
+
+SUCCESS: An event of type 'ERROR' was created in the 'APPLICATION' log with 'TSLab' as the source.

@@ -1,0 +1,29 @@
+PS C:\> Disable-NetFirewallRule -DisplayGroup "World Wide Web Services (HTTP)"
+New-NetFirewallRule -DisplayName "TS-Intranet-HTTP" -Direction Inbound -Protocol TCP -LocalPort 80 -RemoteAddress 192.168.80.50 -Profile Domain -Action Allow | Format-List DisplayName,Enabled,Profile,Action,PrimaryStatus
+Get-NetFirewallRule -DisplayName "TS-Intranet-HTTP" | Get-NetFirewallAddressFilter | Format-List LocalAddress,RemoteAddress
+Get-NetFirewallRule -DisplayName "TS-Intranet-HTTP" | Get-NetFirewallPortFilter | Format-List Protocol,LocalPort,RemotePort
+
+
+DisplayName   : TS-Intranet-HTTP
+Enabled       : True
+Profile       : Domain
+Action        : Allow
+PrimaryStatus : OK
+
+
+
+
+
+LocalAddress  : Any
+RemoteAddress : 192.168.80.50
+
+
+
+
+
+Protocol   : TCP
+LocalPort  : 80
+RemotePort : Any
+
+
+

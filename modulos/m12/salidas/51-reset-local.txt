@@ -1,0 +1,14 @@
+PS C:\> $t = Get-Date; $v = Reset-LapsPassword -Verbose 4>&1; $v | Select-Object -Last 3; Start-Sleep 8   # el reset va en segundo plano
+Get-WinEvent -LogName Microsoft-Windows-LAPS/Operational -MaxEvents 30 | Where-Object { $_.TimeCreated -ge $t -and $_.Id -in 10014,10018,10020 } | Sort-Object TimeCreated | Format-Table TimeCreated,Id,@{n="Mensaje";e={($_.Message -split "`n")[0..1] -join " "}} -AutoSize -Wrap
+EndProcessing started
+EndProcessing completed
+
+
+TimeCreated            Id Mensaje                                                                                     
+-----------            -- -------                                                                                     
+09/12/2026 11:12:05 10014 LAPS is updating the managed account password due to an Administrator-initiated request.    
+09/12/2026 11:12:05 10018 LAPS successfully updated Active Directory with the new password.                           
+09/12/2026 11:12:05 10020 LAPS successfully updated the local admin account with the new password.                    
+
+
+

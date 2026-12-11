@@ -1,0 +1,14 @@
+PS C:\> Get-WinEvent -LogName Microsoft-Windows-LAPS/Operational -MaxEvents 80 | Where-Object Id -in 10041,10042,10043,10044,10014,10015,10020 | Select-Object -First 6 | Sort-Object TimeCreated | Format-Table TimeCreated,Id,@{n="Mensaje";e={($_.Message -split "`n")[0..2] -join " "}} -AutoSize -Wrap
+
+TimeCreated            Id Mensaje                                                                                                                                                                       
+-----------            -- -------                                                                                                                                                                       
+09/12/2026 11:12:05 10014 LAPS is updating the managed account password due to an Administrator-initiated request.    See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.         
+09/12/2026 11:12:05 10020 LAPS successfully updated the local admin account with the new password.    Account name: TSAdmin                                                                             
+09/12/2026 11:16:20 10041 LAPS detected a successful authentication for the currently managed account. A background task has been scheduled to execute the configured post-authentication actions after 
+                          the configured grace period has expired.    Account name: TSAdmin                                                                                                             
+09/12/2026 12:16:20 10042 The post-authentication grace period has expired per policy. The configured post-authentication actions will now be executed.    Account name: TSAdmin                        
+09/12/2026 12:16:20 10020 LAPS successfully updated the local admin account with the new password.    Account name: TSAdmin                                                                             
+09/12/2026 12:16:20 10044 LAPS successfully reset the password for the currently managed account after the expiration of the post-authentication grace period.    Account name: TSAdmin                 
+
+
+

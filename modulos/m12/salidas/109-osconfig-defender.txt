@@ -1,0 +1,22 @@
+PS C:\> Set-OSConfigDesiredConfiguration -Scenario Defender\Antivirus\WindowsServer\2025 -Default
+$d = Get-OSConfigDesiredConfiguration -Scenario Defender\Antivirus\WindowsServer\2025
+"Ajustes: $(($d | Measure-Object).Count)"; $d | Group-Object { $_.Compliance.Status } | Format-Table Count,Name -AutoSize
+$d | Where-Object Name -match "^ASRBlockLSASS|^HideExclusions|^PUA|^AttackSurfaceReductionRules$" | Format-Table Name,Value -AutoSize
+Processed 48 out of 48 settings.
+Ajustes: 48
+
+Count Name     
+----- ----     
+   48 Compliant
+
+
+
+Name                            Value
+----                            -----
+ASRBlockLSASSCredentialStealing     1
+AttackSurfaceReductionRules         1
+HideExclusionsFromLocalAdmins       1
+HideExclusionsFromLocalUsers        1
+PUAProtection                       1
+
+

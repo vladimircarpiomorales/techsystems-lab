@@ -1,0 +1,24 @@
+PS C:\> ipconfig /release | Out-Null
+"--- tras ipconfig /release:"; ipconfig | Select-String "IPv4|Gateway"
+Test-NetConnection 192.168.80.10 -WarningAction SilentlyContinue | Format-List RemoteAddress,SourceAddress,PingSucceeded
+ipconfig /renew | Out-Null
+"--- tras ipconfig /renew:"; ipconfig | Select-String "IPv4|Gateway"
+--- tras ipconfig /release:
+
+   Default Gateway . . . . . . . . . : 
+
+
+
+
+RemoteAddress : 192.168.80.10
+SourceAddress : 
+PingSucceeded : False
+
+
+
+--- tras ipconfig /renew:
+
+   IPv4 Address. . . . . . . . . . . : 192.168.80.50
+   Default Gateway . . . . . . . . . : 192.168.80.1
+
+

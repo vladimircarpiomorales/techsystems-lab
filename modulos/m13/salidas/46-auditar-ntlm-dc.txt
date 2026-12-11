@@ -1,0 +1,13 @@
+PS C:\> New-GPO TS-DC-NTLM -Comment "Auditar NTLM en el dominio" | Out-Null
+Set-GPRegistryValue -Name TS-DC-NTLM -Key "HKLM\System\CurrentControlSet\Services\Netlogon\Parameters" -ValueName AuditNTLMInDomain -Type DWord -Value 7 | Out-Null
+New-GPLink -Name TS-DC-NTLM -Target "OU=Domain Controllers,DC=techsystems,DC=internal" | Out-Null
+gpupdate /target:computer /force | Select-Object -Last 1
+Get-ItemProperty HKLM:\System\CurrentControlSet\Services\Netlogon\Parameters | Format-List AuditNTLMInDomain
+
+
+
+AuditNTLMInDomain : 7
+
+
+
+

@@ -1,0 +1,11 @@
+PS C:\> New-ADUser -Name svc-informes -SamAccountName svc-informes -Path "OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal" -AccountPassword $p -PasswordNeverExpires $true -Enabled $true -Credential $c
+Set-ADUser svc-informes -ServicePrincipalNames @{Add="HTTP/informes.techsystems.internal"} -Credential $c
+Get-ADUser svc-informes -Properties ServicePrincipalNames,PasswordNeverExpires | Format-List Name,ServicePrincipalNames,PasswordNeverExpires
+
+
+Name                  : svc-informes
+ServicePrincipalNames : {HTTP/informes.techsystems.internal}
+PasswordNeverExpires  : True
+
+
+

@@ -1,0 +1,44 @@
+PS C:\> Enable-DedupVolume Q: -UsageType Default | Format-Table Volume,Enabled,UsageType -AutoSize
+Get-DedupVolume Q: | Format-List MinimumFileAgeDays,MinimumFileSize,ExcludeFolder,ExcludeFileType
+Set-DedupVolume Q: -MinimumFileAgeDays 0
+Start-DedupJob Q: -Type Optimization -Wait | Out-Null
+Get-DedupStatus Q: | Format-List Volume,OptimizedFilesCount,InPolicyFilesCount,@{n="SavedGB";e={[math]::Round($_.SavedSpace/1GB,2)}},LastOptimizationResultMessage
+Get-DedupVolume Q: | Format-Table Volume,SavingsRate,@{n="SavedGB";e={[math]::Round($_.SavedSpace/1GB,2)}} -AutoSize
+Get-Volume Q | Format-Table DriveLetter,@{n="LibreGB";e={[math]::Round($_.SizeRemaining/1GB,2)}} -AutoSize
+
+Volume Enabled UsageType
+------ ------- ---------
+Q:        True   Default
+
+
+
+
+MinimumFileAgeDays : 3
+MinimumFileSize    : 32768
+ExcludeFolder      : 
+ExcludeFileType    : 
+
+
+
+
+
+Volume                        : Q:
+OptimizedFilesCount           : 1848
+InPolicyFilesCount            : 1848
+SavedGB                       : 0,52
+LastOptimizationResultMessage : The operation completed successfully.
+
+
+
+
+Volume SavingsRate SavedGB
+------ ----------- -------
+Q:              57    0,52
+
+
+
+DriveLetter LibreGB
+----------- -------
+          Q    7,59
+
+

@@ -1,0 +1,24 @@
+PS C:\> w32tm /config /manualpeerlist:"0.es.pool.ntp.org,0x8 1.es.pool.ntp.org,0x8" /syncfromflags:manual /reliable:yes /update
+Restart-Service w32time; Start-Sleep 3; w32tm /resync /rediscover; Start-Sleep 10
+w32tm /query /source; w32tm /query /status | Select-String "Stratum|Source|Last Successful|Leap"
+"--- desfase con el pool:"; w32tm /stripchart /computer:0.es.pool.ntp.org /samples:3 /dataonly
+The command completed successfully.
+Sending resync command to local computer
+The command completed successfully.
+0.es.pool.ntp.org,0x8 
+
+Leap Indicator: 0(no warning)
+Stratum: 3 (secondary reference - syncd by (S)NTP)
+ReferenceId: 0xC2A4A4AF (source IP:  194.164.164.175)
+Last Successful Sync Time: 09/12/2026 15:48:43
+Source: 0.es.pool.ntp.org,0x8 
+--- desfase con el pool:
+Tracking 0.es.pool.ntp.org [194.164.164.175:123].
+Collecting 3 samples.
+The current time is 09/12/2026 15:48:53.
+15:48:53, +00.1219732s
+15:48:55, +00.1185346s
+15:48:57, +00.1168394s
+
+
+

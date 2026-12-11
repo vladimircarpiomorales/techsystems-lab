@@ -1,0 +1,26 @@
+PS C:\> Get-NetFirewallRule | Group-Object Direction,Enabled | Format-Table Count,Name -AutoSize
+Get-NetFirewallRule -DisplayGroup "File and Printer Sharing" -Direction Inbound | Where-Object Enabled -eq True | Format-Table DisplayName,Profile,Action -AutoSize
+
+Count Name           
+----- ----           
+   51 Outbound, False
+  100 Outbound, True 
+   99 Inbound, False 
+  148 Inbound, True  
+
+
+
+DisplayName                                                             Profile Action
+-----------                                                             ------- ------
+File and Printer Sharing (Spooler Service - RPC)        Domain, Private, Public  Allow
+File and Printer Sharing (Spooler Service Worker - RPC) Domain, Private, Public  Allow
+File and Printer Sharing (NB-Name-In)                   Domain, Private, Public  Allow
+File and Printer Sharing (Spooler Service - RPC-EPMAP)  Domain, Private, Public  Allow
+File and Printer Sharing (NB-Session-In)                Domain, Private, Public  Allow
+File and Printer Sharing (Echo Request - ICMPv4-In)                         Any  Allow
+File and Printer Sharing (SMB-In)                                           Any  Allow
+File and Printer Sharing (Echo Request - ICMPv6-In)                         Any  Allow
+File and Printer Sharing (NB-Datagram-In)               Domain, Private, Public  Allow
+File and Printer Sharing (LLMNR-UDP-In)                 Domain, Private, Public  Allow
+
+

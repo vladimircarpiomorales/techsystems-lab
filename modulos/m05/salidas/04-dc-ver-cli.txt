@@ -1,0 +1,11 @@
+PS C:\> Get-ADComputer CLI -Properties OperatingSystem,OperatingSystemVersion,IPv4Address | Format-List Name,DistinguishedName,OperatingSystem,OperatingSystemVersion,IPv4Address
+
+
+Name                   : CLI
+DistinguishedName      : CN=CLI,OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+OperatingSystem        : Windows 11 Enterprise Evaluation
+OperatingSystemVersion : 10.0 (26300)
+IPv4Address            : 
+
+
+

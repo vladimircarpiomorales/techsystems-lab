@@ -1,0 +1,13 @@
+PS C:\> $f = "$env:SystemRoot\System32\LogFiles\Firewall\pfirewall.log"
+Get-Content $f -TotalCount 5
+"..."; Start-Sleep 60   # el servicio escribe el log con retraso
+Select-String -Path $f -Pattern "DROP TCP 192.168.80.50 192.168.80.21 \d+ 80 " | Select-Object -Last 3 | ForEach-Object Line
+#Version: 1.5
+#Software: Microsoft Windows Firewall
+#Time Format: Local
+#Fields: date time action protocol src-ip dst-ip src-port dst-port size tcpflags tcpsyn tcpack tcpwin icmptype icmpcode info path pid
+
+...
+2026-12-09 10:45:59 DROP TCP 192.168.80.50 192.168.80.21 49824 80 52 S 1811133631 0 65535 - - - RECEIVE 4
+2026-12-09 10:46:00 DROP TCP 192.168.80.50 192.168.80.21 49824 80 52 S 1811133631 0 65535 - - - RECEIVE 4
+2026-12-09 10:46:02 DROP TCP 192.168.80.50 192.168.80.21 49824 80 52 S 1811133631 0 65535 - - - RECEIVE 4

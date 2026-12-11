@@ -1,0 +1,25 @@
+PS C:\> $v = Update-LapsADSchema -Confirm:$false -Verbose 4>&1   # sin Select -First: cortaría la tubería y el esquema a medias
+$v | Select-Object -First 4; "..."; $v | Select-Object -Last 4
+Get-ADObject -SearchBase (Get-ADRootDSE).schemaNamingContext -LDAPFilter "(name=ms-LAPS-*)" | Sort-Object Name | Format-Table Name -AutoSize
+BeginProcessing started
+Creating LDAP binding to specified domain controller 'localhost'
+Port not specified - will default to 389
+Successfully created LDAP binding
+...
+
+EndProcessing started
+EndProcessing completed
+
+
+Name                                
+----                                
+ms-LAPS-CurrentPasswordVersion      
+ms-LAPS-EncryptedDSRMPassword       
+ms-LAPS-EncryptedDSRMPasswordHistory
+ms-LAPS-EncryptedPassword           
+ms-LAPS-EncryptedPasswordHistory    
+ms-LAPS-Password                    
+ms-LAPS-PasswordExpirationTime      
+
+
+

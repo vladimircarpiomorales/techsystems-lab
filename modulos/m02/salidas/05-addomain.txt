@@ -1,0 +1,16 @@
+PS C:\> Get-ADDomain | Format-List Name,DNSRoot,NetBIOSName,DomainMode,DistinguishedName,PDCEmulator,RIDMaster,InfrastructureMaster,ComputersContainer,UsersContainer
+
+
+Name                 : techsystems
+DNSRoot              : techsystems.internal
+NetBIOSName          : TECHSYSTEMS
+DomainMode           : Windows2025Domain
+DistinguishedName    : DC=techsystems,DC=internal
+PDCEmulator          : DC1.techsystems.internal
+RIDMaster            : DC1.techsystems.internal
+InfrastructureMaster : DC1.techsystems.internal
+ComputersContainer   : CN=Computers,DC=techsystems,DC=internal
+UsersContainer       : CN=Users,DC=techsystems,DC=internal
+
+
+

@@ -1,0 +1,14 @@
+PS C:\> New-GPO -Name "TS-Equipos-Loopback" -Comment "Equipos compartidos de Madrid: fondo fijo para cualquier usuario (loopback merge)" | Out-Null
+Set-GPRegistryValue -Name "TS-Equipos-Loopback" -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\System" -ValueName UserPolicyMode -Type DWord -Value 1 | Out-Null
+Set-GPRegistryValue -Name "TS-Equipos-Loopback" -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\ActiveDesktop" -ValueName NoChangingWallPaper -Type DWord -Value 1 | Out-Null
+New-GPLink -Name "TS-Equipos-Loopback" -Target "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Out-Null
+Get-GPO "TS-Equipos-Loopback" | Format-List DisplayName,@{n="ComputerVersion";e={$_.Computer.DSVersion}},@{n="UserVersion";e={$_.User.DSVersion}}
+
+
+DisplayName     : TS-Equipos-Loopback
+ComputerVersion : 1
+UserVersion     : 1
+
+
+
+

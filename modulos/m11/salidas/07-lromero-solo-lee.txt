@@ -1,0 +1,16 @@
+PS C:\> net use \\srv1\Contabilidad /user:TECHSYSTEMS\lromero Pa55w.rd
+Get-Content \\srv1\Contabilidad\balance.txt
+"--- escribir:"; Set-Content \\srv1\Contabilidad\nota.txt "Cierre de mes"
+net use * /delete /y 2>&1 | Out-Null
+The command completed successfully.
+
+Balance 2026
+--- escribir:
+Set-Content : Access to the path '\\srv1\Contabilidad\nota.txt' is denied.
+At line:3 char:18
++ ...  escribir:"; Set-Content \\srv1\Contabilidad\nota.txt "Cierre de mes"
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Contabilidad\nota.txt:String) [Set-Content], UnauthorizedAcces    sException
+    + FullyQualifiedErrorId : GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.SetContentCommand
+ 
+

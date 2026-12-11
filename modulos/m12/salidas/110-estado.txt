@@ -1,0 +1,26 @@
+PS C:\> Get-MpComputerStatus | Format-List AMRunningMode,AntivirusEnabled,RealTimeProtectionEnabled,BehaviorMonitorEnabled,IsTamperProtected,AntivirusSignatureVersion,AntivirusSignatureLastUpdated,QuickScanEndTime
+Get-MpPreference | Format-List DisableRealtimeMonitoring,MAPSReporting,SubmitSamplesConsent,PUAProtection,EnableNetworkProtection,ExclusionPath
+
+
+AMRunningMode                 : Normal
+AntivirusEnabled              : True
+RealTimeProtectionEnabled     : True
+BehaviorMonitorEnabled        : True
+IsTamperProtected             : False
+AntivirusSignatureVersion     : 1.465.15.0
+AntivirusSignatureLastUpdated : 09/12/2026 6:30:06
+QuickScanEndTime              : 
+
+
+
+
+
+DisableRealtimeMonitoring : False
+MAPSReporting             : 2
+SubmitSamplesConsent      : 1
+PUAProtection             : 1
+EnableNetworkProtection   : 0
+ExclusionPath             : {N/A: Administrators are not allowed to view exclusions}
+
+
+

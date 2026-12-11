@@ -1,0 +1,16 @@
+PS C:\> Set-Content E:\Compartido\Plantillas\prueba-srv2.txt "x"
+Get-SmbShare Plantillas | Format-Table Name,Path -AutoSize
+
+Name       Path                    
+----       ----                    
+Plantillas E:\Compartido\Plantillas
+
+
+Set-Content : Access to the path 'E:\Compartido\Plantillas\prueba-srv2.txt' is denied.
+At line:1 char:90
++ ... lyContinue'; Set-Content E:\Compartido\Plantillas\prueba-srv2.txt "x"
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (E:\Compartido\Plantillas\prueba-srv2.txt:String) [Set-Content], Unaut 
+   horizedAccessException
+    + FullyQualifiedErrorId : GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.SetContentCommand
+ 

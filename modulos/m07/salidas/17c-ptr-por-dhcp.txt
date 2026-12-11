@@ -1,0 +1,15 @@
+PS C:\> $log = "C:\Windows\System32\dhcp\DhcpSrvLog-$((Get-Date).DayOfWeek.ToString().Substring(0,3)).log"
+Get-Content $log | Select-Object -Last 5
+Get-DnsServerResourceRecord -ZoneName 80.168.192.in-addr.arpa -Name 50 | Format-Table HostName,RecordType,Timestamp,@{n="Apunta a";e={$_.RecordData.PtrDomainName}} -AutoSize
+12,12/08/26,15:19:12,Release,192.168.80.50,CLI.techsystems.internal,5254005ACB80,,1250660602,0,,,,,,,,,0
+32,12/08/26,15:19:12,DNS Update Successful,192.168.80.50,CLI.techsystems.internal,,,0,6,,,,,,,,,0
+30,12/08/26,15:19:12,DNS Update Request,192.168.80.50,CLI.techsystems.internal,,,0,6,,,,,,,,,0
+11,12/08/26,15:19:12,Renew,192.168.80.50,CLI.techsystems.internal,5254005ACB80,,3348580994,0,,,,0x4D53465420352E30,MSFT 5.0,,,,0
+32,12/08/26,15:19:12,DNS Update Successful,192.168.80.50,CLI.techsystems.internal,,,0,6,,,,,,,,,0
+
+HostName RecordType Timestamp           Apunta a                 
+-------- ---------- ---------           --------                 
+50       PTR        08/12/2026 15:00:00 CLI.techsystems.internal.
+
+
+

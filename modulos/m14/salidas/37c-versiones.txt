@@ -1,0 +1,22 @@
+PS C:\> wbadmin get versions
+wbadmin get items -version:(wbadmin get versions | Select-String "Version identifier: (.*)" | Select -Last 1).Matches.Groups[1].Value 2>&1 | Select -First 3
+Get-ChildItem B:\WindowsImageBackup -Recurse -File | Measure-Object Length -Sum | Format-List Count,@{n="GB";e={[math]::Round($_.Sum/1GB,1)}}
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+Backup time: 09/12/2026 15:58 
+Backup target: 1394/USB Disk labeled B:
+Version identifier: 12/09/2026-14:58
+Can recover: Volume(s), File(s), Application(s), System State
+Snapshot ID: {179db9df-1294-4521-8e04-6e36aca10d04}
+
+wbadmin 1.0 - Backup command-line tool
+(C) Copyright Microsoft Corporation. All rights reserved.
+
+
+
+Count : 21
+GB    : 12,7
+
+
+

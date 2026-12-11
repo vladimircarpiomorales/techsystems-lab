@@ -1,0 +1,22 @@
+PS C:\> Get-StoragePool Pool1 | Get-VirtualDisk | Format-Table FriendlyName,ResiliencySettingName -AutoSize
+Get-StoragePool Pool1 | Get-VirtualDisk | Remove-VirtualDisk -Confirm:$false
+Remove-StoragePool Pool1 -Confirm:$false
+Get-PhysicalDisk | Where-Object SerialNumber -like "SRV1-D*" | Reset-PhysicalDisk
+Get-PhysicalDisk | Where-Object SerialNumber -like "SRV1-D*" | Sort-Object SerialNumber | Format-Table SerialNumber,CanPool,MediaType,@{n="GB";e={$_.Size/1GB}} -AutoSize
+
+FriendlyName ResiliencySettingName
+------------ ---------------------
+Paridad      Parity               
+Nominas      Mirror               
+Espejo       Mirror               
+
+
+
+SerialNumber CanPool MediaType   GB
+------------ ------- ---------   --
+SRV1-D1         True Unspecified 16
+SRV1-D2         True Unspecified 16
+SRV1-D3         True Unspecified 16
+SRV1-D5         True Unspecified 16
+
+

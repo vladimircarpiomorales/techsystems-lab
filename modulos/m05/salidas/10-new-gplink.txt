@@ -1,0 +1,33 @@
+PS C:\> New-GPLink -Name "TS-Equipos-Base" -Target "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Format-List DisplayName,Target,Enabled,Enforced,Order
+New-GPLink -Name "TS-Usuarios-Escritorio" -Target "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Format-List DisplayName,Target,Enabled,Enforced,Order
+Get-GPInheritance "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Format-List Name,GpoInheritanceBlocked,GpoLinks,InheritedGpoLinks
+
+
+DisplayName : TS-Equipos-Base
+Target      : OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+Enabled     : True
+Enforced    : False
+Order       : 1
+
+
+
+
+
+DisplayName : TS-Usuarios-Escritorio
+Target      : OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+Enabled     : True
+Enforced    : False
+Order       : 1
+
+
+
+
+
+Name                  : equipos
+GpoInheritanceBlocked : False
+GpoLinks              : {TS-Equipos-Base}
+InheritedGpoLinks     : {TS-Equipos-Base, Default Domain Policy}
+
+
+
+

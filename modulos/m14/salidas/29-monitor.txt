@@ -1,0 +1,25 @@
+PS C:\> w32tm /monitor /domain:techsystems.internal
+Getting AD DC list for techsystems.internal...
+                                                                      
+Analyzing: -- -- -- (0 of 3)
+                                                                      
+                                                                      
+                                                                      
+                                                                      
+DC1.techsystems.internal *** PDC ***[[fe80::7d71:12f5:909f:3f7f%4]:123]:
+    ICMP: 0ms delay
+    NTP: +0.0000000s offset from DC1.techsystems.internal
+        RefID: ntp4.kernfusion.at [194.164.164.175]
+        Stratum: 3
+DC2.techsystems.internal[192.168.80.11:123]:
+    ICMP: 0ms delay
+    NTP: -0.7991301s offset from DC1.techsystems.internal
+        RefID: DC1.techsystems.internal [192.168.80.10]
+        Stratum: 4
+RODC1.techsystems.internal [error WSAHOST_NOT_FOUND]
+
+Warning:
+Reverse name resolution is best effort. It may not be
+correct since RefID field in time packets differs across 
+NTP implementations and may not be using IP addresses.
+

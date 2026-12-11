@@ -1,0 +1,41 @@
+PS C:\> Suspend-ClusterNode SRV2 -Drain -Wait | Format-Table Name,State,DrainStatus -AutoSize
+Get-StorageScaleUnit -FriendlyName SRV2* | Enable-StorageMaintenanceMode
+Get-StorageScaleUnit -FriendlyName SRV2* | Get-PhysicalDisk | Sort-Object SerialNumber | Format-Table SerialNumber,OperationalStatus,HealthStatus -AutoSize
+Get-VirtualDisk Vol-S2D | Format-Table FriendlyName,OperationalStatus,HealthStatus -AutoSize
+Get-ClusterGroup | Format-Table Name,OwnerNode,State -AutoSize
+"Escrito con SRV2 en mantenimiento" | Add-Content C:\ClusterStorage\Vol-S2D\inventario.txt; Get-Content C:\ClusterStorage\Vol-S2D\inventario.txt
+
+Name  State DrainStatus
+----  ----- -----------
+SRV2 Paused   Completed
+
+
+
+SerialNumber OperationalStatus   HealthStatus
+------------ -----------------   ------------
+SRV2-D1      In Maintenance Mode Warning     
+SRV2-D2      In Maintenance Mode Warning     
+SRV2-D3      In Maintenance Mode Warning     
+SRV2-D4      In Maintenance Mode Warning     
+
+
+
+FriendlyName OperationalStatus HealthStatus
+------------ ----------------- ------------
+Vol-S2D      Degraded          Warning     
+
+
+
+Name                                 OwnerNode  State
+----                                 ---------  -----
+Available Storage                    SRV1      Online
+Cluster Group                        SRV1      Online
+fd403a7e-edff-450d-9e7b-88b0bc5048cf SRV1      Online
+FS-CLU1                              SRV1      Online
+SDDC Group                           SRV1      Online
+VMHA01                               SRV1      Online
+
+
+Inventario 2027
+Escrito con SRV2 en mantenimiento
+

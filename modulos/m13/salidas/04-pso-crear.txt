@@ -1,0 +1,14 @@
+PS C:\> New-ADFineGrainedPasswordPolicy -Name PSO-Admins -Precedence 10 -MinPasswordLength 15 -ComplexityEnabled $true -PasswordHistoryCount 24 -MaxPasswordAge 60.00:00:00 -MinPasswordAge 1.00:00:00 -LockoutThreshold 3 -LockoutDuration 00:30:00 -LockoutObservationWindow 00:30:00 -ReversibleEncryptionEnabled $false
+New-ADFineGrainedPasswordPolicy -Name PSO-Soporte -Precedence 30 -MinPasswordLength 10 -ComplexityEnabled $true -PasswordHistoryCount 12 -MaxPasswordAge 90.00:00:00 -MinPasswordAge 1.00:00:00 -LockoutThreshold 3 -LockoutDuration 00:15:00 -LockoutObservationWindow 00:15:00 -ReversibleEncryptionEnabled $false
+Add-ADFineGrainedPasswordPolicySubject PSO-Admins -Subjects GG-Admins-T0
+Add-ADFineGrainedPasswordPolicySubject PSO-Soporte -Subjects GG-Soporte
+Get-ADFineGrainedPasswordPolicy -Filter * | Format-Table Name,Precedence,MinPasswordLength,LockoutThreshold,LockoutDuration,AppliesTo -AutoSize | Out-String -Width 200
+
+Name        Precedence MinPasswordLength LockoutThreshold LockoutDuration AppliesTo                                                                    
+----        ---------- ----------------- ---------------- --------------- ---------                                                                    
+PSO-Admins          10                15                3 00:30:00        {CN=GG-Admins-T0,OU=Administracion,OU=TechSystems,DC=techsystems,DC=internal}
+PSO-Soporte         30                10                3 00:15:00        {CN=GG-Soporte,OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal}
+
+
+
+

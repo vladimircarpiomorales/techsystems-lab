@@ -1,0 +1,28 @@
+PS C:\> New-SmbMapping -RemotePath \\srv1.techsystems.internal\Departamentos -TransportType QUIC -UserName TECHSYSTEMS\portega -Password Pa55w.rd | Format-Table Status,RemotePath -AutoSize
+Get-ChildItem \\srv1.techsystems.internal\Departamentos | Format-Table Name -AutoSize
+Get-SmbConnection -ServerName srv1.techsystems.internal | Format-Table ServerName,ShareName,Dialect,Signed,Encrypted -AutoSize
+(Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-SMBClient/Connectivity'; Id=30830} -MaxEvents 1).Message
+New-SmbMapping : Multiple mappings to shared resource(s) on a server, using more than one transport, are not allowed. Use a single transport for all mappings to a server and try again. 
+At line:1 char:94
++ ... tinue'; & { New-SmbMapping -RemotePath \\srv1.techsystems.internal\De ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (MSFT_SmbMapping:ROOT/Microsoft/...MSFT_SmbMapping) [New-SmbMapping], CimE    xception
+    + FullyQualifiedErrorId : Windows System Error 816,New-SmbMapping
+ 
+
+ServerName                ShareName     Dialect Signed Encrypted
+----------                ---------     ------- ------ ---------
+srv1.techsystems.internal Departamentos 3.1.1     True     False
+
+
+The SMB redirector selected the connection initiated with the following parameters:
+
+Server name: srv1.techsystems.internal
+Server socket address: 192.168.80.21:443
+Client socket address: 192.168.80.50:63308
+Connection ID: 0x6C45D1D0AAAA8529
+Client certificate thumbprint: 0x0000000000000000000000000000000000000000
+Transport: Quic
+Instance Name: \Device\LanmanRedirector
+Port Origin: The port was selected from the global registry settings.
+

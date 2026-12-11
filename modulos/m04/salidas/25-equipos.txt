@@ -1,0 +1,12 @@
+PS C:\> Get-ADComputer -Filter * -Properties OperatingSystem | Format-Table Name,DistinguishedName,OperatingSystem -AutoSize -Wrap | Out-String -Width 200
+
+Name  DistinguishedName                                               OperatingSystem                          
+----  -----------------                                               ---------------                          
+DC1   CN=DC1,OU=Domain Controllers,DC=techsystems,DC=internal         Windows Server 2025 Datacenter Evaluation
+DC2   CN=DC2,OU=Domain Controllers,DC=techsystems,DC=internal         Windows Server 2025 Datacenter Evaluation
+RODC1 CN=RODC1,OU=Domain Controllers,DC=techsystems,DC=internal                                                
+SRV1  CN=SRV1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal Windows Server 2025 Datacenter Evaluation
+SRV2  CN=SRV2,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal Windows Server 2025 Datacenter Evaluation
+
+
+

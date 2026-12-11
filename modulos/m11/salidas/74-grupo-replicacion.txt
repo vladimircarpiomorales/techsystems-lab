@@ -1,0 +1,31 @@
+PS C:\> New-DfsReplicationGroup -GroupName RG-Plantillas -DomainName techsystems.internal | Out-Null
+New-DfsReplicatedFolder -GroupName RG-Plantillas -FolderName Plantillas -DfsnPath \\techsystems.internal\Empresa\Plantillas | Out-Null
+Add-DfsrMember -GroupName RG-Plantillas -ComputerName SRV1,SRV2 | Out-Null
+Add-DfsrConnection -GroupName RG-Plantillas -SourceComputerName SRV1 -DestinationComputerName SRV2 | Format-Table SourceComputerName,DestinationComputerName,Enabled -AutoSize
+Set-DfsrMembership -GroupName RG-Plantillas -FolderName Plantillas -ComputerName SRV1 -ContentPath E:\Compartido\Plantillas -PrimaryMember $true -StagingPathQuotaInMB 4096 -Force | Out-Null
+Set-DfsrMembership -GroupName RG-Plantillas -FolderName Plantillas -ComputerName SRV2 -ContentPath E:\Compartido\Plantillas -StagingPathQuotaInMB 4096 -Force | Out-Null
+Get-DfsrMembership -GroupName RG-Plantillas | Format-Table ComputerName,ContentPath,PrimaryMember,ReadOnly,StagingPathQuotaInMB,Enabled -AutoSize
+Get-DfsrConnection -GroupName RG-Plantillas | Format-Table SourceComputerName,DestinationComputerName,Enabled -AutoSize
+The -DfsnPath parameter is not validated. An incorrect path will not produce an error.
+
+SourceComputerName DestinationComputerName Enabled
+------------------ ----------------------- -------
+SRV1               SRV2                       True
+SRV2               SRV1                       True
+
+
+
+ComputerName ContentPath              PrimaryMember ReadOnly StagingPathQuotaInMB Enabled
+------------ -----------              ------------- -------- -------------------- -------
+SRV1         E:\Compartido\Plantillas          True    False                 4096    True
+SRV2         E:\Compartido\Plantillas         False    False                 4096    True
+
+
+
+SourceComputerName DestinationComputerName Enabled
+------------------ ----------------------- -------
+SRV1               SRV2                       True
+SRV2               SRV1                       True
+
+
+

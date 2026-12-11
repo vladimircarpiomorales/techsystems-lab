@@ -1,0 +1,13 @@
+PS C:\> Remove-ADGroupMember "Backup Operators" -Members jpena -Confirm:$false
+$r = [adsi]"LDAP://DC1/RootDSE"; $r.Put("runProtectAdminGroupsTask",1); $r.SetInfo(); Start-Sleep 15
+"jpena en grupos protegidos: " + ((Get-ADUser jpena -Properties MemberOf).MemberOf -match "Backup").Count
+Get-ADUser jpena -Properties adminCount,nTSecurityDescriptor | Format-List adminCount,@{n="HerenciaCortada";e={$_.nTSecurityDescriptor.AreAccessRulesProtected}}
+jpena en grupos protegidos: 0
+
+
+adminCount      : 1
+HerenciaCortada : True
+
+
+
+

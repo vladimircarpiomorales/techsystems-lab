@@ -1,0 +1,16 @@
+PS C:\> klist purge -li 0x3e7 | Out-Null
+"--- SPN que existe:"; klist get HTTP/web.techsystems.internal -li 0x3e7 | Select-String "Error|retrieved" | Select -First 2
+"--- SPN que no existe:"; klist get HTTP/nadie.techsystems.internal -li 0x3e7 | Select-String "Error|retrieved" | Select -First 2
+"--- 0x6fb:"; net helpmsg 1787
+--- SPN que existe:
+
+A ticket to HTTP/web.techsystems.internal has been retrieved successfully.
+--- SPN que no existe:
+Error calling API LsaCallAuthenticationPackage (GetTicket substatus): 0x6fb
+--- 0x6fb:
+
+The security database on the server does not have a computer account for this workstation trust relationship.
+
+
+
+

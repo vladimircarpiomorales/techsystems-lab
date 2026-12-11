@@ -1,0 +1,37 @@
+PS C:\> Get-DnsServerTrustAnchor -Name tienda.internal 2>&1 | Out-String -Width 150
+Get-DnsServerZone | Where-Object ZoneName -eq TrustAnchors | Format-Table ZoneName,ZoneType,IsDsIntegrated,ReplicationScope -AutoSize
+Resolve-DnsName tienda.internal -Type DS -Server 127.0.0.1 -DnsOnly 2>&1 | Out-String -Width 150
+Get-ChildItem C:\Windows\System32\dns\dsset-* | Format-Table Name,Length -AutoSize
+Get-Content C:\Windows\System32\dns\dsset-tienda.internal
+Failed to enumerate the trust anchors for the input trust point tienda.internal on server DC1.
+    + CategoryInfo          : ObjectNotFound: (DC1:root/Microsoft/...rverTrustAnchor) [Get-DnsServerTrustAnchor], CimE    xception
+    + FullyQualifiedErrorId : WIN32 9714,Get-DnsServerTrustAnchor
+    + PSComputerName        : DC1
+ 
+
+Name                        Type TTL   Section    PrimaryServer               NameAdministrator           SerialNumber
+----                        ---- ---   -------    -------------               -----------------           ------------
+tienda.internal             SOA  3600  Authority  dc1.techsystems.internal    hostmaster.techsystems.inte 4           
+                                                                              rnal                                    
+
+
+
+
+Name                  Length
+----                  ------
+dsset-tienda.internal    630
+
+
+tienda.internal.        3600	IN  DS	46831 8 1 (
+                        		BAA04E8AE5C9524970889CEFB0A7C9A4C873
+                        		B6D2 )
+                        3600	IN  DS	46831 8 2 (
+                        		19AD1BEB1698793FCE86BEF286D8EAB1FB8E
+                        		21AC9EA6A6A945213B1D1F24117C )
+                        3600	IN  DS	31 8 1 (
+                        		03863133FD89025EB70048192AF8DA2466DD
+                        		0E23 )
+                        3600	IN  DS	31 8 2 (
+                        		37EC8BDE6571C06BD89BB4544882363CD7FF
+                        		5944F69A1090E4FF507A9B64AAD8 )
+

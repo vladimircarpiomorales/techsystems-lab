@@ -1,0 +1,10 @@
+PS C:\> Invoke-Command DC1,DC2,SRV1 { Get-SmbServerConfiguration | Select-Object @{n="Equipo";e={$env:COMPUTERNAME}},RequireSecuritySignature,EnableSMB1Protocol } | Format-Table Equipo,RequireSecuritySignature,EnableSMB1Protocol -AutoSize
+
+Equipo RequireSecuritySignature EnableSMB1Protocol
+------ ------------------------ ------------------
+DC1                        True              False
+SRV1                       True              False
+DC2                        True              False
+
+
+

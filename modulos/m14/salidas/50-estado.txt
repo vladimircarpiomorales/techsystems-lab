@@ -1,0 +1,67 @@
+PS C:\> repadmin /replsummary
+repadmin /showrepl DC2 | Select-String "DSA Options|Site Options|DC=|Last attempt|was successful|failed" | Select -First 12 | % { $_.Line.Trim() }
+"--- copias de seguridad que conoce AD (repadmin /showbackup):"; repadmin /showbackup DC2 | Select -First 12
+dcdiag /s:DC2 /test:replications /q; "--- dcdiag /q sin errores = nada que mostrar"
+Replication Summary Start Time: 2026-12-09 17:56:09
+
+
+
+Beginning data collection for replication summary, this may take awhile:
+
+  ......
+
+
+
+
+
+Source DSA          largest delta    fails/total %%   error
+
+ DC1                       02m:10s    0 /   5    0  
+
+ DC2                       02m:58s    0 /   5    0  
+
+
+
+
+
+Destination DSA     largest delta    fails/total %%   error
+
+ DC1                       02m:58s    0 /   5    0  
+
+ DC2                       02m:10s    0 /   5    0  
+
+
+
+
+
+Experienced the following operational errors trying to retrieve replication information:
+
+          58 - RODC1.techsystems.internal
+
+DSA Options: IS_GC
+Site Options: (none)
+DC=techsystems,DC=internal
+Last attempt @ 2026-12-09 17:56:09 was successful.
+CN=Configuration,DC=techsystems,DC=internal
+Last attempt @ 2026-12-09 17:53:59 was successful.
+CN=Schema,CN=Configuration,DC=techsystems,DC=internal
+Last attempt @ 2026-12-09 17:53:59 was successful.
+DC=DomainDnsZones,DC=techsystems,DC=internal
+Last attempt @ 2026-12-09 17:53:59 was successful.
+DC=ForestDnsZones,DC=techsystems,DC=internal
+Last attempt @ 2026-12-09 17:53:59 was successful.
+--- copias de seguridad que conoce AD (repadmin /showbackup):
+
+
+Loc.USN                           Originating DSA  Org.USN  Org.Time/Date        Ver Attribute
+
+=======                           =============== ========= =============        === =========
+
+DC=ForestDnsZones,DC=techsystems,DC=internal
+
+  61532      2975601f-15f3-4c37-802f-d2b9b2fba7d8     62147 2026-12-09 15:55:09    3 dSASignature
+
+DC=DomainDnsZones,DC=techsystems,DC=internal
+
+--- dcdiag /q sin errores = nada que mostrar
+

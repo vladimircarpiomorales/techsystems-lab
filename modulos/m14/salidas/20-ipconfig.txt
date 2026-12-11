@@ -1,0 +1,25 @@
+PS C:\> Get-NetIPConfiguration | Format-List InterfaceAlias,IPv4Address,IPv4DefaultGateway,DNSServer,NetProfile
+ipconfig /all | Select-String "Host Name|Primary Dns Suffix|DHCP Enabled|IPv4 Address|Lease Obtained|DHCP Server|DNS Servers|Connection-specific DNS Suffix  "
+
+
+InterfaceAlias     : Ethernet
+IPv4Address        : {192.168.80.50}
+IPv4DefaultGateway : {MSFT_NetRoute (InstanceID = ":8:8:8:9:55@55;C?8;@B8B:8;55;")}
+DNSServer          : {MSFT_DNSClientServerAddress (Name = "6", CreationClassName = "", SystemCreationClassName = "", SystemName = "23"), MSFT_DNSClientServerAddress (Name = "6", CreationClassName = 
+                     "", SystemCreationClassName = "", SystemName = "2")}
+NetProfile         : MSFT_NetConnectionProfile (InstanceID = "{F02A4E50-281F-4D1E-BD3C-C0D8813410BF}")
+
+
+
+
+   Host Name . . . . . . . . . . . . : CLI
+   Primary Dns Suffix  . . . . . . . : techsystems.internal
+   Connection-specific DNS Suffix  . : techsystems.internal
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.80.50(Preferred) 
+   Lease Obtained. . . . . . . . . . : mi�rcoles, 9 de diciembre de 2026 13:51:45
+   DHCP Server . . . . . . . . . . . : 192.168.80.10
+   DNS Servers . . . . . . . . . . . : 192.168.80.10
+
+
+

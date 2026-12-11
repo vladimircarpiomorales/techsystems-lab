@@ -1,0 +1,36 @@
+PS C:\> net use \\srv1\Marketing /user:TECHSYSTEMS\lromero Pa55w.rd | Out-Null
+"--- cancion.mp3:"; Set-Content \\srv1\Marketing\cancion.mp3 'x'
+"--- informe.docx:"; Set-Content \\srv1\Marketing\informe.docx 'x'; "ok"
+"--- renombrar informe.docx a informe.mp3:"; Rename-Item \\srv1\Marketing\informe.docx informe.mp3
+"--- Videos\anuncio.mp4 (excepción):"; Set-Content \\srv1\Marketing\Videos\anuncio.mp4 'x'; "ok"
+"--- Videos\setup.exe (la excepción solo es de audio/vídeo):"; Set-Content \\srv1\Marketing\Videos\setup.exe 'x'
+net use * /delete /y 2>&1 | Out-Null
+--- cancion.mp3:
+Set-Content : Access to the path '\\srv1\Marketing\cancion.mp3' is denied.
+At line:2 char:21
++ "--- cancion.mp3:"; Set-Content \\srv1\Marketing\cancion.mp3 'x'
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Marketing\cancion.mp3:String) [Set-Content], UnauthorizedAcces    sException
+    + FullyQualifiedErrorId : GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.SetContentCommand
+ 
+--- informe.docx:
+ok
+--- renombrar informe.docx a informe.mp3:
+Rename-Item : Access to the path is denied.
+At line:4 char:46
++ ...  informe.mp3:"; Rename-Item \\srv1\Marketing\informe.docx informe.mp3
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Marketing\informe.docx:String) [Rename-Item], UnauthorizedAcce    ssException
+    + FullyQualifiedErrorId : RenameItemUnauthorizedAccessError,Microsoft.PowerShell.Commands.RenameItemCommand
+ 
+--- Videos\anuncio.mp4 (excepción):
+ok
+--- Videos\setup.exe (la excepción solo es de audio/vídeo):
+Set-Content : Access to the path '\\srv1\Marketing\Videos\setup.exe' is denied.
+At line:6 char:64
++ ...  de audio/vídeo):"; Set-Content \\srv1\Marketing\Videos\setup.exe 'x'
++                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Marketing\Videos\setup.exe:String) [Set-Content], Unauthorized    AccessException
+    + FullyQualifiedErrorId : GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.SetContentCommand
+ 
+

@@ -1,0 +1,25 @@
+PS C:\> $h = Get-Content (Get-ChildItem C:\SRTest\*.html).FullName -Raw
+$t = ($h -replace "(?s)<script.*?</script>","" -replace "(?s)<style.*?</style>","" -replace "<[^>]+>"," ") -replace "\s+"," "
+$t = $t.Substring($t.IndexOf("The following tests were attempted"))
+($t -creplace "((?:[A-Z][a-z]+ ){1,4}Test:)", "`n`$1") -split "`n" | Select-Object -Skip 1 | ForEach-Object { $_.Trim().Substring(0,[math]::Min(230,$_.Trim().Length)) } | Out-String -Width 300
+Test Volume Availability Test: Volume G: exists on SRV1
+Volume Availability Test: Volume L: exists on SRV1
+Volume Availability Test: Volume G: exists on SRV2
+Volume Availability Test: Volume L: exists on SRV2
+Partition Style Test: Partition G: on SRV1 is a GPT-style partition
+Partition Style Test: Partition L: on SRV1 is a GPT-style partition
+Partition Style Test: Partition G: on SRV2 is a GPT-style partition
+Partition Style Test: Partition L: on SRV2 is a GPT-style partition
+Volume Size Test: Volume G: on SRV1 and G: on SRV2 are identical in size
+File System Test: File system on volume L: on SRV1 is NTFS
+File System Test: File system on volume L: on SRV2 is NTFS
+Disk Sector Size Test: Sector size of the volume G: on SRV1 and G: on SRV2 is identical
+Log Disk Sector Size Test: Sector size of the volume L: on SRV1 and L: on SRV2 is identical Log
+Volume Free Disk Space Test: The log volume L: in SRV1 has enough free space to hold the recommended log volume size of 8 GB Log
+Volume Free Disk Space Test: The log volume L: in SRV2 has enough free space to hold the recommended log volume size of 8 GB
+Remote Server Management Test: Target server SRV2 can be managed remotely using WMI SMB
+Connectivity Test: Firewalls are configured to allow SMB protocol traffic to and from SRV2
+Network Latency Test: The roundtrip average latency between the source server SRV1 and target server SRV2 is within the recommended latency threshold of 5 milliseconds
+Physical Memory Requirement Test: SRV1 meets the physical memory requirement to deploy Storage
+Replica Physical Memory Requirement Test: SRV2 meets the physical memory requirement to deploy Storage Replica Initial Synchronization Performance Tests Initial Sync Time This test simulated writing a series of 2MB IOs over SMB pr
+

@@ -1,0 +1,24 @@
+PS C:\> $g = "C:\Windows\SYSVOL\domain\Policies\{31B2F340-016D-11D2-945F-00C04FB984F9}"   # Default Domain Policy
+"--- antes:"; Select-String "LockoutBadCount|ResetLockoutCount|LockoutDuration" "$g\MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf" | ForEach-Object Line; Get-Content $g\GPT.INI | Select-String Version
+Set-ADDefaultDomainPasswordPolicy -Identity techsystems.internal -LockoutThreshold 10 -LockoutDuration 00:10:00 -LockoutObservationWindow 00:10:00
+Start-Sleep 30
+"--- 30 s después (nadie ha tocado la GPO):"; Select-String "LockoutBadCount|ResetLockoutCount|LockoutDuration" "$g\MACHINE\Microsoft\Windows NT\SecEdit\GptTmpl.inf" | ForEach-Object Line; Get-Content $g\GPT.INI | Select-String Version
+Get-GPO "Default Domain Policy" | Format-List ModificationTime
+--- antes:
+LockoutBadCount = 0
+
+Version=3
+--- 30 s después (nadie ha tocado la GPO):
+LockoutBadCount = 10
+ResetLockoutCount = 10
+LockoutDuration = 10
+Version=4
+
+
+
+
+ModificationTime : 09/12/2026 13:15:22
+
+
+
+

@@ -1,0 +1,8 @@
+PS C:\> foreach ($b in "DC=techsystems,DC=internal","DC=DomainDnsZones,DC=techsystems,DC=internal","DC=ForestDnsZones,DC=techsystems,DC=internal") { "--- $b"; Get-ADObject -SearchBase $b -LDAPFilter "(name=*CNF:*)" -IncludeDeletedObjects -Properties whenCreated,isDeleted | Format-Table @{n="Nombre";e={$_.Name -replace "\n"," "}},ObjectClass,isDeleted,whenCreated -AutoSize | Out-String -Width 200 }
+--- DC=techsystems,DC=internal
+
+--- DC=DomainDnsZones,DC=techsystems,DC=internal
+
+--- DC=ForestDnsZones,DC=techsystems,DC=internal
+
+

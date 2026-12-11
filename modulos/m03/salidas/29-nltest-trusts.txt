@@ -1,0 +1,5 @@
+PS C:\> nltest /domain_trusts /all_trusts
+List of domain trusts:
+    0: DATACORP datacorp.internal (NT 5) (Direct Outbound) (Direct Inbound) ( Attr: foresttrans )
+    1: TECHSYSTEMS techsystems.internal (NT 5) (Forest Tree Root) (Primary Domain) (Native)
+The command completed successfully

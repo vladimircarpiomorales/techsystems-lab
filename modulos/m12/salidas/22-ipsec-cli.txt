@@ -1,0 +1,14 @@
+PS C:\> New-NetIPsecRule -DisplayName "TS-IPsec-Intranet" -Protocol TCP -RemoteAddress 192.168.80.21 -RemotePort 80 -InboundSecurity Request -OutboundSecurity Request | Format-List DisplayName,InboundSecurity,OutboundSecurity,PrimaryStatus
+(Invoke-WebRequest http://srv1/index.html -UseBasicParsing -TimeoutSec 8).Content
+
+
+DisplayName      : TS-IPsec-Intranet
+InboundSecurity  : Request
+OutboundSecurity : Request
+PrimaryStatus    : OK
+
+
+
+SRV1 - intranet de TechSystems
+
+

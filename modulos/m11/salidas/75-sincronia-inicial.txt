@@ -1,0 +1,22 @@
+PS C:\> Update-DfsrConfigurationFromAD -ComputerName SRV1,SRV2
+$n = 0; do { Start-Sleep 10; $n++; $e = Get-WinEvent -ComputerName SRV2 -FilterHashtable @{LogName="DFS Replication"; Id=4104} -MaxEvents 1 -ErrorAction SilentlyContinue } until ($e -or $n -ge 40)
+"esperado: $($n*10) s"
+foreach ($s in "SRV1","SRV2") { "--- $s"; Get-WinEvent -ComputerName $s -FilterHashtable @{LogName="DFS Replication"; StartTime=(Get-Date).AddMinutes(-15)} | Where-Object Id -in 4102,4104,4112,2010,6020 | Sort-Object TimeCreated | Format-Table TimeCreated,Id,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -Wrap }
+esperado: 10 s
+--- SRV1
+
+TimeCreated          Id Mensaje                                                                                                                                                                         
+-----------          -- -------                                                                                                                                                                         
+09/12/2026 1:37:32 4112 The DFS Replication service initialized the replicated folder at local path E:\Compartido\Plantillas. This member is the designated primary member for this replicated folder.  
+
+
+--- SRV2
+
+TimeCreated          Id Mensaje                                                                                                                                                                         
+-----------          -- -------                                                                                                                                                                         
+09/12/2026 1:37:32 4102 The DFS Replication service initialized the replicated folder at local path E:\Compartido\Plantillas and is waiting to perform initial replication. The replicated folder will  
+                        remain in this state until it has received replicated data, directly or indirectly, from the designated primary member.                                                         
+09/12/2026 1:37:33 4104 The DFS Replication service successfully finished initial replication on the replicated folder at local path E:\Compartido\Plantillas.                                          
+
+
+

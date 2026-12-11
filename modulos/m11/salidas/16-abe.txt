@@ -1,0 +1,18 @@
+PS C:\> Set-SmbShare Departamentos -FolderEnumerationMode AccessBased -Force
+Get-SmbShare Departamentos | Format-Table Name,FolderEnumerationMode -AutoSize
+"--- la sesión del paso 15 sigue viva (net use /delete no la cierra) y ABE solo vale en conexiones nuevas:"
+Get-SmbSession | Format-Table ClientComputerName,ClientUserName,SecondsExists -AutoSize
+Get-SmbSession | Where-Object ClientComputerName -eq 192.168.80.50 | Close-SmbSession -Force
+
+Name          FolderEnumerationMode
+----          ---------------------
+Departamentos           AccessBased
+
+
+--- la sesión del paso 15 sigue viva (net use /delete no la cierra) y ABE solo vale en conexiones nuevas:
+
+ClientComputerName ClientUserName      SecondsExists
+------------------ --------------      -------------
+192.168.80.50      TECHSYSTEMS\portega            23
+
+

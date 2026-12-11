@@ -1,0 +1,12 @@
+PS C:\> Set-NetFirewallRule -DisplayName "TS-Intranet-HTTP" -Authentication Required -Encryption Required
+Get-NetFirewallRule -DisplayName "TS-Intranet-HTTP" | Get-NetFirewallSecurityFilter | Format-List Authentication,Encryption,RemoteMachine,OverrideBlockRules
+Get-NetIPsecQuickModeSA | Remove-NetIPsecQuickModeSA -ErrorAction SilentlyContinue; Get-NetIPsecMainModeSA | Remove-NetIPsecMainModeSA -ErrorAction SilentlyContinue
+
+
+Authentication     : Required
+Encryption         : Required
+RemoteMachine      : Any
+OverrideBlockRules : False
+
+
+

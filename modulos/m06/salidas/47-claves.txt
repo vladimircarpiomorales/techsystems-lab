@@ -1,0 +1,22 @@
+PS C:\> Get-DnsServerSigningKey -ZoneName tienda.internal | Format-Table KeyType,CryptoAlgorithm,KeyLength,KeyStorageProvider,CurrentState,IsRolloverEnabled,RolloverPeriod -AutoSize
+Get-DnsServerResourceRecord -ZoneName tienda.internal | Group-Object RecordType | Format-Table Name,Count -AutoSize
+
+KeyType        CryptoAlgorithm KeyLength KeyStorageProvider                      CurrentState IsRolloverEnabled RolloverPeriod
+-------        --------------- --------- ------------------                      ------------ ----------------- --------------
+KeySigningKey  RsaSha256            2048 Microsoft Software Key Storage Provider Active                    True 755.00:00:00  
+ZoneSigningKey RsaSha256            1024 Microsoft Software Key Storage Provider Active                    True 90.00:00:00   
+
+
+
+Name       Count
+----       -----
+NS             1
+SOA            1
+RRSIG         10
+DNSKEY         4
+NSEC3PARAM     1
+NSEC3          3
+A              2
+
+
+

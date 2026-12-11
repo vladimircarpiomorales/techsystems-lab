@@ -1,0 +1,10 @@
+PS C:\> Set-ADReplicationSiteLink MAD-VLC -Replace @{options=1} -Credential $c; Get-ADReplicationSiteLink MAD-VLC -Properties options | Format-List Name,Cost,ReplicationFrequencyInMinutes,options
+
+
+Name                          : MAD-VLC
+Cost                          : 100
+ReplicationFrequencyInMinutes : 15
+options                       : 1
+
+
+

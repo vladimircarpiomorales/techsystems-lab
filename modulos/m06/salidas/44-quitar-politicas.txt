@@ -1,0 +1,20 @@
+PS C:\> Get-DnsServerQueryResolutionPolicy | Format-Table Name,Action,Level,ProcessingOrder -AutoSize
+Remove-DnsServerQueryResolutionPolicy -Name BloquearApuestas -Force; Remove-DnsServerQueryResolutionPolicy -Name IgnorarTXTPuestos -Force; Remove-DnsServerQueryResolutionPolicy -Name ServidoresSinInternet -Force
+Remove-DnsServerRecursionScope -Name SinInternet -Force
+Get-DnsServerQueryResolutionPolicy | Format-Table Name,Action,Level -AutoSize
+Get-DnsServerQueryResolutionPolicy -ZoneName techsystems.internal | Format-Table Name,Action,Level -AutoSize
+
+Name                  Action Level  ProcessingOrder
+----                  ------ -----  ---------------
+BloquearApuestas      Deny   Server               1
+IgnorarTXTPuestos     Ignore Server               2
+ServidoresSinInternet Allow  Server               1
+
+
+
+Name            Action Level
+----            ------ -----
+IntranetPuestos Allow  Zone 
+
+
+

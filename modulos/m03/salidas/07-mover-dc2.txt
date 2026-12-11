@@ -1,0 +1,9 @@
+PS C:\> Move-ADDirectoryServer -Identity DC2 -Site Valencia -Credential $c; Move-ADDirectoryServer -Identity RODC1 -Site Valencia -Credential $c; Get-ADDomainController -Filter * | Format-Table Name,Site,IsReadOnly -AutoSize
+
+Name  Site     IsReadOnly
+----  ----     ----------
+DC1   Madrid        False
+DC2   Valencia      False
+RODC1 Valencia       True
+
+

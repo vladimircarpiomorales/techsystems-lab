@@ -1,0 +1,32 @@
+PS C:\> Get-VM WEB01 | Format-Table Name,State,ReplicationState,ReplicationHealth,ReplicationMode -AutoSize
+Get-VMHardDiskDrive WEB01 | Format-Table Path -AutoSize
+Get-VHD (Get-VMHardDiskDrive WEB01).Path | Format-List VhdType,ParentPath,FileSize
+Get-ChildItem V:\Replica -Recurse -Include *.vhdx,*.avhdx,*.hrl | Format-Table FullName,@{n="MB";e={[int]($_.Length/1MB)}} -AutoSize | Out-String -Width 200
+
+Name  State ReplicationState ReplicationHealth ReplicationMode
+----  ----- ---------------- ----------------- ---------------
+WEB01   Off      Replicating            Normal         Replica
+
+
+
+Path                                                                                         
+----                                                                                         
+V:\Replica\Hyper-V Replica\Virtual hard disks\903AF092-13B6-4845-BCA2-BA89791DCFEC\WEB01.vhdx
+
+
+
+
+VhdType    : Differencing
+ParentPath : V:\Replica\Hyper-V Replica\Virtual hard disks\903AF092-13B6-4845-BCA2-BA89791DCFEC\ws2025-core.vhdx
+FileSize   : 10015997952
+
+
+
+
+FullName                                                                                              MB
+--------                                                                                              --
+V:\Replica\Hyper-V Replica\Virtual hard disks\903AF092-13B6-4845-BCA2-BA89791DCFEC\WEB01.vhdx       9552
+V:\Replica\Hyper-V Replica\Virtual hard disks\903AF092-13B6-4845-BCA2-BA89791DCFEC\ws2025-core.vhdx 7652
+
+
+

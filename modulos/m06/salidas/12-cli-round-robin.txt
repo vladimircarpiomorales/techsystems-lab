@@ -1,0 +1,5 @@
+PS C:\> 1..4 | ForEach-Object { Clear-DnsClientCache; (Resolve-DnsName app.techsystems.internal -Type A).IPAddress -join "  " }
+192.168.80.21  192.168.80.22
+192.168.80.22  192.168.80.21
+192.168.80.22  192.168.80.21
+192.168.80.22  192.168.80.21

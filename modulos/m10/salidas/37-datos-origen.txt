@@ -1,0 +1,7 @@
+PS C:\> "Pedido 1001 - TechSystems" | Set-Content G:\pedidos.txt; Get-ChildItem G:\ | Format-Table Name,Length -AutoSize
+
+Name        Length
+----        ------
+pedidos.txt     27
+
+

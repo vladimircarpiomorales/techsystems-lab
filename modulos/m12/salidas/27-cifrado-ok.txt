@@ -1,0 +1,11 @@
+PS C:\> (Invoke-WebRequest http://srv1/index.html -UseBasicParsing -TimeoutSec 8).StatusCode
+Get-NetIPsecQuickModeSA | Format-Table Direction,FirstTransformType,FirstIntegrityAlgorithm,FirstCipherAlgorithm,RemotePort -AutoSize
+200
+
+Direction FirstTransformType FirstIntegrityAlgorithm FirstCipherAlgorithm RemotePort
+--------- ------------------ ----------------------- -------------------- ----------
+  Inbound   EspAuthAndCipher                  SHA256               AES256         80
+ Outbound   EspAuthAndCipher                  SHA256               AES256         80
+
+
+

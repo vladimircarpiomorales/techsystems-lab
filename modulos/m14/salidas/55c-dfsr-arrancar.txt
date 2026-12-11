@@ -1,0 +1,13 @@
+PS C:\> Start-Service DFSR; dfsrdiag pollad | Select -Last 1; Start-Sleep 60
+$g = Get-GPO TS-Equipos-Base; "DC2: equipo AD={0} SYSVOL={1}" -f $g.Computer.DSVersion,$g.Computer.SysvolVersion
+Remove-GPRegistryValue -Name TS-Equipos-Base -Key "HKLM\Software\TechSystems" -ValueName Lab14 | Out-Null
+
+DC2: equipo AD=4 SYSVOL=4
+Remove-GPRegistryValue : Access is denied. (Exception from HRESULT: 0x80070005 (E_ACCESSDENIED))
+At line:3 char:1
++ Remove-GPRegistryValue -Name TS-Equipos-Base -Key "HKLM\Software\Tech ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Remove-GPRegistryValue], UnauthorizedAccessException
+    + FullyQualifiedErrorId : System.UnauthorizedAccessException,Microsoft.GroupPolicy.Commands.RemoveGPRegistryValueC 
+   ommand
+ 

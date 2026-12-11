@@ -1,0 +1,25 @@
+PS C:\> Get-Disk | Sort-Object Number | Format-Table Number,FriendlyName,SerialNumber,BusType,OperationalStatus,PartitionStyle,@{n="GB";e={$_.Size/1GB}} -AutoSize
+Get-StorageSetting | Format-List NewDiskPolicy
+"--- diskpart san:"; "san" | diskpart | Select-String "SAN"
+
+Number FriendlyName       SerialNumber BusType OperationalStatus PartitionStyle  GB
+------ ------------       ------------ ------- ----------------- --------------  --
+     0 Red Hat VirtIO                  SCSI    Online            GPT             60
+     1 Red Hat VirtIO                  SCSI    Online            GPT            100
+     2 QEMU QEMU HARDDISK SRV1-D1      SAS     Online            RAW             16
+     3 QEMU QEMU HARDDISK SRV1-D2      SAS     Online            RAW             16
+     4 QEMU QEMU HARDDISK SRV1-D3      SAS     Online            RAW             16
+     5 QEMU QEMU HARDDISK SRV1-D4      SAS     Online            RAW             16
+
+
+
+
+NewDiskPolicy : OfflineShared
+
+
+
+--- diskpart san:
+
+SAN Policy  : Offline Shared
+
+

@@ -1,0 +1,13 @@
+PS C:\> $s = Get-CimInstance Win32_ShadowCopy | Sort-Object InstallDate | Select-Object -First 1
+"shadow copy de las {0:T}: {1}" -f $s.InstallDate, $s.DeviceObject
+cmd /c mklink /d C:\Sombra "$($s.DeviceObject)\"
+"--- balance.txt en la shadow copy:"; Get-Content C:\Sombra\Compartido\Contabilidad\balance.txt
+Copy-Item C:\Sombra\Compartido\Contabilidad\balance.txt E:\Compartido\Contabilidad\balance.txt -Force
+"--- restaurado:"; Get-Content E:\Compartido\Contabilidad\balance.txt
+cmd /c rmdir C:\Sombra
+shadow copy de las 1:48:19: \\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy7
+symbolic link created for C:\Sombra <<===>> \\?\GLOBALROOT\Device\HarddiskVolumeShadowCopy7\
+--- balance.txt en la shadow copy:
+Balance 2026
+--- restaurado:
+Balance 2026

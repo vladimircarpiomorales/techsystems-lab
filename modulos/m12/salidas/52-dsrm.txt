@@ -1,0 +1,25 @@
+PS C:\> $g = New-GPO -Name "TS-LAPS-DC" -Comment "Windows LAPS en los DC: copia de la contraseña DSRM (solo cifrada)"
+$k = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS"
+@{BackupDirectory=2; ADPasswordEncryptionEnabled=1; ADBackupDSRMPassword=1; PasswordAgeDays=30}.GetEnumerator() | ForEach-Object { Set-GPRegistryValue -Guid $g.Id -Key $k -ValueName $_.Key -Type DWord -Value $_.Value | Out-Null }
+New-GPLink -Guid $g.Id -Target "OU=Domain Controllers,DC=techsystems,DC=internal" | Out-Null
+gpupdate /target:computer /force | Out-Null; Invoke-LapsPolicyProcessing
+Get-LapsADPassword -Identity DC1 -AsPlainText | Format-List ComputerName,Account,Password,Source,DecryptionStatus
+Get-ADComputer DC1 -Properties msLAPS-EncryptedDSRMPassword | Format-List Name,@{n="msLAPS-EncryptedDSRMPassword";e={"{0} bytes" -f $_."msLAPS-EncryptedDSRMPassword".Length}}
+
+
+ComputerName     : DC1
+Account          : Administrator
+Password         : 94$DS#z(]e7,y6
+Source           : EncryptedDSRMPassword
+DecryptionStatus : Success
+
+
+
+
+
+Name                         : DC1
+msLAPS-EncryptedDSRMPassword : 1303 bytes
+
+
+
+

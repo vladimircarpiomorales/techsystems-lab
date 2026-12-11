@@ -1,0 +1,28 @@
+PS C:\> New-GPO TS-Servidores-Updates | Out-Null
+Set-GPRegistryValue -Name TS-Servidores-Updates -Key "HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU" -ValueName AUOptions -Type DWord -Value 3 | Out-Null
+Set-GPRegistryValue -Name TS-Servidores-Updates -Key "HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate\AU" -ValueName NoAutoUpdate -Type DWord -Value 0 | Out-Null
+New-GPLink -Name TS-Servidores-Updates -Target "OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal" | Format-Table DisplayName,Enabled,Target -AutoSize | Out-String -Width 200
+Invoke-GPUpdate -Computer SRV1 -Target Computer -Force -RandomDelayInMinutes 0; Start-Sleep 20
+Invoke-Command SRV1 { Get-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU | Select NoAutoUpdate,AUOptions } | Format-Table NoAutoUpdate,AUOptions -AutoSize
+
+DisplayName           Enabled Target                                                 
+-----------           ------- ------                                                 
+TS-Servidores-Updates    True OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+
+
+
+Invoke-GPUpdate :  Computer "SRV1" is not responding. The target computer is either turned off or Remote Scheduled Tasks Management Firewall rules are disabled.
+Parameter name: computer
+At line:5 char:1
++ Invoke-GPUpdate -Computer SRV1 -Target Computer -Force -RandomDelayIn ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationTimeout: (:) [Invoke-GPUpdate], ArgumentException
+    + FullyQualifiedErrorId : COMException,Microsoft.GroupPolicy.Commands.InvokeGPUpdateCommand
+ 
+
+NoAutoUpdate AUOptions
+------------ ---------
+                     3
+
+
+

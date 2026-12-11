@@ -1,0 +1,9 @@
+PS C:\> Set-DhcpServerSetting -ConflictDetectionAttempts 1
+Get-DhcpServerSetting | Format-List ConflictDetectionAttempts
+
+
+ConflictDetectionAttempts : 1
+
+
+
+

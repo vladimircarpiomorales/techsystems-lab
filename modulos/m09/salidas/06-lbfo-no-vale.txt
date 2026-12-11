@@ -1,0 +1,21 @@
+PS C:\> New-NetLbfoTeam -Name EquipoLBFO -TeamMembers "Ethernet 3" -TeamingMode SwitchIndependent -Confirm:$false | Format-Table Name,TeamingMode,LoadBalancingAlgorithm,Status -AutoSize
+Start-Sleep 5
+"--- switch sobre el team LBFO:"
+New-VMSwitch -Name SobreLBFO -NetAdapterName EquipoLBFO -AllowManagementOS $false
+Remove-NetLbfoTeam -Name EquipoLBFO -Confirm:$false
+
+Name             TeamingMode LoadBalancingAlgorithm Status
+----             ----------- ---------------------- ------
+EquipoLBFO SwitchIndependent                Dynamic     Up
+
+
+--- switch sobre el team LBFO:
+New-VMSwitch : Failed while adding virtual Ethernet switch connections.
+An LBFO team may not be attached to the Hyper-V Virtual Switch. If teaming is required, use the 'New-VMSwitch' to 
+create a Switch Embedded Team (SET). For more information, please see: https://go.microsoft.com/fwlink/?linkid=2185083.
+At line:4 char:1
++ New-VMSwitch -Name SobreLBFO -NetAdapterName EquipoLBFO -AllowManagem ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [New-VMSwitch], VirtualizationException
+    + FullyQualifiedErrorId : OperationFailed,Microsoft.HyperV.PowerShell.Commands.NewVMSwitch
+ 

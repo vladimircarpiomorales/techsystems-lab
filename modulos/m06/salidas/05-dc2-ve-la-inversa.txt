@@ -1,0 +1,11 @@
+PS C:\> repadmin /syncall DC2 /Ade | Select-Object -Last 2
+Start-Sleep 20
+Get-DnsServerZone -Name 80.168.192.in-addr.arpa | Format-List ZoneName,ZoneType,IsDsIntegrated,ReplicationScope
+
+
+The zone 80.168.192.in-addr.arpa was not found on server DC2.
+    + CategoryInfo          : ObjectNotFound: (80.168.192.in-addr.arpa:root/Microsoft/...S_DnsServerZone) [Get-DnsServ    erZone], CimException
+    + FullyQualifiedErrorId : WIN32 9601,Get-DnsServerZone
+    + PSComputerName        : DC2
+ 
+

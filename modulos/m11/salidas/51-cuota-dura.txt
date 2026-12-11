@@ -1,0 +1,24 @@
+PS C:\> $m = New-Item -ItemType Directory E:\Compartido\Marketing
+New-SmbShare -Name Marketing -Path $m.FullName -FullAccess "Authenticated Users" | Out-Null
+icacls $m.FullName /grant "TECHSYSTEMS\Domain Users:(OI)(CI)M" | Out-Null
+New-FsrmQuota -Path $m.FullName -Template "TS 50 MB" | Format-Table Path,Template,@{n="MB";e={$_.Size/1MB}},SoftLimit,MatchesTemplate -AutoSize
+fsutil file createnew E:\Compartido\Marketing\video-campaña.bin 46137344
+fsutil file createnew E:\Compartido\Marketing\fotos.bin 10485760
+Get-FsrmQuota E:\Compartido\Marketing | Format-List Path,@{n="UsoMB";e={[math]::Round($_.Usage/1MB,1)}},@{n="LimiteMB";e={$_.Size/1MB}},@{n="PicoMB";e={[math]::Round($_.PeakUsage/1MB,1)}}
+
+Path                    Template MB SoftLimit MatchesTemplate
+----                    -------- -- --------- ---------------
+E:\Compartido\Marketing TS 50 MB 50     False            True
+
+
+File E:\Compartido\Marketing\video-campaña.bin is created
+Error 112: There is not enough space on the disk.
+
+
+Path     : E:\Compartido\Marketing
+UsoMB    : 44
+LimiteMB : 50
+PicoMB   : 44
+
+
+

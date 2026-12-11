@@ -1,0 +1,32 @@
+PS C:\> Invoke-Command -ComputerName SRV1 {
+"Modo del lenguaje en SRV1: $($ExecutionContext.SessionState.LanguageMode)"
+$g = Get-Content C:\Lab\base-id.txt; $x = "C:\Lab\TS-Supl-Lab.xml"
+New-CIPolicy -FilePath $x -ScanPath C:\Lab -Level Hash -UserPEs -MultiplePolicyFormat 3>$null
+New-CIPolicy -FilePath C:\Lab\qga.xml -ScanPath "C:\Program Files\Qemu-ga" -Level Hash -UserPEs -MultiplePolicyFormat 3>$null
+Merge-CIPolicy -PolicyPaths $x,C:\Lab\qga.xml -OutputFilePath $x | Out-Null
+Set-CIPolicyIdInfo -FilePath $x -PolicyName "TS-Supl-Lab" -SupplementsBasePolicyID $g | Out-Null
+$t = Select-String -Path $x -Pattern "<PolicyType>|<BasePolicyID>|<PolicyID>" | ForEach-Object { $_.Line.Trim() }; $t
+$id = ((Select-String -Path $x -Pattern "<PolicyID>(.+)</PolicyID>").Matches[0].Groups[1].Value)
+ConvertFrom-CIPolicy -XmlFilePath $x -BinaryFilePath "C:\Lab\$id.cip" | Out-Null
+CiTool --update-policy "C:\Lab\$id.cip" -json | ConvertFrom-Json | Format-List
+(CiTool -lp -json | ConvertFrom-Json).Policies | Where-Object FriendlyName -like "TS-*" | Format-Table FriendlyName,IsEnforced,BasePolicyID -AutoSize
+"--- hola.exe:"; C:\Lab\hola.exe }
+Modo del lenguaje en SRV1: ConstrainedLanguage
+<BasePolicyID>{90567372-3A70-4A48-A57B-98B90A627222}</BasePolicyID>
+<PolicyID>{1CDAF462-D2D8-4AF3-82AB-3A69EEAF3502}</PolicyID>
+
+
+OperationResult : 0
+
+
+
+
+FriendlyName IsEnforced BasePolicyID                        
+------------ ---------- ------------                        
+TS-Supl-Lab        True 90567372-3a70-4a48-a57b-98b90a627222
+TS-Base            True 90567372-3a70-4a48-a57b-98b90a627222
+
+
+--- hola.exe:
+Hola desde una app sin firmar de TechSystems
+

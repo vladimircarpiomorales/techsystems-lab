@@ -1,0 +1,35 @@
+PS C:\> "IQN de este equipo: " + (Get-InitiatorPort).NodeAddress
+Set-Service MSiSCSI -StartupType Automatic; Start-Service MSiSCSI
+New-IscsiTargetPortal -TargetPortalAddress 192.168.80.11 | Format-Table TargetPortalAddress,TargetPortalPortNumber -AutoSize
+Get-IscsiTarget | Format-Table NodeAddress,IsConnected -AutoSize
+Get-IscsiTarget | Connect-IscsiTarget -IsPersistent $true | Format-Table TargetNodeAddress,InitiatorPortalAddress,IsPersistent -AutoSize
+Start-Sleep 5; Get-Disk | Where-Object BusType -eq iSCSI | Sort-Object Size | Format-Table Number,FriendlyName,BusType,OperationalStatus,@{n="GB";e={$_.Size/1GB}} -AutoSize
+IQN de este equipo: 0000000000000000 iqn.1991-05.com.microsoft:srv2.techsystems.internal
+
+TargetPortalAddress TargetPortalPortNumber
+------------------- ----------------------
+192.168.80.11                         3260
+
+
+
+NodeAddress                               IsConnected
+-----------                               -----------
+iqn.1991-05.com.microsoft:dc2-clu1-target       False
+
+
+
+Number FriendlyName    BusType OperationalStatus GB
+------ ------------    ------- ----------------- --
+     4 MSFT Virtual HD iSCSI   Offline            1
+     5 MSFT Virtual HD iSCSI   Offline           10
+     6 MSFT Virtual HD iSCSI   Offline           20
+
+
+Connect-IscsiTarget : The target has already been logged in via an iSCSI session. 
+At line:5 char:19
++ Get-IscsiTarget | Connect-IscsiTarget -IsPersistent $true | Format-Ta ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (MSFT_iSCSITarget:ROOT/Microsoft/...SFT_iSCSITarget) [Connect-IscsiTarget] 
+   , CimException
+    + FullyQualifiedErrorId : HRESULT 0xefff003f,Connect-IscsiTarget
+ 

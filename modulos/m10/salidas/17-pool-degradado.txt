@@ -1,0 +1,33 @@
+PS C:\> Start-Sleep 10
+Get-PhysicalDisk | Where-Object SerialNumber -like "SRV1-D*" | Sort-Object SerialNumber | Format-Table SerialNumber,OperationalStatus,HealthStatus,Usage -AutoSize
+Get-PhysicalDisk | Where-Object { -not $_.SerialNumber -and $_.OperationalStatus -ne "OK" } | Format-Table DeviceId,FriendlyName,OperationalStatus,HealthStatus -AutoSize
+Get-VirtualDisk | Sort-Object FriendlyName | Format-Table FriendlyName,ResiliencySettingName,OperationalStatus,HealthStatus,DetachedReason -AutoSize
+Get-StoragePool Pool1 | Format-Table FriendlyName,OperationalStatus,HealthStatus -AutoSize
+"--- leer el contrato:"; foreach ($u in "S","M","Q") { "${u}: " + (Get-Content "${u}:\contrato.txt" -ErrorAction SilentlyContinue) }
+
+SerialNumber OperationalStatus  HealthStatus Usage      
+------------ -----------------  ------------ -----      
+SRV1-D1      OK                 Healthy      Auto-Select
+SRV1-D2      OK                 Healthy      Auto-Select
+SRV1-D3      OK                 Healthy      Auto-Select
+SRV1-D4      Lost Communication Warning      Auto-Select
+
+
+
+FriendlyName ResiliencySettingName OperationalStatus         HealthStatus DetachedReason
+------------ --------------------- -----------------         ------------ --------------
+Espejo       Mirror                {Degraded, Incomplete}    Warning      None          
+Paridad      Parity                {Degraded, Incomplete}    Warning      None          
+Rapido       Simple                {No Redundancy, Degraded} Unhealthy    None          
+
+
+
+FriendlyName OperationalStatus HealthStatus
+------------ ----------------- ------------
+Pool1        Degraded          Warning     
+
+
+--- leer el contrato:
+S: Contrato TechSystems 2026
+M: Contrato TechSystems 2026
+Q: Contrato TechSystems 2026

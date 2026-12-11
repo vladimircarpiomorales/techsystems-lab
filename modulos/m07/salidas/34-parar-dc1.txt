@@ -1,0 +1,8 @@
+PS C:\> Stop-Service DHCPServer; Get-Service DHCPServer | Format-Table Name,Status -AutoSize
+
+Name        Status
+----        ------
+DHCPServer Stopped
+
+
+

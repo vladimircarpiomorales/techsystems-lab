@@ -1,0 +1,40 @@
+PS C:\> $nuevo = Get-PhysicalDisk -CanPool $true | Where-Object SerialNumber -eq SRV1-D5
+Add-PhysicalDisk -StoragePoolFriendlyName Pool1 -PhysicalDisks $nuevo
+$roto = Get-StoragePool Pool1 | Get-PhysicalDisk | Where-Object OperationalStatus -ne OK
+$roto | Format-Table DeviceId,FriendlyName,OperationalStatus -AutoSize
+$roto | Set-PhysicalDisk -Usage Retired
+Get-VirtualDisk Espejo,Paridad | Repair-VirtualDisk -AsJob | Out-Null
+Start-Sleep 5; Get-StorageJob | Where-Object Name -like "*-Repair" | Format-Table Name,JobState,PercentComplete -AutoSize
+while (Get-StorageJob | Where-Object { $_.Name -like "*-Repair" -and $_.JobState -ne "Completed" -and $_.Name -ne "Rapido-Repair" }) { Start-Sleep 10 }
+Get-StorageJob | Where-Object Name -like "*-Repair" | Format-Table Name,JobState,PercentComplete -AutoSize
+Get-VirtualDisk | Sort-Object FriendlyName | Format-Table FriendlyName,ResiliencySettingName,OperationalStatus,HealthStatus -AutoSize
+
+DeviceId FriendlyName       OperationalStatus 
+-------- ------------       ----------------- 
+         QEMU QEMU HARDDISK Lost Communication
+
+
+
+Name           JobState  PercentComplete
+----           --------  ---------------
+Espejo-Repair  Suspended               0
+Paridad-Repair Suspended              26
+Rapido-Repair  Suspended               0
+
+
+
+Name           JobState  PercentComplete
+----           --------  ---------------
+Espejo-Repair  Completed             100
+Paridad-Repair Completed             100
+Rapido-Repair  Suspended               0
+
+
+
+FriendlyName ResiliencySettingName OperationalStatus HealthStatus
+------------ --------------------- ----------------- ------------
+Espejo       Mirror                OK                Healthy     
+Paridad      Parity                OK                Healthy     
+Rapido       Simple                Degraded          Unhealthy   
+
+

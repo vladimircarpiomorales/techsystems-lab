@@ -1,0 +1,14 @@
+PS C:\> Get-SmbSession | Where-Object ClientUserName -like "*lromero*" | Format-Table ClientComputerName,ClientUserName,Dialect,NumOpens -AutoSize
+Get-SmbOpenFile | Where-Object ClientUserName -like "*lromero*" | Format-Table ClientComputerName,ClientUserName,Path -AutoSize
+
+ClientComputerName ClientUserName      Dialect NumOpens
+------------------ --------------      ------- --------
+192.168.80.50      TECHSYSTEMS\lromero 3.1.1          1
+
+
+
+ClientComputerName ClientUserName      Path                                  
+------------------ --------------      ----                                  
+192.168.80.50      TECHSYSTEMS\lromero E:\Compartido\Contabilidad\balance.txt
+
+

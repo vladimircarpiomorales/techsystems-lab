@@ -1,0 +1,23 @@
+PS C:\> "--- modo de arranque: " + $env:SAFEBOOT_OPTION; (Get-CimInstance Win32_ComputerSystem).BootupState
+Get-Service NTDS,DNS,Netlogon,DFSR | Format-Table Name,Status -AutoSize
+"--- la base de datos no está en uso:"; ntdsutil "activate instance ntds" files info quit quit | Select-String "ntds.dit|edb"
+--- modo de arranque: DSREPAIR
+
+Name      Status
+----      ------
+DFSR     Stopped
+DNS      Stopped
+Netlogon Running
+NTDS     Stopped
+
+
+--- la base de datos no está en uso:
+
+	Database   : C:\WINDOWS\NTDS\ntds.dit - 40.0 Mb
+			edbtmp.log - 10.0 Mb
+			edbres00002.jrs - 10.0 Mb
+			edbres00001.jrs - 10.0 Mb
+			edb00004.log - 10.0 Mb
+			edb.log - 10.0 Mb
+
+

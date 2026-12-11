@@ -1,0 +1,36 @@
+PS C:\> New-Volume -StoragePoolFriendlyName "S2D on CLU1" -FriendlyName Vol-S2D -FileSystem CSVFS_ReFS -Size 10GB | Format-Table FriendlyName,FileSystem,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+Get-VirtualDisk Vol-S2D | Format-List FriendlyName,ResiliencySettingName,NumberOfDataCopies,PhysicalDiskRedundancy,FaultDomainAwareness,NumberOfColumns,@{n="EnPoolGB";e={$_.FootprintOnPool/1GB}}
+Get-ClusterSharedVolume | Format-Table Name,State,OwnerNode,@{n="Ruta";e={$_.SharedVolumeInfo.FriendlyVolumeName}} -AutoSize
+"Inventario 2027" | Set-Content C:\ClusterStorage\Vol-S2D\inventario.txt; Get-ChildItem C:\ClusterStorage\Vol-S2D | Format-Table Name,Length -AutoSize
+
+FriendlyName FileSystem    GB
+------------ ----------    --
+             CSVFS      11,94
+
+
+
+
+FriendlyName           : Vol-S2D
+ResiliencySettingName  : Mirror
+NumberOfDataCopies     : 2
+PhysicalDiskRedundancy : 1
+FaultDomainAwareness   : StorageScaleUnit
+NumberOfColumns        : 4
+EnPoolGB               : 25
+
+
+
+
+Name                            State OwnerNode Ruta                     
+----                            ----- --------- ----                     
+Cluster Virtual Disk (Vol-S2D) Online SRV2      C:\ClusterStorage\Vol-S2D
+VMs                            Online SRV1      C:\ClusterStorage\VMs    
+
+
+
+Name           Length
+----           ------
+inventario.txt     17
+
+
+

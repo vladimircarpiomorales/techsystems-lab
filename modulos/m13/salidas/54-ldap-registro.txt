@@ -1,0 +1,10 @@
+PS C:\> Invoke-Command DC1,DC2 { $p = Get-ItemProperty HKLM:\System\CurrentControlSet\Services\NTDS\Parameters
+  [pscustomobject]@{DC=$env:COMPUTERNAME; LDAPServerIntegrity=$p.LDAPServerIntegrity; LDAPServerEnforceIntegrity=$p.LDAPServerEnforceIntegrity; LdapEnforceChannelBinding=$p.LdapEnforceChannelBinding} } | Format-Table DC,LDAPServerIntegrity,LDAPServerEnforceIntegrity,LdapEnforceChannelBinding -AutoSize
+
+DC  LDAPServerIntegrity LDAPServerEnforceIntegrity LdapEnforceChannelBinding
+--  ------------------- -------------------------- -------------------------
+DC1                   1                                                     
+DC2                   1                                                     
+
+
+

@@ -1,0 +1,16 @@
+PS C:\> Set-GPInheritance -Target "OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal" -IsBlocked Yes | Format-List Name,GpoInheritanceBlocked
+(Get-GPInheritance "OU=Usuarios,OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal").InheritedGpoLinks | Format-Table Order,DisplayName,Target,Enforced -AutoSize
+
+
+Name                  : valencia
+GpoInheritanceBlocked : True
+
+
+
+
+Order DisplayName               Target                     Enforced
+----- -----------               ------                     --------
+    2 TS-Dominio-Salvapantallas DC=techsystems,DC=internal     True
+
+
+

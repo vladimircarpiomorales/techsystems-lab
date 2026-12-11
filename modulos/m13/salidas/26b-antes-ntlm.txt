@@ -1,0 +1,6 @@
+PS C:\> net use * /delete /y 2>&1 | Out-Null
+"--- por IP (NTLM):"; net use \\192.168.80.21\IPC$ /user:TECHSYSTEMS\adm-portega Adm1n.TechSystems.2026 2>&1 | Select-String 'error|successfully' | ForEach-Object Line
+net use * /delete /y 2>&1 | Out-Null
+--- por IP (NTLM):
+The command completed successfully.
+

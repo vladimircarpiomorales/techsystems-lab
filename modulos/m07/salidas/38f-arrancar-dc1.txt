@@ -1,0 +1,11 @@
+PS C:\> Start-Service DHCPServer; Start-Sleep 30; Get-DhcpServerv4Failover | Format-List Name,Mode,ServerRole,State
+
+
+Name       : DC1-SRV2
+Mode       : HotStandby
+ServerRole : Active
+State      : Normal
+
+
+
+

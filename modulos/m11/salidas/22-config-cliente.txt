@@ -1,0 +1,22 @@
+PS C:\> Get-SmbClientConfiguration | Format-List RequireSecuritySignature,EnableSecuritySignature,RequireEncryption,Smb2DialectMin,Smb2DialectMax,BlockNTLM,EnableSMBQUIC,DirectoryCacheLifetime
+Get-WindowsOptionalFeature -Online -FeatureName SMB1Protocol | Format-Table FeatureName,State -AutoSize
+
+
+RequireSecuritySignature : True
+EnableSecuritySignature  : True
+RequireEncryption        : False
+Smb2DialectMin           : 0
+Smb2DialectMax           : 65535
+BlockNTLM                : False
+EnableSMBQUIC            : True
+DirectoryCacheLifetime   : 10
+
+
+
+
+FeatureName     State
+-----------     -----
+SMB1Protocol Disabled
+
+
+

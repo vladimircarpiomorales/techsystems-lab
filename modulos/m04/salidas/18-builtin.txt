@@ -1,0 +1,28 @@
+PS C:\> Get-ADGroup -Filter "Name -like '*Admins'" | Format-Table Name,GroupScope,DistinguishedName -AutoSize
+Get-ADGroupMember "Domain Admins" | Format-Table Name -AutoSize
+Get-ADGroup "Account Operators" | Format-List Name,GroupScope,DistinguishedName
+
+Name                   GroupScope DistinguishedName                                           
+----                   ---------- -----------------                                           
+Schema Admins           Universal CN=Schema Admins,CN=Users,DC=techsystems,DC=internal        
+Enterprise Admins       Universal CN=Enterprise Admins,CN=Users,DC=techsystems,DC=internal    
+Domain Admins              Global CN=Domain Admins,CN=Users,DC=techsystems,DC=internal        
+Key Admins                 Global CN=Key Admins,CN=Users,DC=techsystems,DC=internal           
+Enterprise Key Admins   Universal CN=Enterprise Key Admins,CN=Users,DC=techsystems,DC=internal
+DnsAdmins             DomainLocal CN=DnsAdmins,CN=Users,DC=techsystems,DC=internal            
+
+
+
+Name         
+----         
+Administrator
+
+
+
+
+Name              : Account Operators
+GroupScope        : DomainLocal
+DistinguishedName : CN=Account Operators,CN=Builtin,DC=techsystems,DC=internal
+
+
+

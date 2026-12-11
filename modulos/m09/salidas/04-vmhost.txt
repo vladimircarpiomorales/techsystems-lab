@@ -1,0 +1,24 @@
+PS C:\> Get-VMHost | Format-List Name,LogicalProcessorCount,MemoryCapacity,VirtualHardDiskPath,VirtualMachinePath,NumaSpanningEnabled,EnableEnhancedSessionMode,VirtualMachineMigrationEnabled
+New-Item -ItemType Directory C:\Hyper-V\VMs,C:\Hyper-V\Discos,C:\Hyper-V\Base -Force | Out-Null
+Set-VMHost -VirtualMachinePath C:\Hyper-V\VMs -VirtualHardDiskPath C:\Hyper-V\Discos
+Get-VMHost | Format-List VirtualHardDiskPath,VirtualMachinePath
+
+
+Name                           : SRV2
+LogicalProcessorCount          : 4
+MemoryCapacity                 : 12864348160
+VirtualHardDiskPath            : C:\ProgramData\Microsoft\Windows\Virtual Hard Disks
+VirtualMachinePath             : C:\ProgramData\Microsoft\Windows\Hyper-V
+NumaSpanningEnabled            : True
+EnableEnhancedSessionMode      : False
+VirtualMachineMigrationEnabled : False
+
+
+
+
+
+VirtualHardDiskPath : C:\Hyper-V\Discos
+VirtualMachinePath  : C:\Hyper-V\VMs
+
+
+

@@ -1,0 +1,37 @@
+PS C:\> Get-WinEvent -FilterHashtable @{LogName="System";ProviderName="Microsoft-Windows-DHCP-Server"} -MaxEvents 8 | Format-Table TimeCreated,Id,Message -Wrap | Out-String -Width 160
+
+TimeCreated            Id Message                                                                                                                               
+-----------            -- -------                                                                                                                               
+08/12/2026 14:27:23  1044 The DHCP/BINL service on the local machine, belonging to the Windows Administrative domain techsystems.internal, has determined that  
+                          it is authorized to start. It is servicing clients now.                                                                               
+08/12/2026 14:27:21  1046 The DHCP/BINL service on the local machine, belonging to the Windows Administrative domain techsystems.internal, has determined that  
+                          it is not authorized to start.  It has stopped servicing clients.  The following are some possible reasons for this:                  
+                          	This machine is part of a directory service enterprise and is not authorized in the same domain.  (See help on the DHCP Service      
+                          Management Tool for additional information).                                                                                          
+                                                                                                                                                                
+                          	This machine cannot reach its directory service enterprise and it has encountered another DHCP service on the network belonging to a 
+                          directory service enterprise on which the local machine is not authorized.                                                            
+                                                                                                                                                                
+                          	Some unexpected network error occurred.                                                                                              
+08/12/2026 14:27:21 10020 This computer has at least one dynamically assigned IPv6 address.For reliable DHCPv6 server operation, you should use only static     
+                          IPv6 addresses.                                                                                                                       
+08/12/2026 14:27:17  1056 The DHCP service has detected that it is running on a DC and has no credentials configured for use with Dynamic DNS registrations     
+                          initiated by the DHCP service.   This is not a recommended security configuration.  Credentials for Dynamic DNS registrations may be  
+                          configured using the command line "netsh dhcp server set dnscredentials" or via the DHCP Administrative tool.                         
+08/12/2026 14:24:18  1059 The DHCP service failed to see a directory server for authorization.                                                                  
+08/12/2026 14:24:18  1046 The DHCP/BINL service on the local machine, belonging to the Windows Administrative domain techsystems.internal, has determined that  
+                          it is not authorized to start.  It has stopped servicing clients.  The following are some possible reasons for this:                  
+                          	This machine is part of a directory service enterprise and is not authorized in the same domain.  (See help on the DHCP Service      
+                          Management Tool for additional information).                                                                                          
+                                                                                                                                                                
+                          	This machine cannot reach its directory service enterprise and it has encountered another DHCP service on the network belonging to a 
+                          directory service enterprise on which the local machine is not authorized.                                                            
+                                                                                                                                                                
+                          	Some unexpected network error occurred.                                                                                              
+08/12/2026 14:24:18  1059 The DHCP service failed to see a directory server for authorization.                                                                  
+08/12/2026 14:24:18 10020 This computer has at least one dynamically assigned IPv6 address.For reliable DHCPv6 server operation, you should use only static     
+                          IPv6 addresses.                                                                                                                       
+
+
+
+

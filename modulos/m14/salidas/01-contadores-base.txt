@@ -1,0 +1,15 @@
+PS C:\> Get-Counter "\Processor(_Total)\% Processor Time","\System\Processor Queue Length","\Memory\Available MBytes","\Memory\Pages/sec","\Memory\% Committed Bytes In Use","\PhysicalDisk(_Total)\Avg. Disk sec/Transfer","\PhysicalDisk(_Total)\Current Disk Queue Length","\Network Interface(*)\Bytes Total/sec" -SampleInterval 2 -MaxSamples 1 | % CounterSamples | Format-Table Path,@{n="Valor";e={[math]::Round($_.CookedValue,3)}} -AutoSize | Out-String -Width 200
+
+Path                                                                         Valor
+----                                                                         -----
+\\srv1\processor(_total)\% processor time                                    5,829
+\\srv1\system\processor queue length                                             0
+\\srv1\memory\available mbytes                                                2329
+\\srv1\memory\pages/sec                                                          0
+\\srv1\memory\% committed bytes in use                                      41,351
+\\srv1\physicaldisk(_total)\avg. disk sec/transfer                           0,001
+\\srv1\physicaldisk(_total)\current disk queue length                            0
+\\srv1\network interface(red hat virtio ethernet adapter)\bytes total/sec 6711,946
+
+
+

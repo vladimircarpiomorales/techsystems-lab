@@ -1,0 +1,35 @@
+PS C:\> New-Item -ItemType Directory C:\InformesDFSR -Force | Out-Null
+Write-DfsrHealthReport -GroupName RG-Plantillas -ReferenceComputerName SRV1 -MemberComputerName SRV1,SRV2 -Path C:\InformesDFSR | Out-Null
+Get-ChildItem C:\InformesDFSR | Format-Table Name,Length -AutoSize
+Get-DfsrGroupSchedule -GroupName RG-Plantillas | Format-List GroupName,ScheduleType,UseUTC
+Set-DfsReplicationGroup -GroupName RG-Plantillas -Description "Plantillas comunes (SRV1 escribe, SRV2 copia)" | Format-List GroupName,Description
+Get-DfsrMembership -GroupName RG-Plantillas | Format-Table ComputerName,ReadOnly,PrimaryMember,ConflictAndDeletedQuotaInMB,StagingPathQuotaInMB -AutoSize
+
+Name                                      Length
+----                                      ------
+Health-RG-Plantillas-09dic.2026-0139.html  49008
+Health-RG-Plantillas-09dic.2026-0139.xml    2941
+
+
+
+
+GroupName : RG-Plantillas
+UseUTC    : False
+
+
+
+
+
+GroupName   : RG-Plantillas
+Description : Plantillas comunes (SRV1 escribe, SRV2 copia)
+
+
+
+
+ComputerName ReadOnly PrimaryMember ConflictAndDeletedQuotaInMB StagingPathQuotaInMB
+------------ -------- ------------- --------------------------- --------------------
+SRV1            False          True                        4096                 4096
+SRV2             True         False                        4096                 4096
+
+
+

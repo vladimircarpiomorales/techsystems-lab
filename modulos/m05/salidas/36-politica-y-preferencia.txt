@@ -1,0 +1,5 @@
+PS C:\> $sid = (New-Object Security.Principal.NTAccount("TECHSYSTEMS\jpena")).Translate([Security.Principal.SecurityIdentifier]).Value
+"Política   NoControlPanel = " + (Get-ItemProperty "Registry::HKEY_USERS\$sid\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" -ErrorAction SilentlyContinue).NoControlPanel
+"Preferencia Sede          = " + (Get-ItemProperty "Registry::HKEY_USERS\$sid\Software\TechSystems" -ErrorAction SilentlyContinue).Sede
+Política   NoControlPanel = 1
+Preferencia Sede          = Madri

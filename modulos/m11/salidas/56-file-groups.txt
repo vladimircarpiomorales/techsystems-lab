@@ -1,0 +1,28 @@
+PS C:\> Get-FsrmFileGroup | Format-Table Name,@{n="Patrones";e={($_.IncludePattern | Select-Object -First 6) -join " "}} -AutoSize
+Get-FsrmFileScreenTemplate | Format-Table Name,Active,IncludeGroup -AutoSize
+
+Name                  Patrones                                   
+----                  --------                                   
+Audio and Video Files *.aac *.aif *.aiff *.asf *.asx *.au        
+Image Files           *.bmp *.dib *.eps *.gif *.img *.jfif       
+Office Files          *.accdb *.accde *.accdr *.accdt *.adn *.adp
+E-mail Files          *.eml *.idx *.mbox *.mbx *.msg *.oft       
+Executable Files      *.bat *.cmd *.com *.cpl *.exe *.inf        
+System Files          *.acm *.dll *.ocx *.sys *.vxd              
+Compressed Files      *.ace *.arc *.arj *.bhx *.bz2 *.cab        
+Web Page Files        *.asp *.aspx *.cgi *.css *.dhtml *.hta     
+Text Files            *.asc *.text *.txt                         
+Backup Files          *.bak *.bck *.bkf *.old                    
+Temporary Files       *.temp *.tmp ~*                            
+
+
+
+Name                                Active IncludeGroup                    
+----                                ------ ------------                    
+Block Audio and Video Files           True {Audio and Video Files}         
+Block Executable Files                True {Executable Files}              
+Block Image Files                     True {Image Files}                   
+Block E-mail Files                    True {E-mail Files}                  
+Monitor Executable and System Files  False {Executable Files, System Files}
+
+

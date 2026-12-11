@@ -1,0 +1,9 @@
+PS C:\> Add-ADGroupMember "Protected Users" -Members adm-portega
+Get-ADGroupMember "Protected Users" | Format-Table SamAccountName -AutoSize
+
+SamAccountName
+--------------
+adm-portega   
+
+
+

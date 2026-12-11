@@ -1,0 +1,24 @@
+PS C:\> Lock-BitLocker B: -ForceDismount | Out-Null
+Get-BitLockerVolume B: | Format-Table MountPoint,VolumeStatus,ProtectionStatus,LockStatus -AutoSize
+"--- leer bloqueado:"; Get-Content B:\nominas.txt -ErrorAction SilentlyContinue; "(nada)"
+Unlock-BitLocker B: -Password (ConvertTo-SecureString "Bitlocker.2026" -AsPlainText -Force) | Out-Null
+Get-Content B:\nominas.txt
+"--- auto-unlock:"; Enable-BitLockerAutoUnlock B:
+
+MountPoint VolumeStatus ProtectionStatus LockStatus
+---------- ------------ ---------------- ----------
+B:                               Unknown     Locked
+
+
+--- leer bloqueado:
+(nada)
+Nóminas de diciembre
+--- auto-unlock:
+Enable-BitLockerAutoUnlock : The operating system drive is not protected by BitLocker Drive Encryption. (Exception 
+from HRESULT: 0x80310020)
+At line:6 char:21
++ "--- auto-unlock:"; Enable-BitLockerAutoUnlock B:
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], COMException
+    + FullyQualifiedErrorId : System.Runtime.InteropServices.COMException,Enable-BitLockerAutoUnlock
+ 

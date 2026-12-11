@@ -1,0 +1,8 @@
+PS C:\> klist tgt | Select-String "StartTime|EndTime|RenewUntil"
+
+StartTime          : 12/9/2026 13:42:05 (local)
+EndTime            : 12/9/2026 15:42:05 (local)
+RenewUntil         : 12/9/2026 15:42:05 (local)
+
+
+

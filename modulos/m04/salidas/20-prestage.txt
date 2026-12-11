@@ -1,0 +1,10 @@
+PS C:\> New-ADComputer -Name SRV1 -SamAccountName SRV1 -Path "OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal" -Description "Archivos (m10-m11)" -Credential $c
+Get-ADComputer SRV1 | Format-List Name,DistinguishedName,Enabled
+
+
+Name              : SRV1
+DistinguishedName : CN=SRV1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+Enabled           : True
+
+
+

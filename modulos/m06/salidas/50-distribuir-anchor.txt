@@ -1,0 +1,28 @@
+PS C:\> Set-DnsServerDnsSecZoneSetting -ZoneName tienda.internal -DistributeTrustAnchor DnsKey -PassThru | Format-List ZoneName,DistributeTrustAnchor
+Start-Sleep 10
+Get-DnsServerZone TrustAnchors | Format-List ZoneName,ZoneType,IsDsIntegrated,ReplicationScope
+Get-DnsServerTrustAnchor -Name tienda.internal | Format-Table TrustAnchorName,TrustAnchorType,TrustAnchorState,@{n="KeyTag";e={$_.TrustAnchorData.KeyTag}} -AutoSize
+
+
+ZoneName              : tienda.internal
+DistributeTrustAnchor : {DnsKey}
+
+
+
+
+
+ZoneName         : TrustAnchors
+ZoneType         : Primary
+IsDsIntegrated   : True
+ReplicationScope : Forest
+
+
+
+
+TrustAnchorName  TrustAnchorType TrustAnchorState KeyTag
+---------------  --------------- ---------------- ------
+tienda.internal. DNSKEY          Valid                31
+tienda.internal. DNSKEY          Valid             46831
+
+
+

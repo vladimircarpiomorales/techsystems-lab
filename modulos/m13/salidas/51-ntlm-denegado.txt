@@ -1,0 +1,9 @@
+PS C:\> net use * /delete /y 2>&1 | Out-Null
+"--- por IP (NTLM):"; net use \\192.168.80.21\IPC$ /user:TECHSYSTEMS\portega Pa55w.rd 2>&1 | Select-String "error|successfully" | ForEach-Object Line
+"--- por nombre (Kerberos):"; net use \\SRV1.techsystems.internal\IPC$ /user:TECHSYSTEMS\portega Pa55w.rd 2>&1 | Select-String "error|successfully" | ForEach-Object Line
+net use * /delete /y 2>&1 | Out-Null
+--- por IP (NTLM):
+System error 67 has occurred.
+--- por nombre (Kerberos):
+The command completed successfully.
+

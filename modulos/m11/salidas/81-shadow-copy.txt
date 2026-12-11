@@ -1,0 +1,26 @@
+PS C:\> vssadmin add shadowstorage /for=E: /on=E: /maxsize=2GB | Select-String "Successfully|Error"
+$r = (Get-CimClass -ClassName Win32_ShadowCopy | Invoke-CimMethod -MethodName Create -Arguments @{Volume="E:\"; Context="ClientAccessible"})
+"ReturnValue: $($r.ReturnValue)"
+Get-CimInstance Win32_ShadowCopy | Format-Table @{n="Creada";e={$_.InstallDate}},VolumeName,ClientAccessible,@{n="ID";e={$_.ID}} -AutoSize
+vssadmin list shadowstorage | Select-String "For volume|Used|Allocated|Maximum"
+"--- ahora alguien estropea balance.txt:"; "BALANCE BORRADO POR ERROR" | Set-Content E:\Compartido\Contabilidad\balance.txt; Get-Content E:\Compartido\Contabilidad\balance.txt
+
+Successfully added the shadow copy storage association
+ReturnValue: 0
+
+
+
+Creada             VolumeName                                        ClientAccessible ID                               
+------             ----------                                        ---------------- --                               
+09/12/2026 1:48:19 \\?\Volume{83d61dbe-aacf-4ec4-a663-d9887e9c54b8}\             True {D96F2072-6AFD-449B-A584-FB77D...
+
+
+
+   For volume: (E:)\\?\Volume{83d61dbe-aacf-4ec4-a663-d9887e9c54b8}\
+   Used Shadow Copy Storage space: 240 KB (0%)
+   Allocated Shadow Copy Storage space: 320 MB (1%)
+   Maximum Shadow Copy Storage space: 2,00 GB (10%)
+--- ahora alguien estropea balance.txt:
+BALANCE BORRADO POR ERROR
+
+

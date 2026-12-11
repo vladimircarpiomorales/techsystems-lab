@@ -1,0 +1,36 @@
+PS C:\> "Antes:"; Get-VMHardDiskDrive WEB01 | Format-Table Path -AutoSize
+$t = Get-Date
+Move-VMStorage -VMName WEB01 -DestinationStoragePath V:\Hyper-V\WEB01
+"Move-VMStorage tardó $([int]((Get-Date)-$t).TotalSeconds) s con la VM en marcha"
+"Después:"; Get-VM WEB01 | Format-Table Name,State,Uptime,Path -AutoSize
+Get-VMHardDiskDrive WEB01 | Format-Table Path -AutoSize
+Get-VHD (Get-VMHardDiskDrive WEB01).Path | Format-List VhdType,ParentPath
+Get-ChildItem C:\Hyper-V\Discos | Format-Table Name -AutoSize
+Antes:
+
+Path                        
+----                        
+C:\Hyper-V\Discos\WEB01.vhdx
+
+
+Move-VMStorage tardó 13 s con la VM en marcha
+Después:
+
+Name    State Uptime           Path            
+----    ----- ------           ----            
+WEB01 Running 00:08:55.1690000 V:\Hyper-V\WEB01
+
+
+
+Path                                          
+----                                          
+V:\Hyper-V\WEB01\Virtual Hard Disks\WEB01.vhdx
+
+
+
+
+VhdType    : Differencing
+ParentPath : C:\Hyper-V\Base\ws2025-core.vhdx
+
+
+

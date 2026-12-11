@@ -1,0 +1,8 @@
+PS C:\> Add-ADDSReadOnlyDomainControllerAccount -DomainControllerAccountName RODC1 -DomainName techsystems.internal -SiteName Default-First-Site-Name -DelegatedAdministratorAccountName "TECHSYSTEMS\Administrator" -InstallDns
+
+Message                          Context           RebootRequired  Status
+-------                          -------           --------------  ------
+Operation completed successfully DCPromo.General.1          False Success
+
+
+

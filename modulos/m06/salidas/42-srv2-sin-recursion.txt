@@ -1,0 +1,17 @@
+PS C:\> Clear-DnsClientCache; Resolve-DnsName www.debian.org -Server 192.168.80.10 -DnsOnly 2>&1 | Out-String -Width 150
+Resolve-DnsName intranet.techsystems.internal -Server 192.168.80.10 -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+Resolve-DnsName : www.debian.org : DNS server failure
+At line:1 char:24
++ ... lientCache; Resolve-DnsName www.debian.org -Server 192.168.80.10 -Dns ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (www.debian.org:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : RCODE_SERVER_FAILURE,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+
+
+Name                          Type IPAddress    
+----                          ---- ---------    
+intranet.techsystems.internal    A 192.168.80.21
+
+
+

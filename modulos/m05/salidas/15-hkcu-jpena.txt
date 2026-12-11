@@ -1,0 +1,17 @@
+PS C:\> $sid = (New-Object Security.Principal.NTAccount("TECHSYSTEMS\jpena")).Translate([Security.Principal.SecurityIdentifier]).Value
+Get-ItemProperty "Registry::HKEY_USERS\$sid\Software\Policies\Microsoft\Windows\Control Panel\Desktop" | Format-List ScreenSave*
+Get-ItemProperty "Registry::HKEY_USERS\$sid\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" | Format-List NoControlPanel
+
+
+ScreenSaveActive    : 1
+ScreenSaverIsSecure : 1
+ScreenSaveTimeOut   : 600
+
+
+
+
+
+NoControlPanel : 1
+
+
+

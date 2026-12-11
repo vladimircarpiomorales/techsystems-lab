@@ -1,0 +1,14 @@
+PS C:\> $p = ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force
+"lromero","portega","sferrer" | ForEach-Object { Set-ADAccountPassword $_ -Reset -NewPassword $p; Set-ADUser $_ -ChangePasswordAtLogon $false }
+New-ADGroup -Name GG-Auditoria -GroupScope Global -Path "OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Description "Auditores externos (solo lectura)"
+Enable-ADAccount sferrer; Add-ADGroupMember GG-Auditoria -Members sferrer; Add-ADGroupMember DL-Contabilidad-RO -Members GG-Auditoria
+"lromero","portega","sferrer" | ForEach-Object { [pscustomobject]@{Usuario=$_; Enabled=(Get-ADUser $_).Enabled; Grupos=((Get-ADPrincipalGroupMembership $_ | Where-Object Name -ne "Domain Users").Name -join ", ")} } | Format-Table -AutoSize
+
+Usuario Enabled Grupos         
+------- ------- ------         
+lromero    True GG-Contabilidad
+portega    True GG-Soporte     
+sferrer    True GG-Auditoria   
+
+
+

@@ -1,0 +1,27 @@
+PS C:\> Enable-VMReplication -VMName WEB01 -ReplicaServerName SRV1.techsystems.internal -ReplicaServerPort 80 -AuthenticationType Kerberos -ReplicationFrequencySec 30 -RecoveryHistory 2 -VSSSnapshotFrequencyHour 1
+Get-VMReplication WEB01 | Format-List VMName,State,Mode,FrequencySec,PrimaryServer,ReplicaServer,AuthType,ReplicaPort
+Start-VMInitialReplication -VMName WEB01
+$t = Get-Date
+while ((Get-VMReplication WEB01).State -ne "Replicating" -and ((Get-Date)-$t).TotalMinutes -lt 30) { Start-Sleep 15 }
+"Réplica inicial terminada en $([int]((Get-Date)-$t).TotalSeconds) s"
+Get-VMReplication WEB01 | Format-Table VMName,State,Health,Mode,ReplicaServer -AutoSize
+
+
+VMName        : WEB01
+State         : ReadyForInitialReplication
+Mode          : Primary
+FrequencySec  : 30
+PrimaryServer : SRV2.techsystems.internal
+ReplicaServer : SRV1.techsystems.internal
+AuthType      : Kerberos
+ReplicaPort   : 80
+
+
+
+Réplica inicial terminada en 122 s
+
+VMName       State Health    Mode ReplicaServer            
+------       ----- ------    ---- -------------            
+WEB01  Replicating Normal Primary SRV1.techsystems.internal
+
+

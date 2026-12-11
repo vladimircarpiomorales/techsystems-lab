@@ -1,0 +1,17 @@
+PS C:\> Invoke-Command -ComputerName SRV1 {
+(CiTool -lp -json | ConvertFrom-Json).Policies | Where-Object FriendlyName -like "TS-*" | Sort-Object { $_.FriendlyName -eq "TS-Base" } | ForEach-Object { $r = CiTool --remove-policy $_.PolicyID -json | ConvertFrom-Json; "{0}: OperationResult {1}" -f $_.FriendlyName,$r.OperationResult }
+(CiTool -lp -json | ConvertFrom-Json).Policies | Where-Object FriendlyName -like "TS-*" | Measure-Object | Format-List Count
+"Modo del lenguaje: $($ExecutionContext.SessionState.LanguageMode)" }
+Invoke-Command -ComputerName SRV1 { "Nueva sesión: $($ExecutionContext.SessionState.LanguageMode)"; C:\Lab\hola.exe }
+TS-Supl-Lab: OperationResult 0
+TS-Base: OperationResult 0
+
+
+Count : 0
+
+
+
+Modo del lenguaje: ConstrainedLanguage
+Nueva sesión: FullLanguage
+Hola desde una app sin firmar de TechSystems
+

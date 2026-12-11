@@ -1,0 +1,13 @@
+PS C:\> "--- Unconstrained (TrustedForDelegation), sin contar los DC:"
+Get-ADComputer -Filter {TrustedForDelegation -eq $true -and PrimaryGroupID -ne 516} | Format-Table Name -AutoSize
+"--- Constrained (msDS-AllowedToDelegateTo):"
+Get-ADObject -LDAPFilter "(msDS-AllowedToDelegateTo=*)" -Properties msDS-AllowedToDelegateTo | Format-Table Name,msDS-AllowedToDelegateTo -AutoSize
+"--- RBCD (msDS-AllowedToActOnBehalfOfOtherIdentity):"
+Get-ADObject -LDAPFilter "(msDS-AllowedToActOnBehalfOfOtherIdentity=*)" | Format-Table Name -AutoSize
+"--- Cuentas sensibles (no delegables):"
+Get-ADUser -Filter {AccountNotDelegated -eq $true} | Format-Table SamAccountName -AutoSize
+--- Unconstrained (TrustedForDelegation), sin contar los DC:
+--- Constrained (msDS-AllowedToDelegateTo):
+--- RBCD (msDS-AllowedToActOnBehalfOfOtherIdentity):
+--- Cuentas sensibles (no delegables):
+

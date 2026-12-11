@@ -1,0 +1,40 @@
+PS C:\> Get-Service WinRM | Format-Table Name,Status,StartType -AutoSize
+winrm enumerate winrm/config/listener
+Get-PSSessionConfiguration | Format-Table Name,PSVersion,Permission -AutoSize -Wrap
+Get-NetFirewallRule -DisplayGroup "Windows Remote Management" | Format-Table DisplayName,Enabled,Profile -AutoSize
+
+Name   Status StartType
+----   ------ ---------
+WinRM Running Automatic
+
+
+Listener
+    Address = *
+    Transport = HTTP
+    Port = 5985
+    Hostname
+    Enabled = true
+    URLPrefix = wsman
+    CertificateThumbprint
+    ListeningOn = 127.0.0.1, 192.168.80.21, ::1, fe80::b6e7:5245:941c:e183%6
+
+
+Name                                     PSVersion Permission                                                          
+----                                     --------- ----------                                                          
+microsoft.powershell                     5.1       NT AUTHORITY\INTERACTIVE AccessAllowed, BUILTIN\Administrators      
+                                                   AccessAllowed, BUILTIN\Remote Management Users AccessAllowed        
+microsoft.powershell.workflow            5.1       BUILTIN\Administrators AccessAllowed, BUILTIN\Remote Management     
+                                                   Users AccessAllowed                                                 
+microsoft.powershell32                   5.1       NT AUTHORITY\INTERACTIVE AccessAllowed, BUILTIN\Administrators      
+                                                   AccessAllowed, BUILTIN\Remote Management Users AccessAllowed        
+microsoft.windows.servermanagerworkflows 3.0       NT AUTHORITY\INTERACTIVE AccessAllowed, BUILTIN\Administrators      
+                                                   AccessAllowed                                                       
+
+
+
+DisplayName                         Enabled         Profile
+-----------                         -------         -------
+Windows Remote Management (HTTP-In)    True Domain, Private
+Windows Remote Management (HTTP-In)    True          Public
+
+

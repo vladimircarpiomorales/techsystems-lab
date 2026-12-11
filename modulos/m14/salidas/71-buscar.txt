@@ -1,0 +1,22 @@
+PS C:\> $s = New-Object -ComObject Microsoft.Update.Session; $r = $s.CreateUpdateSearcher().Search("IsInstalled=0 and IsHidden=0")
+"Pendientes: " + $r.Updates.Count; $r.Updates | Format-Table @{n="KB";e={$_.KBArticleIDs -join ","}},Title -AutoSize | Out-String -Width 200
+"--- directivas de WU:"; Get-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU -EA SilentlyContinue | Format-List NoAutoUpdate,AUOptions,ScheduledInstallDay,UseWUServer
+Pendientes: 5
+
+KB      Title                                                                                                                   
+--      -----                                                                                                                   
+5007651 Update for Windows Security platform - KB5007651 (Version 10.0.29680.1000) - Current Channel (Broad)                    
+890830  Windows Malicious Software Removal Tool x64 - v5.148 (KB890830)                                                         
+2267602 Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.465.17.0) - Current Channel (Broad)
+5137282 2026-12 .NET Framework Security Update (KB5137282)                                                                      
+5134635 2026-12 Security Update (KB5134635) (26100.34029)                                                                       
+
+
+
+--- directivas de WU:
+
+
+AUOptions : 3
+
+
+

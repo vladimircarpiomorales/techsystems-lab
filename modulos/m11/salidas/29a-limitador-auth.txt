@@ -1,0 +1,15 @@
+PS C:\> function Probar($ruta, $clave) { Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue; $w = [Diagnostics.Stopwatch]::StartNew(); $r = net use $ruta /user:TECHSYSTEMS\portega $clave 2>&1; $w.Stop()
+  "{0,-28} {1,-10} {2,5:N1} s  {3}" -f $ruta, $clave, $w.Elapsed.TotalSeconds, ($r | ForEach-Object { "$_" } | Where-Object { $_ -match '^[A-Z]' -and $_ -notmatch '^System' } | Select-Object -Last 1); net use * /delete /y 2>&1 | Out-Null }
+"--- (antes de cada intento se reinicia Workstation: si no, el cliente reutiliza la conexión y no vuelve a preguntar a SRV1)"
+"--- por nombre (Kerberos):"; 1..2 | ForEach-Object { Probar \\srv1\Departamentos MalaClave }
+"--- por IP (NTLM):"; 1..3 | ForEach-Object { Probar \\192.168.80.21\Departamentos MalaClave }; Probar \\192.168.80.21\Departamentos Pa55w.rd
+--- (antes de cada intento se reinicia Workstation: si no, el cliente reutiliza la conexión y no vuelve a preguntar a SRV1)
+--- por nombre (Kerberos):
+\\srv1\Departamentos         MalaClave    0,1 s  The user name or password is incorrect.
+\\srv1\Departamentos         MalaClave    0,1 s  The user name or password is incorrect.
+--- por IP (NTLM):
+\\192.168.80.21\Departamentos MalaClave    2,2 s  The specified network password is not correct.
+\\192.168.80.21\Departamentos MalaClave    2,1 s  The specified network password is not correct.
+\\192.168.80.21\Departamentos MalaClave    2,1 s  The specified network password is not correct.
+\\192.168.80.21\Departamentos Pa55w.rd     0,0 s  The command completed successfully.
+

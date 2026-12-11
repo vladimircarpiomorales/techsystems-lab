@@ -1,0 +1,18 @@
+PS C:\> Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue; $t = Get-Date
+New-SmbMapping -RemotePath \\srv1.techsystems.internal\Departamentos -TransportType QUIC -UserName TECHSYSTEMS\portega -Password Pa55w.rd
+Start-Sleep 2; Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-SMBClient/Connectivity'; StartTime=$t} | Where-Object Message -match 'srv1' | Sort-Object TimeCreated,RecordId | Format-Table Id,@{n='Evento';e={($_.Message -split "`n" | Select-String '^[A-Z]|Error:|Server address|Server socket|thumbprint')[0..2] -join ' | '}} -Wrap
+New-SmbMapping : The specified network name is no longer available. 
+At line:2 char:1
++ New-SmbMapping -RemotePath \\srv1.techsystems.internal\Departamentos  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (MSFT_SmbMapping:ROOT/Microsoft/...MSFT_SmbMapping) [New-SmbMapping    ], CimException
+    + FullyQualifiedErrorId : Windows System Error 64,New-SmbMapping
+ 
+
+   Id Evento                                                                                                                                               
+   -- ------                                                                                                                                               
+30827 Could not find a certificate mapping that matches the server name.  | Connection type: Quic | Server name: srv1.techsystems.internal.                
+30803 Failed to establish a network connection. | Error: The QUIC connection required a certificate during TLS. | Server name: srv1.techsystems.internal   
+
+
+

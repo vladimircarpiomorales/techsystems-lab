@@ -1,0 +1,15 @@
+PS C:\> Get-StorageNode | Where-Object Name -like "SRV*" | Sort-Object Name | ForEach-Object { $n = $_; Get-PhysicalDisk -StorageNode $n -PhysicallyConnected | Where-Object CanPool | Sort-Object SerialNumber | Select-Object @{n="Nodo";e={$n.Name}},SerialNumber,BusType,MediaType,@{n="GB";e={$_.Size/1GB}} } | Format-Table -AutoSize
+
+Nodo                      SerialNumber BusType MediaType   GB
+----                      ------------ ------- ---------   --
+SRV1.techsystems.internal SRV1-D1      SAS     Unspecified 16
+SRV1.techsystems.internal SRV1-D2      SAS     Unspecified 16
+SRV1.techsystems.internal SRV1-D3      SAS     Unspecified 16
+SRV1.techsystems.internal SRV1-D5      SAS     Unspecified 16
+SRV2.techsystems.internal SRV2-D1      SAS     Unspecified 16
+SRV2.techsystems.internal SRV2-D2      SAS     Unspecified 16
+SRV2.techsystems.internal SRV2-D3      SAS     Unspecified 16
+SRV2.techsystems.internal SRV2-D4      SAS     Unspecified 16
+
+
+

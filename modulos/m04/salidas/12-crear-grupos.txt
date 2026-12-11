@@ -1,0 +1,19 @@
+PS C:\> $g = "OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal"
+New-ADGroup -Name GG-Contabilidad -GroupScope Global -GroupCategory Security -Path $g -Description "Personas de Contabilidad (las dos sedes)" -Credential $c
+New-ADGroup -Name GG-Soporte -GroupScope Global -GroupCategory Security -Path $g -Description "Help desk" -Credential $c
+New-ADGroup -Name DL-Contabilidad-RW -GroupScope DomainLocal -GroupCategory Security -Path $g -Description "Modificar en \\SRV1\Contabilidad" -Credential $c
+New-ADGroup -Name DL-Contabilidad-RO -GroupScope DomainLocal -GroupCategory Security -Path $g -Description "Leer en \\SRV1\Contabilidad" -Credential $c
+New-ADGroup -Name UG-Directivos -GroupScope Universal -GroupCategory Security -Path $g -Credential $c
+New-ADGroup -Name Lista-Madrid -GroupScope Global -GroupCategory Distribution -Path $g -Credential $c
+Get-ADGroup -SearchBase $g -Filter * | Format-Table Name,GroupScope,GroupCategory -AutoSize
+
+Name                GroupScope GroupCategory
+----                ---------- -------------
+GG-Contabilidad         Global      Security
+GG-Soporte              Global      Security
+DL-Contabilidad-RW DomainLocal      Security
+DL-Contabilidad-RO DomainLocal      Security
+UG-Directivos        Universal      Security
+Lista-Madrid            Global  Distribution
+
+

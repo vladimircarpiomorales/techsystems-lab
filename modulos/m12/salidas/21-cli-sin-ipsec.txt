@@ -1,0 +1,9 @@
+PS C:\> (Invoke-WebRequest http://srv1/index.html -UseBasicParsing -TimeoutSec 8).StatusCode
+Invoke-WebRequest : The operation has timed out.
+At line:1 char:95
++ ... inue'; & { (Invoke-WebRequest http://srv1/index.html -UseBasicParsing ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc    eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+ 
+

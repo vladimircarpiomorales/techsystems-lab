@@ -1,0 +1,14 @@
+PS C:\> Add-Type -AssemblyName System.DirectoryServices.Protocols
+$cred = New-Object System.Net.NetworkCredential("portega@techsystems.internal","Pa55w.rd")
+"--- simple bind en claro (389, sin firma):"
+$l = New-Object System.DirectoryServices.Protocols.LdapConnection "DC1.techsystems.internal:389"; $l.AuthType = "Basic"
+try { $l.Bind($cred); "OK: bind aceptado" } catch { $_.Exception.InnerException.Message; $_.Exception.Message }
+"--- Negotiate con firma:"
+$l = New-Object System.DirectoryServices.Protocols.LdapConnection "DC1.techsystems.internal:389"; $l.AuthType = "Negotiate"; $l.SessionOptions.Signing = $true; $l.SessionOptions.Sealing = $true
+try { $l.Bind($cred); "OK: bind aceptado" } catch { $_.Exception.Message }
+--- simple bind en claro (389, sin firma):
+Strong authentication is required for this operation.
+Exception calling "Bind" with "1" argument(s): "Strong authentication is required for this operation."
+--- Negotiate con firma:
+OK: bind aceptado
+

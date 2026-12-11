@@ -1,0 +1,3 @@
+PS C:\> ([adsi]"LDAP://DC1/CN=Jorge Peña,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").Invoke("SetPassword","Pa55w.rd.2026"); "jpena: contraseña cambiada por portega"
+jpena: contraseña cambiada por portega
+

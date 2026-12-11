@@ -1,0 +1,14 @@
+PS C:\> Start-Job { $f=[IO.File]::OpenWrite("C:\carga.bin"); $b=New-Object byte[] 1MB; 1..1500 | % { $f.Write($b,0,$b.Length); $f.Flush($true) }; $f.Close() } | Out-Null
+Start-Sleep 3
+Get-Counter "\PhysicalDisk(*)\Disk Writes/sec","\PhysicalDisk(*)\Avg. Disk sec/Write","\PhysicalDisk(*)\Current Disk Queue Length","\PhysicalDisk(*)\% Idle Time" -SampleInterval 3 | % CounterSamples | ? InstanceName -eq "0 c:" | Format-Table Path,@{n="Valor";e={[math]::Round($_.CookedValue,4)}} -AutoSize | Out-String -Width 200
+Get-Job | Wait-Job | Remove-Job; Remove-Item C:\carga.bin
+
+Path                                                   Valor
+----                                                   -----
+\\srv1\physicaldisk(0 c:)\disk writes/sec           513,2437
+\\srv1\physicaldisk(0 c:)\avg. disk sec/write         0,0006
+\\srv1\physicaldisk(0 c:)\current disk queue length        0
+\\srv1\physicaldisk(0 c:)\% idle time                24,0033
+
+
+

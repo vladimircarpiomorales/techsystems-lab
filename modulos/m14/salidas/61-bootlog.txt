@@ -1,0 +1,3 @@
+PS C:\> bcdedit /set "{current}" bootlog yes; Restart-Computer -Force
+The operation completed successfully.
+

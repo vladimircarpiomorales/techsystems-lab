@@ -1,0 +1,15 @@
+PS C:\> Get-ClusterNode -Cluster CLU1 | Format-Table Name,State -AutoSize
+Get-NetIPsecMainModeSA | Format-Table RemoteEndpoint,@{n="El";e={$_.RemoteFirstId.Identity}} -AutoSize
+
+Name State
+---- -----
+SRV1    Up
+SRV2    Up
+
+
+
+RemoteEndpoint El              
+-------------- --              
+192.168.80.50  TECHSYSTEMS\CLI$
+
+

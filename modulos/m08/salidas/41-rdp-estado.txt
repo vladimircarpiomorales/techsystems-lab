@@ -1,0 +1,25 @@
+PS C:\> Get-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" | Format-List fDenyTSConnections
+Get-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server\WinStations\RDP-Tcp" | Format-List UserAuthentication,SecurityLayer,PortNumber
+Get-NetFirewallRule -DisplayGroup "Remote Desktop" | Format-Table DisplayName,Enabled,Profile -AutoSize
+
+
+fDenyTSConnections : 0
+
+
+
+
+
+UserAuthentication : 1
+SecurityLayer      : 2
+PortNumber         : 3389
+
+
+
+
+DisplayName                         Enabled Profile
+-----------                         ------- -------
+Remote Desktop - Shadow (TCP-In)       True     Any
+Remote Desktop - User Mode (TCP-In)    True     Any
+Remote Desktop - User Mode (UDP-In)    True     Any
+
+

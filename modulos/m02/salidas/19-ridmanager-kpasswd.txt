@@ -1,0 +1,15 @@
+PS C:\> dcdiag /test:ridmanager /v | Select-String "rIDAllocationPool|Available RID|passed|failed"; Resolve-DnsName -Type SRV _kpasswd._tcp.techsystems.internal
+
+         ......................... DC1 passed test Connectivity
+         * Available RID Pool for the Domain is 1600 to 1073741823
+         * rIDAllocationPool is 1100 to 1599
+         ......................... DC1 passed test RidManager
+
+
+
+Name                               Type Port NameTarget              
+----                               ---- ---- ----------              
+_kpasswd._tcp.techsystems.internal  SRV  464 dc1.techsystems.internal
+dc1.techsystems.internal              A                              
+
+

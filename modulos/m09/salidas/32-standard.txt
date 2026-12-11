@@ -1,0 +1,23 @@
+PS C:\> Set-VM WEB01 -CheckpointType Standard
+Checkpoint-VM WEB01 -SnapshotName "standard-en-marcha"
+Invoke-Command -VMName WEB01 -Credential $g { Set-Content C:\tras-standard.txt "x" }
+Restore-VMSnapshot -VMName WEB01 -Name "standard-en-marcha" -Confirm:$false
+Get-VM WEB01 | Format-Table Name,State,Uptime -AutoSize
+Get-VMSnapshot WEB01 | Format-Table Name,SnapshotType,ParentSnapshotName -AutoSize
+Invoke-Command -VMName WEB01 -Credential $g { "tras-standard.txt existe: $(Test-Path C:\tras-standard.txt)" }
+Set-VM WEB01 -CheckpointType Production
+
+Name    State Uptime          
+----    ----- ------          
+WEB01 Running 00:00:00.1350000
+
+
+
+Name               SnapshotType ParentSnapshotName
+----               ------------ ------------------
+antes-de-cambio        Standard                   
+despues-de-cambio      Standard antes-de-cambio   
+standard-en-marcha     Standard antes-de-cambio   
+
+
+tras-standard.txt existe: False

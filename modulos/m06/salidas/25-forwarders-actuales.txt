@@ -1,0 +1,11 @@
+PS C:\> Get-DnsServerForwarder | Format-List IPAddress,UseRootHint,Timeout,EnableReordering
+
+
+IPAddress        : {1.1.1.1, 9.9.9.9}
+UseRootHint      : True
+Timeout          : 3
+EnableReordering : True
+
+
+
+

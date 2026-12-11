@@ -1,0 +1,12 @@
+PS C:\> Set-ADUser jpena -Clear adminCount
+dsacls "CN=Jorge Peña,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" /P:N | Select-Object -Last 1
+Get-ADUser jpena -Properties adminCount,nTSecurityDescriptor | Format-List adminCount,@{n="HerenciaCortada";e={$_.nTSecurityDescriptor.AreAccessRulesProtected}}
+The command completed successfully
+
+
+adminCount      : 
+HerenciaCortada : False
+
+
+
+

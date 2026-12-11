@@ -1,0 +1,8 @@
+lab@host:~$ ssh -i /home/lab/.ssh/az802_ed25519 -o BatchMode=yes -o UserKnownHostsFile=/home/lab/.ssh/known_hosts administrator@techsystems.internal@192.168.80.21 "\$PSVersionTable.PSVersion.ToString(); Get-Service sshd | Select-Object Name,Status"
+5.1.26100.7462
+
+Name  Status
+----  ------
+sshd Running
+
+

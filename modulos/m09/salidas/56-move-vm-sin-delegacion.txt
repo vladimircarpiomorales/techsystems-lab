@@ -1,0 +1,24 @@
+PS C:\> Test-NetConnection SRV1 -Port 445 -WarningAction SilentlyContinue | Format-Table ComputerName,RemotePort,TcpTestSucceeded -AutoSize
+Move-VM -Name APP01 -DestinationHost SRV1.techsystems.internal -IncludeStorage -DestinationStoragePath V:\Hyper-V\APP01
+
+ComputerName RemotePort TcpTestSucceeded
+------------ ---------- ----------------
+SRV1                445             True
+
+
+Move-VM : Virtual machine migration operation failed at migration destination.
+
+The virtual machine 'APP01' is not compatible with physical computer 'SRV1'.
+
+Virtual machine migration operation for 'APP01' failed at migration destination 'SRV1.techsystems.internal'. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)
+
+The virtual machine 'APP01' is not compatible with physical computer 'SRV1'. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)
+
+Could not find Ethernet switch 'SET'.
+At line:2 char:1
++ Move-VM -Name APP01 -DestinationHost SRV1.techsystems.internal -Inclu ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Move-VM], VirtualizationException
+    + FullyQualifiedErrorId : Unspecified,Microsoft.HyperV.PowerShell.Commands.MoveVM
+ 
+

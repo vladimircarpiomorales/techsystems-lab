@@ -1,0 +1,17 @@
+PS C:\> Start-Service w32time; w32tm /resync /force
+Start-Sleep 5; "--- hora de CLI: " + (Get-Date -f T); w32tm /query /source
+klist purge -li 0x3e7 | Out-Null; klist get cifs/SRV1.techsystems.internal -li 0x3e7 | Select-String "Server:|KerbTicket|Start Time"
+Sending resync command to local computer
+The command completed successfully.
+--- hora de CLI: 15:46:53
+DC1.techsystems.internal 
+
+	Server: krbtgt/TECHSYSTEMS.INTERNAL @ TECHSYSTEMS.INTERNAL
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Start Time: 12/9/2026 15:46:54 (local)
+	Server: cifs/SRV1.techsystems.internal @ TECHSYSTEMS.INTERNAL
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Start Time: 12/9/2026 15:46:54 (local)
+
+
+

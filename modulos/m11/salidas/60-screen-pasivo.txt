@@ -1,0 +1,32 @@
+PS C:\> New-FsrmFileScreen -Path E:\Compartido\Contabilidad -Template "Monitor Executable and System Files" | Format-List Path,Template,Active,IncludeGroup
+Set-Content E:\Compartido\Contabilidad\macro.bat "echo hola"; Get-ChildItem E:\Compartido\Contabilidad\macro.bat | Format-Table Name,Length -AutoSize
+Start-Sleep 2; Get-WinEvent -FilterHashtable @{LogName="Application"; ProviderName="SRMSVC"; StartTime=(Get-Date).AddMinutes(-1)} | Format-Table Id,LevelDisplayName,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -Wrap
+Remove-Item E:\Compartido\Contabilidad\macro.bat
+
+
+Path         : E:\Compartido\Contabilidad
+Template     : Monitor Executable and System Files
+Active       : False
+IncludeGroup : {Executable Files, System Files}
+
+
+
+
+Name      Length
+----      ------
+macro.bat     11
+
+
+
+   Id LevelDisplayName Mensaje                                                                                         
+   -- ---------------- -------                                                                                         
+ 8215 Warning          The system detected that user NT AUTHORITY\SYSTEM saved E:\Compartido\Contabilidad\macro.bat on 
+                       E:\Compartido\Contabilidad on server SRV1. This file matches the "Executable Files" file group. 
+                       These files can be harmful as they may contain malicious code or viruses.                       
+12303 Error            A File Server Resource Manager Service email action could not be run because there is no SMTP   
+                       server set.  Use the FSRM management console to specify the SMTP server to use.                 
+ 8215 Warning          TECHSYSTEMS\lromero intentó guardar E:\Compartido\Marketing\cancion.mp3 en                      
+                       E:\Compartido\Marketing                                                                         
+12325 Warning          E:\Compartido\Marketing al 85% (44,00 MB de 50,00 MB)                                           
+
+

@@ -1,0 +1,11 @@
+PS C:\> Get-StorageSubSystem Cluster* | Get-StorageHealthSetting -Name System.Storage.PhysicalDisk.AutoPool.Enabled
+Get-StorageSubSystem Cluster* | Set-StorageHealthSetting -Name System.Storage.PhysicalDisk.AutoPool.Enabled -Value False
+Get-StorageSubSystem Cluster* | Get-StorageHealthSetting -Name System.Storage.PhysicalDisk.AutoPool.Enabled
+
+Name                                         Value PSComputerName
+----                                         ----- --------------
+System.Storage.PhysicalDisk.AutoPool.Enabled false               
+System.Storage.PhysicalDisk.AutoPool.Enabled false               
+
+
+

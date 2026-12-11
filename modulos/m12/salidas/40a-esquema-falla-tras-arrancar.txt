@@ -1,0 +1,17 @@
+PS C:\> $v = Update-LapsADSchema -Confirm:$false -Verbose 4>&1   # sin Select -First: cortaría la tubería y el esquema a medias
+$v | Select-Object -First 4; "..."; $v | Select-Object -Last 4
+Get-ADObject -SearchBase (Get-ADRootDSE).schemaNamingContext -LDAPFilter "(name=ms-LAPS-*)" | Sort-Object Name | Format-Table Name -AutoSize
+Add request for 'CN=ms-LAPS-Password,CN=Schema,CN=Configuration,DC=techsystems,DC=internal' threw exception:
+System.DirectoryServices.Protocols.DirectoryOperationException: An operation error occurred.
+   at System.DirectoryServices.Protocols.LdapConnection.ConstructResponse(Int32 messageId, LdapOperation operation, ResultAll resultType, TimeSpan requestTimeOut, Boolean exceptionOnTimeOut)
+   at System.DirectoryServices.Protocols.LdapConnection.SendRequest(DirectoryRequest request, TimeSpan requestTimeout)
+   at Microsoft.Windows.LAPS.UpdateLapsADSchema.AddSchemaAttribute(String schemaAttributeDN, LAPSSchemaAttribute lapsSchemaAttribute)
+Update-LapsADSchema : An operation error occurred.
+At line:1 char:50
++ ... '; & { $v = Update-LapsADSchema -Confirm:$false -Verbose 4>&1   # sin ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Update-LapsADSchema], DirectoryOperationExceptio    n
+    + FullyQualifiedErrorId : System.DirectoryServices.Protocols.DirectoryOperationException,Micr    osoft.Windows.LAPS.UpdateLapsADSchema
+ 
+...
+

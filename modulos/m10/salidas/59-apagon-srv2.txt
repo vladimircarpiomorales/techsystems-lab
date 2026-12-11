@@ -1,0 +1,6 @@
+lab@host:~$ virsh -c qemu:///system destroy az802-srv2
+virsh -c qemu:///system domstate az802-srv2
+Domain 'az802-srv2' destroyed
+
+shut off
+

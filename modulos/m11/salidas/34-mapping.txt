@@ -1,0 +1,30 @@
+PS C:\> $t = (Get-ChildItem Cert:\LocalMachine\My | Where-Object FriendlyName -eq "SMB over QUIC (lab m11)").Thumbprint
+New-SmbServerCertificateMapping -Name srv1.techsystems.internal -Thumbprint $t -StoreName My -Force | Format-List Name,Subject,Thumbprint,Type,Flags,RequireClientAuthentication
+Get-NetFirewallRule -DisplayGroup "File and Printer Sharing over QUIC" | Format-Table DisplayName,Enabled,Direction,Profile -AutoSize
+Get-NetUDPEndpoint -LocalPort 443 | Format-Table LocalAddress,LocalPort,OwningProcess -AutoSize
+
+
+Name                        : srv1.techsystems.internal
+Subject                     : CN=srv1.techsystems.internal
+Thumbprint                  : BA2D1DCBADFCD9F0B1699B5B94F61F753387A5F5
+Type                        : QUIC
+Flags                       : None
+RequireClientAuthentication : False
+
+
+
+
+DisplayName                             Enabled Direction         Profile
+-----------                             ------- ---------         -------
+File and Printer Sharing (SMB-QUIC-Out)   False  Outbound Private, Public
+File and Printer Sharing (SMB-QUIC-In)    False   Inbound Private, Public
+File and Printer Sharing (SMB-QUIC-In)     True   Inbound          Domain
+File and Printer Sharing (SMB-QUIC-Out)    True  Outbound          Domain
+
+
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::                 443             4
+
+

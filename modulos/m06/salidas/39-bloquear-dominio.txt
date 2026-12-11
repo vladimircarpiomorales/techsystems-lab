@@ -1,0 +1,21 @@
+PS C:\> Add-DnsServerQueryResolutionPolicy -Name BloquearApuestas -Action DENY -FQDN "EQ,*.apuestas.example,apuestas.example" -PassThru | Format-List Name,Action,Level,Criteria
+Add-DnsServerQueryResolutionPolicy -Name IgnorarTXTPuestos -Action IGNORE -ClientSubnet "EQ,Puestos" -QType "EQ,TXT" -PassThru | Format-List Name,Action,Level,Criteria
+
+
+Name     : BloquearApuestas
+Action   : Deny
+Level    : Server
+Criteria : {DnsServerPolicyCriteria}
+
+
+
+
+
+Name     : IgnorarTXTPuestos
+Action   : Ignore
+Level    : Server
+Criteria : {DnsServerPolicyCriteria, DnsServerPolicyCriteria}
+
+
+
+

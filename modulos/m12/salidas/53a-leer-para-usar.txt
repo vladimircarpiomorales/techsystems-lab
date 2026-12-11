@@ -1,0 +1,9 @@
+PS C:\> Get-LapsADPassword -Identity CLI -AsPlainText | Format-List Account,Password
+
+
+Account  : TSAdmin
+Password : EnlistedDropkickDazzlingKosher
+
+
+
+

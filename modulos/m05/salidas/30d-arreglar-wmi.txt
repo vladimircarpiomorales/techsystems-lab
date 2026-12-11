@@ -1,0 +1,19 @@
+PS C:\> $f = Get-ADObject -SearchBase "CN=SOM,CN=WMIPolicy,CN=System,DC=techsystems,DC=internal" -LDAPFilter "(msWMI-Name=Solo clientes*)" -Properties msWMI-ID
+$g = Get-GPO "TS-Clientes-Experiencias"
+Set-ADObject "CN={$($g.Id)},CN=Policies,CN=System,DC=techsystems,DC=internal" -Replace @{gPCWQLFilter="[techsystems.internal;$($f."msWMI-ID");0]"}
+Get-ADObject "CN={$($g.Id)},CN=Policies,CN=System,DC=techsystems,DC=internal" -Properties gPCWQLFilter | Format-List gPCWQLFilter
+(Get-GPO "TS-Clientes-Experiencias").WmiFilter | Format-List Name,Path
+
+
+gPCWQLFilter : [techsystems.internal;{2B634408-D730-4676-B3B7-6966AED508B9};0]
+
+
+
+
+
+Name : Solo clientes (ProductType 1)
+Path : MSFT_SomFilter.ID="{2B634408-D730-4676-B3B7-6966AED508B9}",Domain="techsystems.internal"
+
+
+
+

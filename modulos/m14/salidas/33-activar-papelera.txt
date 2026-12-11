@@ -1,0 +1,22 @@
+PS C:\> Enable-ADOptionalFeature "Recycle Bin Feature" -Scope ForestOrConfigurationSet -Target techsystems.internal -Confirm:$false
+Get-ADOptionalFeature "Recycle Bin Feature" | Format-List Name,IsDisableable,EnabledScopes
+"--- vidas (vacío = por defecto 180 días):"; Get-ADObject "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=techsystems,DC=internal" -Properties tombstoneLifetime,msDS-DeletedObjectLifetime | Format-List tombstoneLifetime,msDS-DeletedObjectLifetime
+Enabling 'Recycle Bin Feature' on 'CN=Partitions,CN=Configuration,DC=techsystems,DC=internal' is an irreversible action! You will not be able to disable 'Recycle Bin Feature' on 
+'CN=Partitions,CN=Configuration,DC=techsystems,DC=internal' if you proceed.
+
+
+Name          : Recycle Bin Feature
+IsDisableable : False
+EnabledScopes : {CN=Partitions,CN=Configuration,DC=techsystems,DC=internal}
+
+
+
+--- vidas (vacío = por defecto 180 días):
+
+
+tombstoneLifetime          : 180
+msDS-DeletedObjectLifetime : 
+
+
+
+

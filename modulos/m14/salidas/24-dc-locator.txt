@@ -1,0 +1,27 @@
+PS C:\> nltest /dsgetdc:techsystems.internal
+"--- registros SRV que usa el DC locator:"; Resolve-DnsName _ldap._tcp.Madrid._sites.dc._msdcs.techsystems.internal -Type SRV | ? Type -eq SRV | Format-Table NameTarget,Port,Priority,Weight -AutoSize
+nltest /dsgetsite
+nltest /sc_query:techsystems.internal
+           DC: \\DC1.techsystems.internal
+      Address: \\192.168.80.10
+     Dom Guid: 472509fa-7369-4b6b-b649-ed3a336f2590
+     Dom Name: techsystems.internal
+  Forest Name: techsystems.internal
+ Dc Site Name: Madrid
+Our Site Name: Madrid
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST DS_13
+The command completed successfully
+--- registros SRV que usa el DC locator:
+
+NameTarget               Port Priority Weight
+----------               ---- -------- ------
+dc1.techsystems.internal  389        0    100
+
+
+Madrid
+The command completed successfully
+Flags: 30 HAS_IP  HAS_TIMESERV  Authentication Service: Netlogon
+Trusted DC Name \\DC1.techsystems.internal 
+Trusted DC Connection Status Status = 0 0x0 NERR_Success
+The command completed successfully
+

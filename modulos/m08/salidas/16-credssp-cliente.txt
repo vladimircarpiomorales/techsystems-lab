@@ -1,0 +1,17 @@
+PS C:\> Enable-WSManCredSSP -Role Client -DelegateComputer srv2.techsystems.internal -Force
+Get-WSManCredSSP
+
+
+cfg         : http://schemas.microsoft.com/wbem/wsman/1/config/client/auth
+lang        : en-US
+Basic       : true
+Digest      : true
+Kerberos    : true
+Negotiate   : true
+Certificate : true
+CredSSP     : true
+
+The machine is configured to allow delegating fresh credentials to the following target(s): wsman/srv2.techsystems.internal
+This computer is not configured to receive credentials from a remote client computer.
+
+

@@ -1,0 +1,19 @@
+PS C:\> Set-LapsADPasswordExpirationTime -Identity SRV1 | Format-List
+Invoke-Command -ComputerName SRV1 { Invoke-LapsPolicyProcessing }
+Start-Sleep 3
+Get-LapsADPassword -Identity SRV1 -AsPlainText -IncludeHistory | Format-Table Account,Password,PasswordUpdateTime,Source -AutoSize
+
+
+DistinguishedName : CN=SRV1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+Status            : PasswordReset
+
+
+
+
+Account       Password             PasswordUpdateTime                    Source
+-------       --------             ------------------                    ------
+Administrator #/97v1Q2C(Q+987HH!0e 09/12/2026 11:09:59        EncryptedPassword
+Administrator 2MLYDEO75GB)s94)kB@C 09/12/2026 11:06:58 EncryptedPasswordHistory
+
+
+

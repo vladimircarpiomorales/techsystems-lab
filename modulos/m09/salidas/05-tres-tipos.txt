@@ -1,0 +1,30 @@
+PS C:\> New-VMSwitch -Name Externo -NetAdapterName "Ethernet 2" -AllowManagementOS $false | Out-Null
+New-VMSwitch -Name Interno -SwitchType Internal | Out-Null
+New-VMSwitch -Name Privado -SwitchType Private | Out-Null
+Get-VMSwitch | Format-Table Name,SwitchType,NetAdapterInterfaceDescription,AllowManagementOS -AutoSize
+"--- vNICs del host (management OS):"; Get-VMNetworkAdapter -ManagementOS | Format-Table Name,SwitchName,MacAddress -AutoSize
+Get-NetAdapter | Sort-Object Name | Format-Table Name,InterfaceDescription,Status -AutoSize
+
+Name    SwitchType NetAdapterInterfaceDescription     AllowManagementOS
+----    ---------- ------------------------------     -----------------
+Externo   External Red Hat VirtIO Ethernet Adapter #2             False
+Interno   Internal                                                 True
+Privado    Private                                                False
+
+
+--- vNICs del host (management OS):
+
+Name    SwitchName MacAddress  
+----    ---------- ----------  
+Interno Interno    00155D501601
+
+
+
+Name                InterfaceDescription               Status
+----                --------------------               ------
+Ethernet            Red Hat VirtIO Ethernet Adapter    Up    
+Ethernet 2          Red Hat VirtIO Ethernet Adapter #2 Up    
+Ethernet 3          Red Hat VirtIO Ethernet Adapter #3 Up    
+vEthernet (Interno) Hyper-V Virtual Ethernet Adapter   Up    
+
+

@@ -1,0 +1,9 @@
+PS C:\> Resolve-DnsName www.microsoft.com | Format-Table Name,Type,TTL,NameHost,IPAddress -AutoSize
+
+Name              Type TTL NameHost IPAddress               
+----              ---- --- -------- ---------               
+www.microsoft.com AAAA   4          2a02:26f0:2380:5a6::356e
+www.microsoft.com AAAA   4          2a02:26f0:2380:5b2::356e
+www.microsoft.com    A   5          23.40.114.93            
+
+

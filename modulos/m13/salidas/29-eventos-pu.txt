@@ -1,0 +1,56 @@
+PS C:\> Get-WinEvent "Microsoft-Windows-Authentication/ProtectedUserFailures-DomainController" -MaxEvents 2 | Format-List TimeCreated,Id,Message
+Get-WinEvent "Microsoft-Windows-Authentication/ProtectedUserSuccesses-DomainController" -MaxEvents 1 | Format-List TimeCreated,Id,Message
+
+
+TimeCreated : 09/12/2026 13:40:28
+Id          : 100
+Message     : NTLM authentication failed because the account was a member of the Protected User group.
+              
+              Account Name:	adm-portega
+              Device Name:	CLI
+              Error Code:	0xC000006E
+
+
+
+
+
+TimeCreated : 09/12/2026 13:40:31
+Id          : 304
+Message     : A Kerberos service ticket was issued for a member of the Protected User group.
+              
+              Account Information:
+              	Account Name:		adm-portega@TECHSYSTEMS.INTERNAL
+              	Account Domain:		TECHSYSTEMS.INTERNAL
+              	Logon GUID:		{44c0be45-d476-8e37-16f5-e2c999d2f139}
+              
+              Authentication Policy Information:
+              	Silo Name:		
+              	Policy Name:		
+              
+              Device Information:
+              	Device Name:		
+              
+              Service Information:
+              	Service Name:		SRV1$
+              	Service ID:		S-1-5-21-3693885749-734465137-2191804498-1119
+              
+              Network Information:
+              	Client Address:		::ffff:192.168.80.50
+              	Client Port:		50060
+              
+              Additional Information:
+              	Ticket Options:		0x87B
+              	Ticket Encryption Type:	0x18
+              	Failure Code:		0x0
+              	Transited Services:	-
+              
+              This event is generated every time access is requested to a resource such as a computer or a Windows service.  The service name indicates the resource to which access was requested.
+              
+              This event can be correlated with Windows logon events by comparing the Logon GUID fields in each event.  The logon event occurs on the machine that was accessed, which is often a 
+              different machine than the domain controller which issued the service ticket.
+              
+              Ticket options, encryption types, and failure codes are defined in RFC 4120.
+
+
+
+

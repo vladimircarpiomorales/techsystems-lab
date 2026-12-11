@@ -1,0 +1,34 @@
+PS C:\> Import-GPO -BackupGpoName "TS-Usuarios-Escritorio" -Path C:\GPOBackup -TargetName "TS-Usuarios-Escritorio-Valencia" -CreateIfNeeded | Format-List DisplayName,Id
+Copy-GPO -SourceName "TS-Equipos-Base" -TargetName "TS-Equipos-Base-Valencia" | Format-List DisplayName,Id
+Get-GPO -All | Sort-Object DisplayName | Format-Table DisplayName,CreationTime -AutoSize
+
+
+DisplayName : TS-Usuarios-Escritorio-Valencia
+Id          : 7941d18d-b0dd-41f4-8784-ecda8ad4e429
+
+
+
+
+
+DisplayName : TS-Equipos-Base-Valencia
+Id          : 389f3812-8fb2-4293-a26a-8aeb96c8f5c1
+
+
+
+
+DisplayName                       CreationTime       
+-----------                       ------------       
+Default Domain Controllers Policy 08/12/2026 8:48:19 
+Default Domain Policy             08/12/2026 8:48:19 
+TS-Clientes-Experiencias          08/12/2026 12:19:51
+TS-Dominio-Salvapantallas         08/12/2026 12:05:45
+TS-Equipos-Base                   08/12/2026 11:45:28
+TS-Equipos-Base-Valencia          08/12/2026 12:28:04
+TS-Equipos-Firewall               08/12/2026 12:27:59
+TS-Equipos-Loopback               08/12/2026 12:15:46
+TS-Usuarios-Contabilidad          08/12/2026 12:11:18
+TS-Usuarios-Escritorio            08/12/2026 11:45:31
+TS-Usuarios-Escritorio-Valencia   08/12/2026 12:28:04
+
+
+

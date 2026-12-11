@@ -1,0 +1,29 @@
+PS C:\> Set-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections -Value 0
+Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+Add-LocalGroupMember -Group "Remote Desktop Users" -Member "TECHSYSTEMS\GG-Soporte"
+Get-NetFirewallRule -DisplayGroup "Remote Desktop" | Format-Table DisplayName,Enabled,Profile -AutoSize
+Get-LocalGroupMember -Group "Remote Desktop Users" | Format-Table Name,ObjectClass -AutoSize
+Get-CimInstance -Namespace root\cimv2\TerminalServices -ClassName Win32_TSGeneralSetting | Format-List TerminalName,UserAuthenticationRequired,SSLCertificateSHA1Hash,MinEncryptionLevel
+
+DisplayName                         Enabled Profile
+-----------                         ------- -------
+Remote Desktop - Shadow (TCP-In)       True     Any
+Remote Desktop - User Mode (TCP-In)    True     Any
+Remote Desktop - User Mode (UDP-In)    True     Any
+
+
+
+Name                   ObjectClass
+----                   -----------
+TECHSYSTEMS\GG-Soporte Group      
+
+
+
+
+TerminalName               : RDP-Tcp
+UserAuthenticationRequired : 1
+SSLCertificateSHA1Hash     : B6636F7698C821F5A91A1E7669524BD85269A323
+MinEncryptionLevel         : 2
+
+
+

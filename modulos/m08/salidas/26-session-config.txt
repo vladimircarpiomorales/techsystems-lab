@@ -1,0 +1,25 @@
+PS C:\> New-Item C:\JEA -ItemType Directory -Force | Out-Null
+New-PSSessionConfigurationFile -Path C:\JEA\TSSoporte.pssc -SessionType RestrictedRemoteServer -RunAsVirtualAccount `
+  -TranscriptDirectory C:\JEA\Transcripts -RoleDefinitions @{ "TECHSYSTEMS\GG-Soporte" = @{ RoleCapabilities = "Soporte" } }
+Test-PSSessionConfigurationFile -Path C:\JEA\TSSoporte.pssc
+Get-Content C:\JEA\TSSoporte.pssc | Select-String -Pattern "^\s*(SessionType|RunAs|Transcript|RoleDefinitions|LanguageMode)"
+Register-PSSessionConfiguration -Name TSSoporte -Path C:\JEA\TSSoporte.pssc -Force | Out-Null
+Get-PSSessionConfiguration -Name TSSoporte | Format-List Name,PSVersion,RunAsVirtualAccount,SessionType,LanguageMode,Permission
+True
+
+SessionType = 'RestrictedRemoteServer'
+TranscriptDirectory = 'C:\JEA\Transcripts'
+RunAsVirtualAccount = $true
+RoleDefinitions = @{
+
+
+
+
+Name                : TSSoporte
+PSVersion           : 5.1
+RunAsVirtualAccount : True
+SessionType         : RestrictedRemoteServer
+Permission          : TECHSYSTEMS\GG-Soporte AccessAllowed
+
+
+

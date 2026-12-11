@@ -1,0 +1,54 @@
+PS C:\> gpupdate /target:computer /force | Out-Null; gpresult /r /scope computer
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+© Microsoft Corporation. All rights reserved.
+
+Created on ‎08/‎12/‎2026 at 12:20:11
+
+
+RSOP data for  on SRV1 : Logging Mode
+--------------------------------------
+
+OS Configuration:            Member Server
+OS Version:                  10.0.26100
+Site Name:                   Madrid
+Roaming Profile:             
+Local Profile:               
+Connected over a slow link?: No
+
+
+COMPUTER SETTINGS
+------------------
+    CN=SRV1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+    Last time Group Policy was applied: 08/12/2026 at 12:20:04
+    Group Policy was applied from:      DC1.techsystems.internal
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        TECHSYSTEMS
+    Domain Type:                        Windows 2008 or later
+
+    Applied Group Policy Objects
+    -----------------------------
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+        TS-Clientes-Experiencias
+            Filtering:  Denied (WMI Filter)
+            WMI Filter: Solo clientes (ProductType 1)
+
+    The computer is a part of the following security groups
+    -------------------------------------------------------
+        BUILTIN\Administrators
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\NETWORK
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        SRV1$
+        Domain Computers
+        Authentication authority asserted identity
+        System Mandatory Level
+        

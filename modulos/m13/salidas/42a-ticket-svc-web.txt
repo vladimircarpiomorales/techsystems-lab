@@ -1,0 +1,11 @@
+PS C:\> klist purge | Out-Null; klist get HTTP/web.techsystems.internal | Select-String "Server:|KerbTicket|Session Key"
+
+	Server: krbtgt/TECHSYSTEMS.INTERNAL @ TECHSYSTEMS.INTERNAL
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Server: HTTP/web.techsystems.internal @ TECHSYSTEMS.INTERNAL
+	KerbTicket Encryption Type: RSADSI RC4-HMAC(NT)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+
+
+

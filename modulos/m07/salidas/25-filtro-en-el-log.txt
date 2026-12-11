@@ -1,0 +1,21 @@
+PS C:\> Get-WinEvent -LogName "Microsoft-Windows-Dhcp-Server/FilterNotifications" -MaxEvents 3 | Format-List TimeCreated,Id,Message
+
+
+TimeCreated : 08/12/2026 15:21:47
+Id          : 20096
+Message     : DHCP Services were denied to machine with hardware address 52-54-00-5A-CB-80, hardware type 1 and FQDN/Hostname CLI.techsystems.internal because it matched entry 52-54-00-5A-CB-80 in 
+              the Deny List.
+
+TimeCreated : 08/12/2026 15:21:32
+Id          : 20096
+Message     : DHCP Services were denied to machine with hardware address 52-54-00-5A-CB-80, hardware type 1 and FQDN/Hostname CLI.techsystems.internal because it matched entry 52-54-00-5A-CB-80 in 
+              the Deny List.
+
+TimeCreated : 08/12/2026 15:21:24
+Id          : 20096
+Message     : DHCP Services were denied to machine with hardware address 52-54-00-5A-CB-80, hardware type 1 and FQDN/Hostname CLI.techsystems.internal because it matched entry 52-54-00-5A-CB-80 in 
+              the Deny List.
+
+
+
+

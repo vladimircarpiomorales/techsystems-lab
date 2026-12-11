@@ -1,0 +1,41 @@
+PS C:\> "--- con la VM encendida:"; Set-VMProcessor WEB01 -ExposeVirtualizationExtensions $true
+Stop-VM APP01 -Force
+Set-VMProcessor APP01 -ExposeVirtualizationExtensions $true
+Get-VMProcessor APP01 | Format-List VMName,Count,ExposeVirtualizationExtensions
+"--- arrancar con dynamic memory activada:"; Start-VM APP01
+Set-VMNetworkAdapter -VMName APP01 -MacAddressSpoofing On
+Get-VM APP01 | Format-Table Name,State,DynamicMemoryEnabled,MemoryAssigned -AutoSize
+Get-VMNetworkAdapter -VMName APP01 | Format-Table VMName,MacAddressSpoofing -AutoSize
+--- con la VM encendida:
+
+
+VMName                         : APP01
+Count                          : 2
+ExposeVirtualizationExtensions : True
+
+
+
+--- arrancar con dynamic memory activada:
+
+Name    State DynamicMemoryEnabled MemoryAssigned
+----    ----- -------------------- --------------
+APP01 Running                 True     1073741824
+
+
+
+VMName MacAddressSpoofing
+------ ------------------
+APP01                  On
+
+
+Set-VMProcessor : Failed to modify device 'Processor'.
+Cannot change the processor functionality of a virtual machine now.
+'WEB01' failed to modify device 'Processor'. (Virtual machine ID 903AF092-13B6-4845-BCA2-BA89791DCFEC)
+Cannot change the processor functionality of virtual machine 'WEB01' while it is running. (Virtual machine ID 
+903AF092-13B6-4845-BCA2-BA89791DCFEC)
+At line:1 char:118
++ ... ncendida:"; Set-VMProcessor WEB01 -ExposeVirtualizationExtensions $tr ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Set-VMProcessor], VirtualizationException
+    + FullyQualifiedErrorId : InvalidState,Microsoft.HyperV.PowerShell.Commands.SetVMProcessor
+ 

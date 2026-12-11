@@ -1,0 +1,13 @@
+PS C:\> $c = New-SelfSignedCertificate -DnsName srv1.techsystems.internal -CertStoreLocation Cert:\LocalMachine\My -FriendlyName "SMB over QUIC (lab m11)" -NotAfter (Get-Date).AddYears(1)
+$c | Format-List Subject,DnsNameList,Thumbprint,NotAfter,@{n="EKU";e={$_.EnhancedKeyUsageList.FriendlyName -join ", "}},@{n="Clave";e={$_.PublicKey.Oid.FriendlyName + " " + $_.PublicKey.Key.KeySize}}
+
+
+Subject     : CN=srv1.techsystems.internal
+DnsNameList : {srv1.techsystems.internal}
+Thumbprint  : BA2D1DCBADFCD9F0B1699B5B94F61F753387A5F5
+NotAfter    : 09/12/2027 1:00:46
+EKU         : Client Authentication, Server Authentication
+Clave       : RSA 2048
+
+
+

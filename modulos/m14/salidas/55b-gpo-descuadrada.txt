@@ -1,0 +1,11 @@
+PS C:\> Set-GPRegistryValue -Name TS-Equipos-Base -Key "HKLM\Software\TechSystems" -ValueName Lab14 -Type String -Value "prueba sysvol" | Out-Null
+repadmin /syncall DC1 /AdeP | Out-Null; Start-Sleep 20
+foreach ($dc in "DC1","DC2") { $g = Get-GPO TS-Equipos-Base -Server $dc; "{0}: equipo AD={1} SYSVOL={2}" -f $dc,$g.Computer.DSVersion,$g.Computer.SysvolVersion }
+"--- dcdiag sysvol en DC2:"; dcdiag /s:DC2 /test:sysvolcheck /test:dfsrevent | Select-String "passed|failed" | % { $_.Line.Trim() }
+DC1: equipo AD=4 SYSVOL=4
+DC2: equipo AD=4 SYSVOL=3
+--- dcdiag sysvol en DC2:
+......................... DC2 passed test Connectivity
+......................... DC2 failed test DFSREvent
+......................... DC2 passed test SysVolCheck
+

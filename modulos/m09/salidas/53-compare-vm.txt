@@ -1,0 +1,13 @@
+PS C:\> $r = Compare-VM -Name APP01 -DestinationHost SRV1.techsystems.internal -IncludeStorage -DestinationStoragePath V:\Hyper-V\APP01
+$r.Incompatibilities | Format-Table MessageId,Message -Wrap -AutoSize | Out-String -Width 160
+
+MessageId Message                                                                                                                                               
+--------- -------                                                                                                                                               
+    21026 Virtual machine migration operation for 'APP01' failed at migration destination 'SRV1.techsystems.internal'. (Virtual machine ID                      
+          769494D1-1F96-4161-82ED-E828C63286C0)                                                                                                                 
+    24000 The virtual machine 'APP01' is not compatible with physical computer 'SRV1'. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)                
+    33012 Could not find Ethernet switch 'SET'.                                                                                                                 
+
+
+
+

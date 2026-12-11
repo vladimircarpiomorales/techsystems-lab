@@ -1,0 +1,19 @@
+PS C:\> Set-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" -Name fDenyTSConnections -Value 1
+Disable-NetFirewallRule -DisplayGroup "Remote Desktop"
+Get-ItemProperty "HKLM:\System\CurrentControlSet\Control\Terminal Server" | Format-List fDenyTSConnections
+Get-NetFirewallRule -DisplayGroup "Remote Desktop" | Format-Table DisplayName,Enabled,Profile -AutoSize
+Get-NetTCPConnection -LocalPort 3389 -State Listen -ErrorAction SilentlyContinue | Format-Table LocalAddress,LocalPort,State -AutoSize
+
+
+fDenyTSConnections : 1
+
+
+
+
+DisplayName                         Enabled Profile
+-----------                         ------- -------
+Remote Desktop - Shadow (TCP-In)      False     Any
+Remote Desktop - User Mode (TCP-In)   False     Any
+Remote Desktop - User Mode (UDP-In)   False     Any
+
+

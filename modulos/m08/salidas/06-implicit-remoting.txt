@@ -1,0 +1,18 @@
+PS C:\> $s = New-PSSession -ComputerName SRV2
+Import-PSSession -Session $s -Module DhcpServer -Prefix SRV2 | Format-Table Name,ExportedCommands -AutoSize | Out-String -Width 120
+Get-SRV2DhcpServerv4Scope | Format-Table ScopeId,Name,State -AutoSize
+Remove-PSSession $s
+
+Name             ExportedCommands                                                                                       
+----             ----------------                                                                                       
+tmp_hkur1mco.er4 {[Add-SRV2DhcpServerInDC, Add-SRV2DhcpServerInDC], [Add-SRV2DhcpServerSecurityGroup, Add-SRV2DhcpSer...
+
+
+
+
+ScopeId      Name             State 
+-------      ----             ----- 
+192.168.80.0 Madrid - Puestos Active
+
+
+

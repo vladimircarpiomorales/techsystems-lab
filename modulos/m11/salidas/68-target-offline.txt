@@ -1,0 +1,20 @@
+PS C:\> Get-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas | Format-Table TargetPath,State -AutoSize
+$quien = (Get-SmbSession | Where-Object ClientComputerName -eq 192.168.80.50) ; "sesiones de CLI en SRV1: $(@($quien).Count)"
+Set-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas -TargetPath \\SRV1.techsystems.internal\Plantillas -State Offline | Out-Null
+Get-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas | Format-Table TargetPath,State -AutoSize
+
+TargetPath                             State 
+----------                             ----- 
+\\SRV1.techsystems.internal\Plantillas Online
+\\SRV2.techsystems.internal\Plantillas Online
+
+
+sesiones de CLI en SRV1: 1
+
+TargetPath                             State  
+----------                             -----  
+\\SRV1.techsystems.internal\Plantillas Offline
+\\SRV2.techsystems.internal\Plantillas Online 
+
+
+

@@ -1,0 +1,15 @@
+PS C:\> repadmin /replsummary
+Replication Summary Start Time: 2026-12-08 09:18:28
+
+Beginning data collection for replication summary, this may take awhile:
+  .....
+
+
+Source DSA          largest delta    fails/total %%   error
+ DC1                       01m:45s    0 /   5    0  
+
+
+Destination DSA     largest delta    fails/total %%   error
+ DC2                       01m:45s    0 /   5    0  
+
+

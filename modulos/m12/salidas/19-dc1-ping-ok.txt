@@ -1,0 +1,9 @@
+PS C:\> Test-Connection CLI -Count 2 | Format-Table Address,ResponseTime -AutoSize
+
+Address ResponseTime
+------- ------------
+CLI                0
+CLI                1
+
+
+

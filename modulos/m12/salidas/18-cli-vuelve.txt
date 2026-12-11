@@ -1,0 +1,10 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+Get-NetFirewallRule -PolicyStore ActiveStore -DisplayName "TS-*" | Format-Table DisplayName,PolicyStoreSourceType,Enabled -AutoSize
+
+DisplayName   PolicyStoreSourceType Enabled
+-----------   --------------------- -------
+TS-GPO-Ping             GroupPolicy    True
+TS-Local-Ping                 Local    True
+
+
+

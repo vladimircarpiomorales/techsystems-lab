@@ -1,0 +1,19 @@
+PS C:\> Set-GPLink -Name "TS-Dominio-Salvapantallas" -Target "DC=techsystems,DC=internal" -Enforced Yes | Format-List DisplayName,Target,Enforced
+(Get-GPInheritance "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").InheritedGpoLinks | Format-Table Order,DisplayName,Target,Enforced -AutoSize
+
+
+DisplayName : TS-Dominio-Salvapantallas
+Target      : DC=techsystems,DC=internal
+Enforced    : True
+
+
+
+
+Order DisplayName               Target                                                          Enforced
+----- -----------               ------                                                          --------
+    2 TS-Dominio-Salvapantallas DC=techsystems,DC=internal                                          True
+    1 TS-Usuarios-Escritorio    OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal    False
+    1 Default Domain Policy     DC=techsystems,DC=internal                                         False
+
+
+

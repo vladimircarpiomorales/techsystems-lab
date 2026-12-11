@@ -1,0 +1,19 @@
+PS C:\> $ous = "OU=Servidores,OU=TechSystems","OU=Equipos,OU=Madrid,OU=TechSystems","OU=Domain Controllers" | ForEach-Object { "$_,DC=techsystems,DC=internal" }
+$ous | ForEach-Object { Set-LapsADComputerSelfPermission -Identity $_ } | Format-Table Name,DistinguishedName -AutoSize
+Find-LapsADExtendedRights -Identity $ous[1] | Format-List ObjectDN,ExtendedRightHolders
+
+Name               DistinguishedName                                             
+----               -----------------                                             
+Servidores         OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal       
+Equipos            OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+Domain Controllers OU=Domain Controllers,DC=techsystems,DC=internal              
+
+
+
+
+ObjectDN             : OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+ExtendedRightHolders : {NT AUTHORITY\SYSTEM, TECHSYSTEMS\Domain Admins, TECHSYSTEMS\Enterprise Admins, BUILTIN\Administrators}
+
+
+
+

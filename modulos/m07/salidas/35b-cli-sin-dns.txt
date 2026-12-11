@@ -1,0 +1,24 @@
+PS C:\> ipconfig /all | Select-String "DHCP Server|Lease Expires|DNS Servers|Connection-specific"
+Get-DnsClientServerAddress -AddressFamily IPv4 -InterfaceAlias Ethernet* | Format-Table InterfaceAlias,ServerAddresses -AutoSize
+Resolve-DnsName dc1.techsystems.internal 2>&1 | Out-String
+
+   Connection-specific DNS Suffix  . : 
+   Lease Expires . . . . . . . . . . : martes, 8 de diciembre de 2026 16:39:28
+   DHCP Server . . . . . . . . . . . : 192.168.80.22
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+
+
+
+InterfaceAlias ServerAddresses
+-------------- ---------------
+Ethernet       {}             
+
+
+Resolve-DnsName : dc1.techsystems.internal : This operation returned because the timeout period expired
+At line:3 char:1
++ Resolve-DnsName dc1.techsystems.internal 2>&1 | Out-String
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationTimeout: (dc1.techsystems.internal:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : ERROR_TIMEOUT,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+

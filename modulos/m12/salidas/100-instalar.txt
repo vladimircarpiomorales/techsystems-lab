@@ -1,0 +1,50 @@
+PS C:\> Install-PackageProvider NuGet -MinimumVersion 2.8.5.201 -Force | Format-Table Name,Version -AutoSize
+Install-Module Microsoft.OSConfig -Scope AllUsers -Repository PSGallery -Force
+Get-Module -ListAvailable Microsoft.OSConfig | Format-Table Name,Version -AutoSize
+Get-Command -Module Microsoft.OSConfig | Format-Table Name -AutoSize
+Get-OSConfigMetadata | Where-Object Name -like "*2025*" | Format-Table Name,Version -AutoSize
+
+Name  Version  
+----  -------  
+nuget 2.8.5.208
+
+
+
+Name               Version
+----               -------
+Microsoft.OSConfig 1.4.16 
+
+
+
+Name                               
+----                               
+Disable-OSConfigDriftControl       
+Enable-OSConfigDriftControl        
+Get-OscManifest                    
+Get-OscManifestStatus              
+Get-OSConfigDesiredConfiguration   
+Get-OSConfigDriftControl           
+Get-OSConfigMetadata               
+Remove-OscManifest                 
+Remove-OSConfigDesiredConfiguration
+Set-OscManifest                    
+Set-OSConfigDesiredConfiguration   
+Set-OSConfigDriftControl           
+
+
+
+Name                                                         Version
+----                                                         -------
+AppControl\WindowsServer\2025\AppBlockList\Audit             2606.0 
+AppControl\WindowsServer\2025\AppBlockList\Enforce           2606.0 
+AppControl\WindowsServer\2025\DefaultPolicy\Audit            2606.0 
+AppControl\WindowsServer\2025\DefaultPolicy\Enforce          2606.0 
+Defender\Antivirus\WindowsServer\2025                        2606.0 
+Defender\Antivirus\WindowsServer\2025\DisconnectedOperations 2606.0 
+LAPS\WindowsServer\2025\MemberServer                         2606.1 
+SecurityBaseline\WindowsServer\2025\DisconnectedOperations   2610.2 
+SecurityBaseline\WindowsServer\2025\DomainController         2610.2 
+SecurityBaseline\WindowsServer\2025\MemberServer             2610.2 
+SecurityBaseline\WindowsServer\2025\WorkgroupMember          2610.2 
+
+

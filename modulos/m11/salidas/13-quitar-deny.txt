@@ -1,0 +1,4 @@
+PS C:\> $acl = Get-Acl E:\Compartido\Contabilidad
+$acl.Access | Where-Object { $_.IdentityReference -like "*lromero" } | ForEach-Object { [void]$acl.RemoveAccessRule($_) }
+Set-Acl E:\Compartido\Contabilidad $acl; icacls E:\Compartido\Contabilidad | Select-String "lromero" ; "Deny quitado"
+Deny quitado

@@ -1,0 +1,29 @@
+PS C:\> $n = @{}; Get-CimInstance -Namespace root/MSCluster -ClassName MSCluster_Resource | Where-Object Type -eq "Physical Disk" | ForEach-Object { $r = $_; $p = Get-CimAssociatedInstance $r -ResultClassName MSCluster_Disk | ForEach-Object { Get-CimAssociatedInstance $_ -ResultClassName MSCluster_DiskPartition }; $n[$r.Name] = $p.VolumeLabel }
+$n.GetEnumerator() | Sort-Object Name | Format-Table @{n="Recurso";e={$_.Name}},@{n="Etiqueta";e={$_.Value}} -AutoSize
+$n.GetEnumerator() | ForEach-Object { (Get-ClusterResource $_.Name).Name = $_.Value }
+Get-ClusterResource | Where-Object ResourceType -eq "Physical Disk" | Format-Table Name,State,OwnerGroup,OwnerNode -AutoSize
+Get-ClusterQuorum | Format-List QuorumResource,QuorumType
+
+Recurso        Etiqueta
+-------        --------
+Cluster Disk 1 Archivos
+Cluster Disk 2 VMs     
+Cluster Disk 3 Testigo 
+
+
+
+Name      State OwnerGroup        OwnerNode
+----      ----- ----------        ---------
+Archivos Online Available Storage SRV1     
+Testigo  Online Cluster Group     SRV1     
+VMs      Online Available Storage SRV1     
+
+
+
+
+QuorumResource : Testigo
+QuorumType     : Majority
+
+
+
+

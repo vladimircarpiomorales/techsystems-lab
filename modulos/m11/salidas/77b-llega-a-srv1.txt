@@ -1,0 +1,7 @@
+PS C:\> $n=0; while (-not (Test-Path E:\Compartido\Plantillas\factura.txt) -and $n -lt 60) { Start-Sleep 2; $n++ }
+"en SRV1 a las {0:T}: $(Get-Content E:\Compartido\Plantillas\factura.txt)" -f (Get-Date)
+Get-DfsrBacklog -GroupName RG-Plantillas -FolderName Plantillas -SourceComputerName SRV2 -DestinationComputerName SRV1 -Verbose 4>&1 | Select-Object -Last 1
+Get-DfsrState -ComputerName SRV1 | Format-Table FileName,UpdateState,Inbound -AutoSize
+en SRV1 a las 1:37:49: Nueva plantilla de factura
+No backlog for the replicated folder named "Plantillas"
+

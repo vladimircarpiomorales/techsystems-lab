@@ -1,0 +1,18 @@
+PS C:\> $s = Get-Date; wbadmin start systemstatebackup -backuptarget:B: -quiet | Select-String -NotMatch "^\s*$|Found \(|Creating a shadow|Running the consistency" | Select -Last 12
+"--- duración: " + ((Get-Date) - $s).ToString("mm\:ss")
+
+Currently backing up files reported by 'System Writer'...
+The backup of files reported by 'System Writer' is complete.
+The backup of files reported by 'Registry Writer' is complete.
+The backup of files reported by 'COM+ REGDB Writer' is complete.
+Overall progress: 99%. 
+Currently backing up files reported by 'DFS Replication service writer'...
+Summary of the backup operation:
+------------------
+The backup operation successfully completed.
+The backup of the system state successfully completed [09/12/2026 15:39].
+Log of files successfully backed up:
+C:\WINDOWS\Logs\WindowsServerBackup\Backup-09-12-2026_14-58-23.log
+--- duración: 40:59
+
+

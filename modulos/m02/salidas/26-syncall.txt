@@ -1,0 +1,32 @@
+PS C:\> repadmin /syncall /AdeP
+
+Syncing all NC's held on DC1.
+Syncing partition: DC=ForestDnsZones,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll terminated with no errors.
+Syncing partition: DC=DomainDnsZones,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll terminated with no errors.
+Syncing partition: CN=Schema,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following server could not be reached (topology incomplete):
+    CN=NTDS Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll reported the following errors:
+The following server could not be reached (topology incomplete):
+    CN=NTDS Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+Syncing partition: CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following server could not be reached (topology incomplete):
+    CN=NTDS Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll reported the following errors:
+The following server could not be reached (topology incomplete):
+    CN=NTDS Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+Syncing partition: DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following server could not be reached (topology incomplete):
+    CN=NTDS Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll reported the following errors:
+The following server could not be reached (topology incomplete):
+    CN=NTDS Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+
+

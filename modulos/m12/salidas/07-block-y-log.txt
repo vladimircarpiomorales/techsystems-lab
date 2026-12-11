@@ -1,0 +1,19 @@
+PS C:\> Set-NetFirewallProfile -Profile Domain -LogBlocked True -LogMaxSizeKilobytes 4096
+New-NetFirewallRule -DisplayName "TS-Bloquear-CLI" -Direction Inbound -Protocol TCP -LocalPort 80 -RemoteAddress 192.168.80.50 -Action Block | Format-List DisplayName,Action,Profile
+Get-NetFirewallProfile Domain | Format-List LogBlocked,LogFileName,LogMaxSizeKilobytes
+
+
+DisplayName : TS-Bloquear-CLI
+Action      : Block
+Profile     : Any
+
+
+
+
+
+LogBlocked          : True
+LogFileName         : %systemroot%\system32\LogFiles\Firewall\pfirewall.log
+LogMaxSizeKilobytes : 4096
+
+
+

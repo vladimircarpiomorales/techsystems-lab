@@ -1,0 +1,15 @@
+lab@host:~$ cat /sys/module/kvm_intel/parameters/nested
+grep -o -m1 -w vmx /proc/cpuinfo
+virsh -c qemu:///system dumpxml az802-srv2 | grep -E "<cpu |<vcpu|<memory"
+virsh -c qemu:///system domiflist az802-srv2
+Y
+vmx
+  <memory unit='KiB'>12582912</memory>
+  <vcpu placement='static'>4</vcpu>
+  <cpu mode='host-passthrough' check='none' migratable='on'/>
+ Interface   Type      Source   Model    MAC
+------------------------------------------------------------
+ vnet40      network   az802    virtio   52:54:00:da:50:da
+ vnet41      network   az802    virtio   52:54:00:54:69:50
+ vnet42      network   az802    virtio   52:54:00:b8:de:3a
+

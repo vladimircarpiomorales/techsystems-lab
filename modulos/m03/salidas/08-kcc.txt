@@ -1,0 +1,11 @@
+PS C:\> repadmin /kcc DC1; repadmin /kcc DC2
+Madrid
+Current Site Options: (none)
+Consistency check on DC1 successful.
+
+
+Valencia
+Current Site Options: (none)
+Consistency check on DC2 successful.
+
+

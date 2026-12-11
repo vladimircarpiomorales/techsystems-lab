@@ -1,0 +1,24 @@
+PS C:\> New-GPO -Name "TS-Usuarios-Escritorio" -Comment "Usuarios de TechSystems: salvapantallas con contraseña a los 10 min, sin Panel de control" | Out-Null
+$k = "HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop"
+Set-GPRegistryValue -Name "TS-Usuarios-Escritorio" -Key $k -ValueName ScreenSaveActive -Type String -Value "1" | Out-Null
+Set-GPRegistryValue -Name "TS-Usuarios-Escritorio" -Key $k -ValueName ScreenSaverIsSecure -Type String -Value "1" | Out-Null
+Set-GPRegistryValue -Name "TS-Usuarios-Escritorio" -Key $k -ValueName ScreenSaveTimeOut -Type String -Value "600" | Out-Null
+Set-GPRegistryValue -Name "TS-Usuarios-Escritorio" -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" -ValueName NoControlPanel -Type DWord -Value 1 | Out-Null
+Get-GPO "TS-Usuarios-Escritorio" | Format-List DisplayName,GpoStatus,ComputerVersion,UserVersion
+Get-GPRegistryValue -Name "TS-Usuarios-Escritorio" -Key $k | Format-Table ValueName,Type,Value -AutoSize
+
+
+DisplayName : TS-Usuarios-Escritorio
+GpoStatus   : AllSettingsEnabled
+
+
+
+
+ValueName             Type Value
+---------             ---- -----
+ScreenSaveActive    String 1    
+ScreenSaverIsSecure String 1    
+ScreenSaveTimeOut   String 600  
+
+
+

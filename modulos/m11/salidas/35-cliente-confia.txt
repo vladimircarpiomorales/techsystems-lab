@@ -1,0 +1,8 @@
+lab@host:~$ b64=$(~/Proyectos/az802-lab/ps.sh az802-srv1 "[Convert]::ToBase64String((Get-ChildItem Cert:\LocalMachine\My | Where-Object FriendlyName -eq \"SMB over QUIC (lab m11)\").RawData)")
+~/Proyectos/az802-lab/ps.sh az802-cli "[IO.File]::WriteAllBytes(\"C:\srv1-quic.cer\",[Convert]::FromBase64String(\"$b64\")); Import-Certificate C:\srv1-quic.cer -CertStoreLocation Cert:\LocalMachine\Root | Format-Table Subject,Thumbprint -AutoSize"
+
+Subject                      Thumbprint                              
+-------                      ----------                              
+CN=srv1.techsystems.internal BA2D1DCBADFCD9F0B1699B5B94F61F753387A5F5
+
+

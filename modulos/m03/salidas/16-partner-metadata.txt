@@ -1,0 +1,9 @@
+PS C:\> Get-ADReplicationPartnerMetadata -Target DC1,DC2 | Format-Table Server,Partner,LastReplicationSuccess,LastReplicationResult,ConsecutiveReplicationFailures -AutoSize; Get-ADReplicationFailure -Target DC1,DC2
+
+Server                   Partner                                                                                             LastReplicationSuccess LastReplicationResult ConsecutiveReplicationFailures
+------                   -------                                                                                             ---------------------- --------------------- ------------------------------
+DC1.techsystems.internal CN=NTDS Settings,CN=DC2,CN=Servers,CN=Valencia,CN=Sites,CN=Configuration,DC=techsystems,DC=internal 08/12/2026 9:44:17                         0                              0
+DC2.techsystems.internal CN=NTDS Settings,CN=DC1,CN=Servers,CN=Madrid,CN=Sites,CN=Configuration,DC=techsystems,DC=internal   08/12/2026 9:45:12                         0                              0
+
+
+

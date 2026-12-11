@@ -1,0 +1,5 @@
+PS C:\> net use \\srv1\Contabilidad /user:TECHSYSTEMS\lromero Pa55w.rd | Out-Null
+$f = [IO.File]::Open("\\srv1\Contabilidad\balance.txt","Open","Read","Read"); "abierto"; Start-Sleep 25
+$f.Close(); net use * /delete /y 2>&1 | Out-Null
+abierto
+

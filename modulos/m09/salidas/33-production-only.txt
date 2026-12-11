@@ -1,0 +1,53 @@
+PS C:\> Set-VM APP01 -CheckpointType ProductionOnly
+"--- ProductionOnly con el servicio VSS activo:"; Checkpoint-VM APP01 -SnapshotName con-vss
+Get-VMSnapshot APP01 | Format-Table Name,SnapshotType -AutoSize
+Disable-VMIntegrationService -VMName APP01 -Name VSS
+"--- ProductionOnly con el servicio VSS desactivado:"; Checkpoint-VM APP01 -SnapshotName sin-vss
+Set-VM APP01 -CheckpointType Production
+"--- Production con el servicio VSS desactivado:"; Checkpoint-VM APP01 -SnapshotName production-sin-vss
+Start-Sleep 15; Get-VMSnapshot APP01 | Format-Table Name,SnapshotType -AutoSize
+Enable-VMIntegrationService -VMName APP01 -Name VSS
+Get-VMSnapshot APP01 | Remove-VMSnapshot
+Start-Sleep 10; Get-VMIntegrationService APP01 -Name VSS | Format-Table Name,Enabled,PrimaryStatusDescription -AutoSize
+"--- reiniciar el servicio de integración dentro de la invitada:"
+Invoke-Command -VMName APP01 -Credential $g { Restart-Service vmicvss -Force }
+Start-Sleep 10; Get-VMIntegrationService APP01 -Name VSS | Format-Table Name,Enabled,PrimaryStatusDescription -AutoSize
+--- ProductionOnly con el servicio VSS activo:
+
+Name    SnapshotType
+----    ------------
+con-vss     Standard
+
+
+--- ProductionOnly con el servicio VSS desactivado:
+--- Production con el servicio VSS desactivado:
+
+Name               SnapshotType
+----               ------------
+con-vss                Standard
+production-sin-vss     Standard
+
+
+
+Name Enabled PrimaryStatusDescription
+---- ------- ------------------------
+VSS     True Lost Communication      
+
+
+--- reiniciar el servicio de integración dentro de la invitada:
+
+Name Enabled PrimaryStatusDescription
+---- ------- ------------------------
+VSS     True OK                      
+
+
+Checkpoint-VM : Checkpoint operation failed.
+Production checkpoints cannot be created.
+Checkpoint operation for 'APP01' failed. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)
+Production checkpoints cannot be created for 'APP01'. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)
+At line:5 char:56
++ ... servicio VSS desactivado:"; Checkpoint-VM APP01 -SnapshotName sin-vss
++                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Checkpoint-VM], VirtualizationException
+    + FullyQualifiedErrorId : NotSupported,Microsoft.HyperV.PowerShell.Commands.CheckpointVM
+ 

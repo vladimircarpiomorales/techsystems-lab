@@ -1,0 +1,12 @@
+PS C:\> foreach ($x in @(@("SR-DATOS","G","DatosSR"),@("SR-LOG","L","LogSR"))) {
+  $d = Get-Disk | Where-Object SerialNumber -eq ($env:COMPUTERNAME + "-" + $x[0])
+  $d | Set-Disk -IsOffline $false; $d | Initialize-Disk -PartitionStyle GPT
+  $d | New-Partition -UseMaximumSize -DriveLetter $x[1] | Format-Volume -FileSystem NTFS -NewFileSystemLabel $x[2] | Out-Null }
+Get-Volume G,L | Sort-Object DriveLetter | Format-Table DriveLetter,FileSystemLabel,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+
+DriveLetter FileSystemLabel    GB
+----------- ---------------    --
+          G DatosSR          9,98
+          L LogSR           11,98
+
+

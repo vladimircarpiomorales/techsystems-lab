@@ -1,0 +1,33 @@
+PS C:\> "--- límite de corrección en un DC:"; w32tm /query /configuration | Select-String "MaxPosPhaseCorrection|MaxNegPhaseCorrection"
+Stop-Service w32time; Set-Date (Get-Date).AddDays(3) | Out-Null; "--- DC2 adelantado 3 días: " + (Get-Date -f g)
+Start-Service w32time; w32tm /resync; Start-Sleep 10; "--- tras /resync: " + (Get-Date -f g)
+"--- eventos de Time-Service:"; Get-WinEvent -LogName System -MaxEvents 100 | ? { $_.ProviderName -eq "Microsoft-Windows-Time-Service" } | Select -First 3 | Format-List Id,Message
+--- límite de corrección en un DC:
+
+MaxNegPhaseCorrection: 172800 (Local)
+MaxPosPhaseCorrection: 172800 (Local)
+--- DC2 adelantado 3 días: 12/12/2026 15:50
+Sending resync command to local computer
+The computer did not resync because the required time change was too big.
+--- tras /resync: 12/12/2026 15:50
+--- eventos de Time-Service:
+
+
+
+
+Id      : 34
+Message : The time service has detected that the system time needs to be  changed by -259199 seconds. The time service 
+          will not change the system time by more than 172800 seconds. Verify that your time and time zone are 
+          correct, and that the time source DC1.techsystems.internal (ntp.d|0.0.0.0:123->192.168.80.10:123) is working 
+          properly.
+
+Id      : 37
+Message : The time provider NtpClient is currently receiving valid time data from DC1.techsystems.internal 
+          (ntp.d|0.0.0.0:123->192.168.80.10:123).
+
+Id      : 37
+Message : The time provider NtpClient is currently receiving valid time data from DC1.techsystems.internal 
+          (ntp.d|0.0.0.0:123->192.168.80.10:123).
+
+
+

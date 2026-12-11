@@ -1,0 +1,32 @@
+PS C:\> $base = "OU=TechSystems,DC=techsystems,DC=internal"
+"--- intentar restaurar primero un usuario:"; Get-ADObject -LDAPFilter "(sAMAccountName=auno)" -IncludeDeletedObjects | Restore-ADObject
+"--- orden correcto: la OU y después lo que tenía dentro"
+Get-ADObject -LDAPFilter "(msDS-LastKnownRDN=Proyectos)" -IncludeDeletedObjects | Restore-ADObject
+Get-ADObject -LDAPFilter "(lastKnownParent=OU=Proyectos,$base)" -IncludeDeletedObjects | Restore-ADObject
+Get-ADUser -SearchBase "OU=Proyectos,$base" -Filter * | Format-Table Name,SamAccountName,Enabled -AutoSize
+Get-ADOrganizationalUnit "OU=Proyectos,$base" -Properties ProtectedFromAccidentalDeletion | Format-List DistinguishedName,ProtectedFromAccidentalDeletion
+--- intentar restaurar primero un usuario:
+Restore-ADObject : The operation could not be performed because the object's parent is either uninstantiated or deleted
+At line:2 char:121
++ ... ter "(sAMAccountName=auno)" -IncludeDeletedObjects | Restore-ADObject
++                                                          ~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (CN=Ana Uno\0ADE...ems,DC=internal:ADObject) [Res    tore-ADObject], ADException
+    + FullyQualifiedErrorId : 0,Microsoft.ActiveDirectory.Management.Commands.RestoreADObject
+ 
+--- orden correcto: la OU y después lo que tenía dentro
+
+Name     SamAccountName Enabled
+----     -------------- -------
+Ana Uno  auno             False
+Luis Dos ldos             False
+Eva Tres etres            False
+
+
+
+
+DistinguishedName               : OU=Proyectos,OU=TechSystems,DC=techsystems,DC=internal
+ProtectedFromAccidentalDeletion : False
+
+
+
+

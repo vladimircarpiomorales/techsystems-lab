@@ -1,0 +1,9 @@
+PS C:\> New-ADReplicationSiteLink -Name MAD-VLC -SitesIncluded Madrid,Valencia -Cost 100 -ReplicationFrequencyInMinutes 15 -InterSiteTransportProtocol IP -Credential $c; Get-ADReplicationSiteLink -Filter * | Format-Table Name,Cost,ReplicationFrequencyInMinutes,SitesIncluded -AutoSize
+
+Name              Cost ReplicationFrequencyInMinutes SitesIncluded                                                                                                                     
+----              ---- ----------------------------- -------------                                                                                                                     
+DEFAULTIPSITELINK  100                           180 {CN=Madrid,CN=Sites,CN=Configuration,DC=techsystems,DC=internal}                                                                  
+MAD-VLC            100                            15 {CN=Valencia,CN=Sites,CN=Configuration,DC=techsystems,DC=internal, CN=Madrid,CN=Sites,CN=Configuration,DC=techsystems,DC=internal}
+
+
+

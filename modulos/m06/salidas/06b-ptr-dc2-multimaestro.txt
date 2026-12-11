@@ -1,0 +1,31 @@
+PS C:\> foreach ($dns in "192.168.80.10","192.168.80.11") { "--- preguntando a $dns"; Resolve-DnsName 11.80.168.192.in-addr.arpa -Type PTR -Server $dns -DnsOnly 2>&1 | Out-String -Width 120 }
+repadmin /syncall DC2 /APed | Select-Object -Last 1
+Start-Sleep 10
+"--- tras repadmin /syncall DC2 /APed, en DC1:"; Resolve-DnsName 11.80.168.192.in-addr.arpa -Type PTR -Server 192.168.80.10 -DnsOnly | Format-Table Name,NameHost -AutoSize
+--- preguntando a 192.168.80.10
+Resolve-DnsName : 11.80.168.192.in-addr.arpa : DNS name does not exist
+At line:1 char:80
++ ... do a $dns"; Resolve-DnsName 11.80.168.192.in-addr.arpa -Type PTR -Ser ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (11.80.168.192.in-addr.arpa:String) [Resolve-DnsName], Win32Excepti  
+  on
+    + FullyQualifiedErrorId : DNS_ERROR_RCODE_NAME_ERROR,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+
+--- preguntando a 192.168.80.11
+
+Name                           Type   TTL   Section    NameHost                                                         
+----                           ----   ---   -------    --------                                                         
+11.80.168.192.in-addr.arpa     PTR    1200  Answer     DC2.techsystems.internal                                         
+
+
+
+
+--- tras repadmin /syncall DC2 /APed, en DC1:
+
+Name                       NameHost                
+----                       --------                
+11.80.168.192.in-addr.arpa DC2.techsystems.internal
+
+
+

@@ -1,0 +1,45 @@
+PS C:\> Get-ChildItem C:\Windows\System32\dhcp | Format-Table Name,Length,LastWriteTime -AutoSize
+Get-DhcpServerDatabase | Format-List
+Backup-DhcpServer -Path C:\Copias\DHCP
+Get-ChildItem C:\Copias\DHCP -Recurse | Format-Table FullName,Length -AutoSize
+
+Name                 Length  LastWriteTime      
+----                 ------  -------------      
+backup                       08/12/2026 15:27:21
+dhcp.jfm             16384   08/12/2026 15:41:19
+dhcp.mdb             1048576 08/12/2026 15:41:19
+dhcp.pat             0       08/12/2026 15:27:21
+DhcpSrvLog-Tue.log   6708    08/12/2026 15:41:11
+DhcpV6SrvLog-Tue.log 2126    08/12/2026 15:41:11
+j50.chk              8192    08/12/2026 15:41:11
+j50.log              1048576 08/12/2026 15:41:23
+j5000002.log         1048576 08/12/2026 15:27:21
+j5000003.log         1048576 08/12/2026 15:27:21
+j50res00001.jrs      1048576 08/12/2026 14:24:14
+j50res00002.jrs      1048576 08/12/2026 14:24:14
+j50tmp.log           1048576 08/12/2026 15:27:21
+tmp.edb              20480   08/12/2026 15:41:19
+
+
+
+
+FileName           : C:\WINDOWS\system32\dhcp\dhcp.mdb
+BackupPath         : C:\WINDOWS\system32\dhcp\backup
+BackupInterval(m)  : 60
+CleanupInterval(m) : 60
+LoggingEnabled     : True
+RestoreFromBackup  : False
+
+
+
+
+FullName                        Length 
+--------                        ------ 
+C:\Copias\DHCP\new                     
+C:\Copias\DHCP\DhcpCfg          2968   
+C:\Copias\DHCP\new\dhcp.mdb     1052672
+C:\Copias\DHCP\new\dhcp.pat     0      
+C:\Copias\DHCP\new\j5000004.log 1048576
+
+
+

@@ -1,0 +1,16 @@
+PS C:\> Get-Volume G | Format-Table DriveLetter,FileSystemLabel,FileSystem,OperationalStatus,HealthStatus -AutoSize
+"--- leer G: en el destino:"; Get-ChildItem G:\
+
+DriveLetter FileSystemLabel FileSystem OperationalStatus HealthStatus
+----------- --------------- ---------- ----------------- ------------
+          G                            Unknown           Healthy     
+
+
+--- leer G: en el destino:
+Get-ChildItem : Cannot find drive. A drive with the name 'G' does not exist.
+At line:2 char:31
++ "--- leer G: en el destino:"; Get-ChildItem G:\
++                               ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Get-ChildItem], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 

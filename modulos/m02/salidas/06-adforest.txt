@@ -1,0 +1,15 @@
+PS C:\> Get-ADForest | Format-List Name,ForestMode,RootDomain,Domains,Sites,SchemaMaster,DomainNamingMaster,GlobalCatalogs,UPNSuffixes
+
+
+Name               : techsystems.internal
+ForestMode         : Windows2025Forest
+RootDomain         : techsystems.internal
+Domains            : {techsystems.internal}
+Sites              : {Default-First-Site-Name}
+SchemaMaster       : DC1.techsystems.internal
+DomainNamingMaster : DC1.techsystems.internal
+GlobalCatalogs     : {DC1.techsystems.internal}
+UPNSuffixes        : {}
+
+
+

@@ -1,0 +1,24 @@
+PS C:\> New-ADOrganizationalUnit -Name TechSystems -Path "DC=techsystems,DC=internal" -Credential $c
+foreach ($sede in "Madrid","Valencia") {
+  New-ADOrganizationalUnit -Name $sede -Path "OU=TechSystems,DC=techsystems,DC=internal" -Credential $c
+  foreach ($ou in "Usuarios","Equipos","Grupos") { New-ADOrganizationalUnit -Name $ou -Path "OU=$sede,OU=TechSystems,DC=techsystems,DC=internal" -Credential $c }
+}
+New-ADOrganizationalUnit -Name Servidores -Path "OU=TechSystems,DC=techsystems,DC=internal" -Credential $c
+New-ADOrganizationalUnit -Name "Cuentas de servicio" -Path "OU=TechSystems,DC=techsystems,DC=internal" -Credential $c
+Get-ADOrganizationalUnit -SearchBase "OU=TechSystems,DC=techsystems,DC=internal" -Filter * | Sort-Object DistinguishedName | Format-Table Name,DistinguishedName -AutoSize
+
+Name                DistinguishedName                                                
+----                -----------------                                                
+Cuentas de servicio OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal 
+Equipos             OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal   
+Equipos             OU=Equipos,OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal 
+Grupos              OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal    
+Grupos              OU=Grupos,OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal  
+Madrid              OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal              
+Servidores          OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal          
+TechSystems         OU=TechSystems,DC=techsystems,DC=internal                        
+Usuarios            OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal  
+Usuarios            OU=Usuarios,OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal
+Valencia            OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal            
+
+

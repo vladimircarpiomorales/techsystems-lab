@@ -1,0 +1,9 @@
+PS C:\> Test-Connection CLI -Count 2 | Format-Table Address,IPV4Address,ResponseTime -AutoSize
+
+Address IPV4Address   ResponseTime
+------- -----------   ------------
+CLI     192.168.80.50            0
+CLI     192.168.80.50            0
+
+
+

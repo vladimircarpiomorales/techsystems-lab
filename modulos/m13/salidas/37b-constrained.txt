@@ -1,0 +1,13 @@
+PS C:\> Set-ADComputer SRV1 -Add @{"msDS-AllowedToDelegateTo" = "cifs/DC2.techsystems.internal","cifs/DC2"}
+Get-ADComputer SRV1 -Properties msDS-AllowedToDelegateTo,TrustedToAuthForDelegation | Format-List Name,msDS-AllowedToDelegateTo,TrustedToAuthForDelegation
+Invoke-Command -ComputerName SRV1 { klist purge -li 0x3e7 | Select-Object -Last 1 }
+
+
+Name                       : SRV1
+msDS-AllowedToDelegateTo   : {cifs/DC2, cifs/DC2.techsystems.internal}
+TrustedToAuthForDelegation : False
+
+
+
+	Ticket(s) purged!
+

@@ -1,0 +1,5 @@
+PS C:\> gpupdate /target:computer /force
+Updating policy...
+
+Computer Policy update has completed successfully.
+

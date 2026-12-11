@@ -1,0 +1,12 @@
+PS C:\> Get-LapsADPassword -Identity CLI -AsPlainText | Format-List Account,Password,Source,DecryptionStatus,AuthorizedDecryptor
+
+
+Account             : 
+Password            : 
+Source              : EncryptedPassword
+DecryptionStatus    : Unauthorized
+AuthorizedDecryptor : TECHSYSTEMS\GG-Soporte
+
+
+
+

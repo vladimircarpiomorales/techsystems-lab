@@ -1,0 +1,16 @@
+PS C:\> Get-ADUser -LDAPFilter "(sAMAccountName=krbtgt*)" -Properties msDS-KeyVersionNumber,PasswordLastSet,msDS-KrbTgtLinkBl | Format-List SamAccountName,msDS-KeyVersionNumber,PasswordLastSet,msDS-KrbTgtLinkBl
+
+
+SamAccountName        : krbtgt
+msDS-KeyVersionNumber : 3
+PasswordLastSet       : 09/12/2026 13:45:15
+msDS-KrbTgtLinkBl     : {}
+
+SamAccountName        : krbtgt_11220
+msDS-KeyVersionNumber : 1
+PasswordLastSet       : 08/12/2026 9:19:07
+msDS-KrbTgtLinkBl     : {CN=RODC1,OU=Domain Controllers,DC=techsystems,DC=internal}
+
+
+
+

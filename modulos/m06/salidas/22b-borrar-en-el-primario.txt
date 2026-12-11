@@ -1,0 +1,4 @@
+PS C:\> Remove-DnsServerResourceRecord -ZoneName techsystems.internal -Name nuevo -RRType A -Force
+(Get-DnsServerResourceRecord -ZoneName techsystems.internal -RRType Soa).RecordData.SerialNumber
+94
+

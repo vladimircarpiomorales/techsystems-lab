@@ -1,0 +1,10 @@
+PS C:\> $g = (Get-ADDomainController DC1).InvocationId.Guid; $g = (Get-ADObject (Get-ADDomainController DC1).NTDSSettingsObjectDN -Properties objectGUID).objectGUID.Guid
+"--- GUID de DSA de DC1: $g"
+repadmin /removelingeringobjects DC2 $g DC=techsystems,DC=internal /advisory_mode
+Start-Sleep 10; Invoke-Command DC2 { Get-WinEvent -FilterHashtable @{LogName="Directory Service"; Id=1938,1942,1946} -MaxEvents 2 -EA SilentlyContinue } | Format-List TimeCreated,Id,Message
+--- GUID de DSA de DC1: 2975601f-15f3-4c37-802f-d2b9b2fba7d8
+RemoveLingeringObjects successful on DC2.
+
+
+
+

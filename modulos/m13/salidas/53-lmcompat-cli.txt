@@ -1,0 +1,2 @@
+PS C:\> "LmCompatibilityLevel: " + (Get-ItemProperty HKLM:\System\CurrentControlSet\Control\Lsa -Name LmCompatibilityLevel -ErrorAction SilentlyContinue).LmCompatibilityLevel + " (vacío = no definido, valor por defecto)"
+LmCompatibilityLevel:  (vacío = no definido, valor por defecto)

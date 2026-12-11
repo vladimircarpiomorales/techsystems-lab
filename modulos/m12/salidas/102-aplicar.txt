@@ -1,0 +1,21 @@
+PS C:\> Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer -Default
+$b = Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer
+"Ajustes: $(($b | Measure-Object).Count)"; $b | Group-Object { $_.Compliance.Status } | Format-Table Count,Name -AutoSize
+Get-OSConfigDriftControl | Format-List
+Restart-Computer -Force
+Processed 341 out of 341 settings.
+Ajustes: 343
+
+Count Name        
+----- ----        
+  341 Compliant   
+    2 NotCompliant
+
+
+
+
+IsEnabled     : True
+RefreshPeriod : 04:00:00
+
+
+

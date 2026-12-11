@@ -1,0 +1,10 @@
+PS C:\> Get-DnsServerQueryResolutionPolicy -ZoneName techsystems.internal
+Get-DnsServerZoneScope -ZoneName techsystems.internal | Format-Table ZoneScope -AutoSize
+Get-DnsServerClientSubnet
+
+ZoneScope           
+---------           
+techsystems.internal
+
+
+

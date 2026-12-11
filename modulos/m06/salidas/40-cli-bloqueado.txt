@@ -1,0 +1,18 @@
+PS C:\> Resolve-DnsName www.apuestas.example -DnsOnly 2>&1 | Out-String -Width 150
+Resolve-DnsName techsystems.internal -Type TXT -DnsOnly -QuickTimeout 2>&1 | Out-String -Width 150
+Resolve-DnsName : www.apuestas.example : DNS operation refused
+At line:1 char:90
++ ... yContinue'; Resolve-DnsName www.apuestas.example -DnsOnly 2>&1 | Out- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (www.apuestas.example:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : RCODE_REFUSED,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+
+Resolve-DnsName : techsystems.internal : This operation returned because the timeout period expired
+At line:2 char:1
++ Resolve-DnsName techsystems.internal -Type TXT -DnsOnly -QuickTimeout ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationTimeout: (techsystems.internal:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : ERROR_TIMEOUT,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+

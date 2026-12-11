@@ -1,0 +1,31 @@
+PS C:\> "--- la contraseña DSRM de DC2 la gestiona Windows LAPS (TS-LAPS-DC, m12):"
+Get-LapsADPassword DC2 -AsPlainText -Credential (New-Object PSCredential("TECHSYSTEMS\Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))) | Format-List ComputerName,Account,Source,PasswordUpdateTime,ExpirationTimestamp
+"--- para el lab: que el agente QEMU arranque también en modo seguro"
+foreach ($m in "Minimal","Network") { New-Item "HKLM:\SYSTEM\CurrentControlSet\Control\SafeBoot\$m\QEMU-GA" -Value Service -Force | Out-Null; New-Item "HKLM:\SYSTEM\CurrentControlSet\Control\SafeBoot\$m\vioser" -Value Driver -Force | Out-Null }
+"--- entrada de arranque de UN solo uso en DSRM (si algo falla, el siguiente arranque es normal):"
+$o = bcdedit /copy "{current}" /d "DSRM (una vez)"; $o
+$g = [regex]::Match($o, "\{[0-9a-f-]{36}\}").Value
+bcdedit /set $g safeboot dsrepair
+bcdedit /bootsequence $g
+bcdedit /enum "{bootmgr}" | Select-String "bootsequence|default"
+--- la contraseña DSRM de DC2 la gestiona Windows LAPS (TS-LAPS-DC, m12):
+
+
+ComputerName        : DC2
+Account             : 
+Source              : EncryptedDSRMPassword
+PasswordUpdateTime  : 09/12/2026 11:10:53
+ExpirationTimestamp : 08/01/2027 11:10:53
+
+
+
+--- para el lab: que el agente QEMU arranque también en modo seguro
+--- entrada de arranque de UN solo uso en DSRM (si algo falla, el siguiente arranque es normal):
+The entry was successfully copied to {55bbe1b0-f2ea-11f1-93bc-ee294605e6e9}.
+The operation completed successfully.
+The operation completed successfully.
+
+default                 {current}
+bootsequence            {55bbe1b0-f2ea-11f1-93bc-ee294605e6e9}
+
+

@@ -1,0 +1,25 @@
+PS C:\> wecutil ss TS-Avisos /tp:5985
+wecutil rs TS-Avisos; Start-Sleep 40
+wecutil gs TS-Avisos | Select-String "TransportName|TransportPort"
+"--- estado:"; wecutil gr TS-Avisos
+﻿﻿
+TransportName: http
+--- estado:
+﻿
+Subscription: TS-Avisos
+	RunTimeStatus: Active
+	Events processed: 2
+	FirstEventBatchTime: 2026-12-09T15:34:02.465
+	LastError: 0
+	EventSources:
+		CLI.techsystems.internal
+			RunTimeStatus: Active
+			Events processed: 1
+			Events ProcessingTime(ms): 2002897423
+			LastError: 0
+		DC2.techsystems.internal
+			RunTimeStatus: Active
+			Events ProcessingTime(ms): 2002896334
+			LastError: 0
+
+

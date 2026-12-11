@@ -1,0 +1,32 @@
+PS C:\> Get-DnsServerDiagnostics | Format-List Queries,Answers,Send,Receive,UdpPackets,TcpPackets,EnableLoggingToFile,LogFilePath,MaxMBFileSize
+Get-WinEvent -ListLog "Microsoft-Windows-DNSServer/Audit","Microsoft-Windows-DNSServer/Analytical" | Format-Table LogName,IsEnabled,LogType,RecordCount -AutoSize
+Get-WinEvent -LogName "Microsoft-Windows-DNSServer/Audit" -MaxEvents 4 | Format-Table TimeCreated,Id,@{n="Mensaje";e={$_.Message.Substring(0,[Math]::Min(110,$_.Message.Length))}} -AutoSize -Wrap
+
+
+Queries             : False
+Answers             : False
+UdpPackets          : False
+TcpPackets          : False
+EnableLoggingToFile : True
+LogFilePath         : 
+MaxMBFileSize       : 500000000
+
+
+
+
+LogName                                IsEnabled        LogType RecordCount
+-------                                ---------        ------- -----------
+Microsoft-Windows-DNSServer/Audit           True Administrative         269
+Microsoft-Windows-DNSServer/Analytical     False     Analytical            
+
+
+
+TimeCreated          Id Mensaje                                                                                                       
+-----------          -- -------                                                                                                       
+08/12/2026 13:44:45 520 A resource record of type 1, name dcdiag-test-record and RDATA 0x01010101 was deleted from scope Default of zo
+08/12/2026 13:44:45 519 A resource record of type 1, name dcdiag-test-record, TTL 0 and RDATA 0x01010101 was created in scope Default 
+08/12/2026 13:43:56 515 A resource record of type 2, name _msdcs.techsystems.internal, TTL 3600 and RDATA 0x196463322E7465636873797374
+08/12/2026 13:43:56 573 A delegation for _msdcs.techsystems.internal in the scope Default of zone techsystems.internal with the name s
+
+
+

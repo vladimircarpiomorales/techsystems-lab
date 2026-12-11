@@ -1,0 +1,35 @@
+PS C:\> Remove-ADUser rreplica -Confirm:$false -EA SilentlyContinue
+New-ADUser -Name "Rita Replica" -SamAccountName rreplica -Path "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Enabled $false
+"--- forzar replicación:"; repadmin /syncall DC1 /AdeP | Select-String "error|Error|SyncAll" | Select -First 4 | % { $_.Line.Trim() }
+"--- rreplica en DC2:"; (Get-ADUser -LDAPFilter "(sAMAccountName=rreplica)" -Server DC2 -EA SilentlyContinue | Measure-Object).Count
+"--- dcdiag:"; dcdiag /s:DC1 /test:replications | Select-String "failed|error|Fail" | Select -First 6 | % { $_.Line.Trim() }
+"--- ping y puerto:"; Test-NetConnection DC2 -Port 135 -WarningAction SilentlyContinue | Format-List PingSucceeded,TcpTestSucceeded
+--- forzar replicación:
+CALLBACK MESSAGE: Error contacting server CN=NTDS Settings,CN=DC2,CN=Servers,CN=Valencia,CN=Sites,CN=Configuration,DC=techsystems,DC=internal (network error): 1722 (0x6ba):
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll reported the following errors:
+Error contacting server CN=NTDS Settings,CN=DC2,CN=Servers,CN=Valencia,CN=Sites,CN=Configuration,DC=techsystems,DC=internal (network error): 1722 (0x6ba):
+--- rreplica en DC2:
+Get-ADUser : Unable to contact the server. This may be because this server does not exist, it is currently down, or it does not have the Active Directory Web Services running.
+At line:4 char:26
++ ...  en DC2:"; (Get-ADUser -LDAPFilter "(sAMAccountName=rreplica)" -Serve ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [Get-ADUser], ADServerDownException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:0,Microsoft.ActiveDirectory.Management.Comman    ds.GetADUser
+ 
+--- dcdiag:
+[Replications Check,DC1] A recent replication attempt failed:
+The replication generated an error (1256):
+The failure occurred at 2026-12-09 18:06:46.
+1 failures have occurred since the last success.
+[DC2] DsBindWithSpnEx() failed with error 1722,
+[Replications Check,DC1] A recent replication attempt failed:
+--- ping y puerto:
+
+
+PingSucceeded    : False
+TcpTestSucceeded : False
+
+
+
+

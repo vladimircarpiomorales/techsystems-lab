@@ -1,0 +1,22 @@
+PS C:\> Test-DnsServer -IPAddress 192.168.80.11 -ZoneName techsystems.internal | Format-Table IPAddress,Result,RoundTripTime,TcpTried,UdpTried -AutoSize
+Test-DnsServer -IPAddress 192.168.80.21 -ZoneName socios.internal | Format-Table IPAddress,Result,RoundTripTime -AutoSize
+Test-DnsServer -IPAddress 1.1.1.1 -Context Forwarder | Format-Table IPAddress,Result,RoundTripTime -AutoSize
+
+IPAddress     Result  RoundTripTime TcpTried UdpTried
+---------     ------  ------------- -------- --------
+192.168.80.11 Success 00:00:00         False     True
+
+
+
+IPAddress     Result  RoundTripTime
+---------     ------  -------------
+192.168.80.21 Success 00:00:00     
+
+
+
+IPAddress Result  RoundTripTime
+--------- ------  -------------
+1.1.1.1   Success 00:00:00     
+
+
+

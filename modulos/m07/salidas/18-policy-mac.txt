@@ -1,0 +1,32 @@
+PS C:\> Add-DhcpServerv4Policy -Name "Portatiles" -ScopeId 192.168.80.0 -Condition OR -MacAddress EQ,52-54-00-5a* -LeaseDuration 2:00:00 -Description "Equipos de prueba: lease corto"
+Add-DhcpServerv4PolicyIPRange -Name "Portatiles" -ScopeId 192.168.80.0 -StartRange 192.168.80.180 -EndRange 192.168.80.199
+Set-DhcpServerv4OptionValue -ScopeId 192.168.80.0 -PolicyName "Portatiles" -OptionId 15 -Value portatiles.techsystems.internal
+Get-DhcpServerv4Policy -ScopeId 192.168.80.0 | Format-List Name,ProcessingOrder,Enabled,Condition,MacAddress,LeaseDuration,Description
+Get-DhcpServerv4PolicyIPRange -ScopeId 192.168.80.0 | Format-Table -AutoSize
+Get-DhcpServerv4OptionValue -ScopeId 192.168.80.0 -PolicyName Portatiles | Format-Table OptionId,Name,Value -AutoSize
+
+
+Name            : Portatiles
+ProcessingOrder : 1
+Enabled         : True
+Condition       : OR
+MacAddress      : {EQ, 52-54-00-5a-*}
+LeaseDuration   : 02:00:00
+Description     : Equipos de prueba: lease corto
+
+
+
+
+Name       ScopeId      StartRange     EndRange      
+----       -------      ----------     --------      
+Portatiles 192.168.80.0 192.168.80.180 192.168.80.199
+
+
+
+OptionId Name            Value                            
+-------- ----            -----                            
+      51 Lease           {7200}                           
+      15 DNS Domain Name {portatiles.techsystems.internal}
+
+
+

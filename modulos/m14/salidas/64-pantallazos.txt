@@ -1,0 +1,21 @@
+PS C:\> Get-WinEvent -FilterHashtable @{LogName="System"; Id=1001,41,6008} -MaxEvents 6 -EA SilentlyContinue | Format-Table TimeCreated,Id,ProviderName,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -AutoSize | Out-String -Width 220
+Get-ChildItem C:\Windows\Minidump -EA SilentlyContinue | Format-Table Name,Length,LastWriteTime -AutoSize
+
+TimeCreated           Id ProviderName                               Mensaje                                                                                                                                                 
+-----------           -- ------------                               -------                                                                                                                                                 
+08/12/2026 23:33:31   41 Microsoft-Windows-Kernel-Power             The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unex...
+08/12/2026 23:35:34 6008 EventLog                                   The previous system shutdown at 23:30:41 on ‎08/‎12/‎2026 was unexpected.                                                                               
+08/12/2026 18:12:08 1001 Microsoft-Windows-WER-SystemErrorReporting The computer has rebooted from a bugcheck.  The bugcheck was: 0x00020001 (0x0000000000000032, 0x0000000000000001, 0x0000000000000000, 0x0000000000000...
+08/12/2026 15:28:24 1001 Microsoft-Windows-WER-SystemErrorReporting The computer has rebooted from a bugcheck.  The bugcheck was: 0x00020001 (0x0000000000000032, 0x0000000000000001, 0x0000000000000000, 0x0000000000000...
+08/12/2026 15:27:56   41 Microsoft-Windows-Kernel-Power             The system has rebooted without cleanly shutting down first. This error could be caused if the system stopped responding, crashed, or lost power unex...
+
+
+
+
+Name                 Length LastWriteTime      
+----                 ------ -------------      
+120826-151843-01.dmp 943540 08/12/2026 18:12:08
+120826-21125-01.dmp  831644 08/12/2026 15:28:24
+120826-290609-01.dmp      0 08/12/2026 14:33:18
+
+

@@ -1,0 +1,7 @@
+PS C:\> Install-WindowsFeature Storage-Replica -IncludeManagementTools | Format-Table Success,RestartNeeded,FeatureResult -AutoSize
+
+Success RestartNeeded FeatureResult                                                                                 
+------- ------------- -------------                                                                                 
+   True           Yes {Feature Administration Tools, Storage Replica Module for Windows PowerShell, Storage Replica}
+
+

@@ -1,0 +1,11 @@
+PS C:\> Add-DhcpServerv4Reservation -ScopeId 192.168.80.0 -IPAddress 192.168.80.50 -ClientId 52-54-00-5a-cb-80 -Name CLI -Description "Puesto de pruebas (antes IP fija)"
+Remove-DhcpServerv4Policy -Name Portatiles -ScopeId 192.168.80.0
+Get-DhcpServerv4Policy -ScopeId 192.168.80.0
+Get-DhcpServerv4Reservation -ScopeId 192.168.80.0 | Format-Table IPAddress,ClientId,Name -AutoSize
+
+IPAddress     ClientId          Name
+---------     --------          ----
+192.168.80.50 52-54-00-5a-cb-80 CLI 
+
+
+

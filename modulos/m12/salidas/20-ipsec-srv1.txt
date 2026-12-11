@@ -1,0 +1,21 @@
+PS C:\> New-NetIPsecRule -DisplayName "TS-IPsec-Intranet" -Protocol TCP -LocalPort 80 -InboundSecurity Require -OutboundSecurity Request | Format-List DisplayName,Mode,InboundSecurity,OutboundSecurity,Phase1AuthSet,Phase2AuthSet,QuickModeCryptoSet,PrimaryStatus
+Get-NetIPsecPhase1AuthSet -PolicyStore ActiveStore | Format-Table DisplayName,PolicyStoreSource -AutoSize
+
+
+DisplayName        : TS-IPsec-Intranet
+Mode               : Transport
+InboundSecurity    : Require
+OutboundSecurity   : Request
+Phase1AuthSet      : Default
+Phase2AuthSet      : Default
+QuickModeCryptoSet : Default
+PrimaryStatus      : OK
+
+
+
+
+DisplayName                              PolicyStoreSource          
+-----------                              -----------------          
+Service Hardcoded Default Phase1 AuthSet No Policy Store (Hardcoded)
+
+

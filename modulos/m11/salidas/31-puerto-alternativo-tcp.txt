@@ -1,0 +1,13 @@
+PS C:\> New-SmbServerAlternativePort -TransportType TCP -Port 50445
+New-SmbServerAlternativePort : Cannot process argument transformation on parameter 'TransportType'. Cannot convert 
+value "TCP" to type "Microsoft.PowerShell.Cmdletization.GeneratedTypes.SmbServerAlternativePort.TransportType". Error: 
+"Unable to match the identifier name TCP to a valid enumerator name. Specify one of the following enumerator names and 
+try again:
+QUIC"
+At line:1 char:134
++ ... tlyContinue'; New-SmbServerAlternativePort -TransportType TCP -Port 5 ...
++                                                               ~~~
+    + CategoryInfo          : InvalidData: (:) [New-SmbServerAlternativePort], ParameterBindingArgumentTransformationE 
+   xception
+    + FullyQualifiedErrorId : ParameterArgumentTransformationError,New-SmbServerAlternativePort
+ 

@@ -1,0 +1,14 @@
+PS C:\> Get-SmbSession | Format-Table ClientComputerName,ClientUserName,Dialect,NumOpens -AutoSize
+Get-SmbServerConfiguration | Format-List EnableSMBQUIC
+
+ClientComputerName ClientUserName   Dialect NumOpens
+------------------ --------------   ------- --------
+192.168.80.50      TECHSYSTEMS\CLI$ 3.1.1          1
+
+
+
+
+EnableSMBQUIC : True
+
+
+

@@ -1,0 +1,16 @@
+PS C:\> Invoke-Command -ComputerName SRV1 { Get-ChildItem \\DC2\SYSVOL | Select-Object Name,LastWriteTime | Out-String; klist | Select-String "Server:" | Out-String }
+
+Name                 LastWriteTime     
+----                 -------------     
+techsystems.internal 08/12/2026 9:14:51
+
+
+
+
+	Server: cifs/DC2 @ TECHSYSTEMS.INTERNAL
+	Server: srv1$ @ 
+	Server: HOST/SRV1 @ TECHSYSTEMS.INTERNAL
+
+
+
+

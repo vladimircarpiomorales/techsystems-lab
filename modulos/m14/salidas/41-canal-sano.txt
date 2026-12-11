@@ -1,0 +1,20 @@
+PS C:\> Test-ComputerSecureChannel -Verbose 4>&1
+nltest /sc_verify:techsystems.internal
+"--- contraseña de equipo:"; Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters | Format-List DisablePasswordChange,MaximumPasswordAge
+Performing the operation "Test-ComputerSecureChannel" on target "CLI".
+True
+The secure channel between the local computer and the domain techsystems.internal is in good condition.
+Flags: 400000b0 HAS_IP  HAS_TIMESERV  Authentication Service: Netlogon
+Trusted DC Name \\DC1.techsystems.internal 
+Trusted DC Connection Status Status = 0 0x0 NERR_Success
+Trust Verification Status = 0 0x0 NERR_Success
+The command completed successfully
+--- contraseña de equipo:
+
+
+DisablePasswordChange : 0
+MaximumPasswordAge    : 30
+
+
+
+

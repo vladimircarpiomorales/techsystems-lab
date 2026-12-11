@@ -1,0 +1,19 @@
+PS C:\> klist | Select-String "krbtgt" -Context 0,6 | Out-String; klist tgt | Select-String "EndTime|RenewUntil|KeyType|Session Key"
+
+> 	Server: krbtgt/TECHSYSTEMS.INTERNAL @ TECHSYSTEMS.INTERNAL
+  	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+  	Ticket Flags 0x40e10000 -> forwardable renewable initial pre_authent name_canonicalize 
+  	Start Time: 12/9/2026 13:38:14 (local)
+  	End Time:   12/9/2026 23:38:14 (local)
+  	Renew Time: 12/16/2026 13:38:14 (local)
+  	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+
+
+
+
+Session Key        : KeyType 0x12 - AES-256-CTS-HMAC-SHA1-96
+EndTime            : 12/9/2026 23:38:14 (local)
+RenewUntil         : 12/16/2026 13:38:14 (local)
+
+
+

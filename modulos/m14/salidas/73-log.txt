@@ -1,0 +1,10 @@
+PS C:\> Get-WindowsUpdateLog -LogPath C:\Users\Public\WindowsUpdate.log *> $null
+"{0:N0} líneas" -f (Get-Content C:\Users\Public\WindowsUpdate.log).Count
+Get-Content C:\Users\Public\WindowsUpdate.log | Select-String "Agent.*\*\*\*|Found \d+ updates|Exit code" | Select -Last 6 | % { $_.Line.Substring(0,[Math]::Min(180,$_.Line.Length)) }
+21.528 líneas
+2026/12/09 16:10:00.8327151 6140  7816  Shared          * END * Service exit Exit code = 0x240001
+2026/12/09 16:12:56.2537504 2012  8940  Shared          * END * Service exit Exit code = 0x240001
+2026/12/09 16:50:07.3551937 1788  7684  Agent           Found 3 updates and 37 categories in search; evaluated appl. rules of 615 out of 845 deployed entities
+2026/12/09 16:50:07.3810683 1788  7684  Agent           * END * Finding updates CallerId = <<PROCESS>>: powershell.exe, Id = 2, Exit code = 0x00000000 (cV = BVV3dNx66UKyS4ax.1.0.0.
+2026/12/09 16:50:09.7388495 1788  5748  Agent           Found 2 updates and 28 categories in search; evaluated appl. rules of 95 out of 95 deployed entities
+2026/12/09 16:50:09.7408208 1788  5748  Agent           * END * Finding updates CallerId = <<PROCESS>>: powershell.exe, Id = 3, Exit code = 0x00000000 (cV = BVV3dNx66UKyS4ax.1.1.0.

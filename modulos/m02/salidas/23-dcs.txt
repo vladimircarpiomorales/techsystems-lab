@@ -1,0 +1,8 @@
+PS C:\> Get-ADDomainController -Filter * | Format-Table Name,IPv4Address,Site,IsGlobalCatalog,IsReadOnly,OperationMasterRoles -AutoSize
+
+Name IPv4Address   Site                    IsGlobalCatalog IsReadOnly OperationMasterRoles                             
+---- -----------   ----                    --------------- ---------- --------------------                             
+DC1  192.168.80.10 Default-First-Site-Name            True      False {SchemaMaster, DomainNamingMaster, PDCEmulator...
+DC2  192.168.80.11 Default-First-Site-Name            True      False {}                                               
+
+

@@ -1,0 +1,25 @@
+PS C:\> Get-DnsServerResourceRecord -ZoneName techsystems.internal -Name _msdcs -RRType Ns | Format-Table HostName,@{n="NS";e={$_.RecordData.NameServer}} -AutoSize
+Get-DnsServerResourceRecord -ZoneName _msdcs.techsystems.internal -RRType Ns | Format-Table HostName,@{n="NS";e={$_.RecordData.NameServer}} -AutoSize
+Add-DnsServerResourceRecord -ZoneName techsystems.internal -NS -Name _msdcs -NameServer dc2.techsystems.internal
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -Name _msdcs -RRType Ns | Format-Table HostName,@{n="NS";e={$_.RecordData.NameServer}} -AutoSize
+
+HostName NS                       
+-------- --                       
+_msdcs   dc1.techsystems.internal.
+
+
+
+HostName NS                       
+-------- --                       
+@        dc1.techsystems.internal.
+@        dc2.techsystems.internal.
+
+
+
+HostName NS                       
+-------- --                       
+_msdcs   dc1.techsystems.internal.
+_msdcs   dc2.techsystems.internal.
+
+
+

@@ -1,0 +1,46 @@
+PS C:\> New-SRPartnership -SourceComputerName SRV1 -SourceRGName RG-SRV1 -SourceVolumeName G: -SourceLogVolumeName L: -DestinationComputerName SRV2 -DestinationRGName RG-SRV2 -DestinationVolumeName G: -DestinationLogVolumeName L: -ReplicationMode Synchronous | Format-List
+do { Start-Sleep 10; $r = (Get-SRGroup -ComputerName SRV2 -Name RG-SRV2).Replicas } until ($r.ReplicationStatus -eq "ContinuouslyReplicating")
+Get-SRPartnership | Format-List SourceComputerName,SourceRGName,DestinationComputerName,DestinationRGName
+Get-SRGroup -Name RG-SRV1 | Format-List Name,ReplicationMode,LogSizeInBytes,LogVolume,IsPrimary
+$r | Format-List DataVolume,ReplicationMode,ReplicationStatus,NumOfBytesRecovered,NumOfBytesRemaining
+
+
+DestinationComputerName : SRV2
+DestinationRGName       : RG-SRV2
+Id                      : 36cddda6-1baa-4235-b027-65087cbf4151
+SourceComputerName      : SRV1
+SourceRGName            : RG-SRV1
+PSComputerName          : 
+
+
+
+
+
+SourceComputerName      : SRV1
+SourceRGName            : RG-SRV1
+DestinationComputerName : SRV2
+DestinationRGName       : RG-SRV2
+
+
+
+
+
+Name            : RG-SRV1
+ReplicationMode : Synchronous
+LogSizeInBytes  : 8589934592
+LogVolume       : L:\
+IsPrimary       : True
+
+
+
+
+
+DataVolume          : G:\
+ReplicationMode     : Synchronous
+ReplicationStatus   : ContinuouslyReplicating
+NumOfBytesRecovered : 10719592584
+NumOfBytesRemaining : 0
+
+
+
+

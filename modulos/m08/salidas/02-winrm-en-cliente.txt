@@ -1,0 +1,27 @@
+PS C:\> Get-Service WinRM | Format-Table Name,Status,StartType -AutoSize
+Test-WSMan -ComputerName localhost
+Get-NetConnectionProfile | Format-Table InterfaceAlias,Name,NetworkCategory -AutoSize
+
+Name   Status StartType
+----   ------ ---------
+WinRM Stopped    Manual
+
+
+
+InterfaceAlias Name                     NetworkCategory
+-------------- ----                     ---------------
+Ethernet       techsystems.internal DomainAuthenticated
+
+
+Test-WSMan : <f:WSManFault xmlns:f="http://schemas.microsoft.com/wbem/wsman/1/wsmanfault" Code="2150858770" 
+Machine="CLI.techsystems.internal"><f:Message>The client cannot connect to the destination specified in the request. 
+Verify that the service on the destination is running and is accepting requests. Consult the logs and documentation 
+for the WS-Management service running on the destination, most commonly IIS or WinRM. If the destination is the WinRM 
+service, run the following command on the destination to analyze and configure the WinRM service: "winrm quickconfig". 
+</f:Message></f:WSManFault>
+At line:2 char:1
++ Test-WSMan -ComputerName localhost
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (localhost:String) [Test-WSMan], InvalidOperationException
+    + FullyQualifiedErrorId : WsManError,Microsoft.WSMan.Management.TestWSManCommand
+ 

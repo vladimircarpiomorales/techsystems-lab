@@ -1,0 +1,23 @@
+PS C:\> $m = "C:\Program Files\WindowsPowerShell\Modules\TSSoporte"
+New-Item "$m\RoleCapabilities" -ItemType Directory -Force | Out-Null
+New-ModuleManifest -Path "$m\TSSoporte.psd1"
+New-PSRoleCapabilityFile -Path "$m\RoleCapabilities\Soporte.psrc" `
+  -VisibleCmdlets "Get-Service", @{ Name = "Restart-Service"; Parameters = @{ Name = "Name"; ValidateSet = "Spooler","W32Time" } }, "Get-SmbShare" `
+  -VisibleExternalCommands "C:\Windows\System32\whoami.exe","C:\Windows\System32\ipconfig.exe" `
+  -VisibleFunctions "Get-NetIPAddress"
+Get-ChildItem $m -Recurse | Format-Table FullName -AutoSize
+Get-Content "$m\RoleCapabilities\Soporte.psrc" | Select-String -Pattern "^\s*(Visible|ModulesToImport)"
+
+FullName                                                                          
+--------                                                                          
+C:\Program Files\WindowsPowerShell\Modules\TSSoporte\RoleCapabilities             
+C:\Program Files\WindowsPowerShell\Modules\TSSoporte\TSSoporte.psd1               
+C:\Program Files\WindowsPowerShell\Modules\TSSoporte\RoleCapabilities\Soporte.psrc
+
+
+
+VisibleCmdlets = 'Get-Service', @{
+VisibleFunctions = 'Get-NetIPAddress'
+VisibleExternalCommands = 'C:\Windows\System32\whoami.exe', 'C:\Windows\System32\ipconfig.exe'
+
+

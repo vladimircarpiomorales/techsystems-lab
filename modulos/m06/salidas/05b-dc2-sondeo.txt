@@ -1,0 +1,22 @@
+PS C:\> (Get-DnsServerDsSetting).PollingInterval
+Get-ADObject -Server DC2 -SearchBase "CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal" -LDAPFilter "(objectClass=dnsZone)" | Format-Table Name -AutoSize
+Start-Sleep 180
+Get-DnsServerZone | Where-Object IsReverseLookupZone | Where-Object IsDsIntegrated | Format-Table ZoneName,ZoneType,IsDsIntegrated,ReplicationScope -AutoSize
+180
+
+Name                   
+----                   
+techsystems.internal   
+RootDNSServers         
+80.168.192.in-addr.arpa
+90.168.192.in-addr.arpa
+
+
+
+ZoneName                ZoneType IsDsIntegrated ReplicationScope
+--------                -------- -------------- ----------------
+80.168.192.in-addr.arpa Primary            True Domain          
+90.168.192.in-addr.arpa Primary            True Domain          
+
+
+

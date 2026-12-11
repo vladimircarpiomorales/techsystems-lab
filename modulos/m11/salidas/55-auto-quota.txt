@@ -1,0 +1,18 @@
+PS C:\> New-Item -ItemType Directory E:\Usuarios | Out-Null
+New-FsrmAutoQuota -Path E:\Usuarios -Template "100 MB Limit" | Format-Table Path,Template -AutoSize
+"lromero","portega","sferrer" | ForEach-Object { New-Item -ItemType Directory "E:\Usuarios\$_" | Out-Null }
+Start-Sleep 3; Get-FsrmQuota -Path "E:\Usuarios\*" | Format-Table Path,Template,@{n="MB";e={$_.Size/1MB}} -AutoSize
+
+Path        Template    
+----        --------    
+E:\Usuarios 100 MB Limit
+
+
+
+Path                Template      MB
+----                --------      --
+E:\Usuarios\lromero 100 MB Limit 100
+E:\Usuarios\portega 100 MB Limit 100
+E:\Usuarios\sferrer 100 MB Limit 100
+
+

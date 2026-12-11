@@ -1,0 +1,24 @@
+PS C:\> Get-DnsServerDirectoryPartition | Format-Table DirectoryPartitionName,State,Flags,@{n="Zonas";e={$_.Zones -join ", "}} -AutoSize
+Get-DnsServerDirectoryPartition -Name DomainDnsZones.techsystems.internal | Format-List DirectoryPartitionName,ReplicaCount,Replicas
+Get-ADObject -SearchBase "DC=DomainDnsZones,DC=techsystems,DC=internal" -LDAPFilter "(objectClass=dnsZone)" | Format-Table Name,DistinguishedName -AutoSize
+
+DirectoryPartitionName              State Flags                 Zonas
+----------------------              ----- -----                 -----
+DomainDnsZones.techsystems.internal     0 Enlisted Auto Domain       
+ForestDnsZones.techsystems.internal     0 Enlisted Auto Forest       
+
+
+
+
+DirectoryPartitionName : DomainDnsZones.techsystems.internal
+
+
+
+
+Name                 DistinguishedName                                                                   
+----                 -----------------                                                                   
+techsystems.internal DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal
+RootDNSServers       DC=RootDNSServers,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal      
+
+
+

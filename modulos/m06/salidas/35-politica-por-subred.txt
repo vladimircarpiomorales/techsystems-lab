@@ -1,0 +1,21 @@
+PS C:\> Add-DnsServerQueryResolutionPolicy -Name IntranetPuestos -Action ALLOW -ClientSubnet "EQ,Puestos" -FQDN "EQ,intranet.techsystems.internal" -ZoneScope "Puestos,1" -ZoneName techsystems.internal -PassThru | Format-List Name,Action,ProcessingOrder,IsEnabled,Level,Criteria,Content
+Get-DnsServerQueryResolutionPolicy -ZoneName techsystems.internal | Format-Table Name,Action,ProcessingOrder,IsEnabled -AutoSize
+
+
+Name            : IntranetPuestos
+Action          : Allow
+ProcessingOrder : 1
+IsEnabled       : True
+Level           : Zone
+Criteria        : {DnsServerPolicyCriteria, DnsServerPolicyCriteria}
+Content         : {DnsServerPolicyContent}
+
+
+
+
+Name            Action ProcessingOrder IsEnabled
+----            ------ --------------- ---------
+IntranetPuestos Allow                1      True
+
+
+

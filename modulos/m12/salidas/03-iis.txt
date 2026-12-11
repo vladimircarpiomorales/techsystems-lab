@@ -1,0 +1,15 @@
+PS C:\> Install-WindowsFeature Web-Server | Format-Table Success,RestartNeeded,ExitCode -AutoSize
+"SRV1 - intranet de TechSystems" | Set-Content C:\inetpub\wwwroot\index.html
+Get-NetFirewallRule -DisplayGroup "World Wide Web Services (HTTP)" | Format-Table DisplayName,Enabled,Profile,Direction -AutoSize
+
+Success RestartNeeded ExitCode
+------- ------------- --------
+   True            No  Success
+
+
+
+DisplayName                               Enabled Profile Direction
+-----------                               ------- ------- ---------
+World Wide Web Services (HTTP Traffic-In)    True     Any   Inbound
+
+

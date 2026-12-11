@@ -1,0 +1,21 @@
+PS C:\> (Get-CimInstance Win32_ComputerSystem) | Format-List Name,Domain,PartOfDomain
+Test-ComputerSecureChannel -Verbose 4>&1
+nltest /dsgetdc:techsystems.internal
+
+
+Name         : CLI
+Domain       : techsystems.internal
+PartOfDomain : True
+
+
+
+True
+           DC: \\DC1.techsystems.internal
+      Address: \\192.168.80.10
+     Dom Guid: 472509fa-7369-4b6b-b649-ed3a336f2590
+     Dom Name: techsystems.internal
+  Forest Name: techsystems.internal
+ Dc Site Name: Madrid
+Our Site Name: Madrid
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST DS_13
+The command completed successfully

@@ -1,0 +1,14 @@
+PS C:\> New-ADUser -Name svc-dhcpdns -Path "OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal" -AccountPassword (ConvertTo-SecureString "Dhcp.Dns-2026!" -AsPlainText -Force) -Enabled $true -PasswordNeverExpires $true -Description "Registra en DNS los nombres de los clientes DHCP"
+Set-DhcpServerDnsCredential -Credential (New-Object PSCredential("TECHSYSTEMS\svc-dhcpdns",(ConvertTo-SecureString "Dhcp.Dns-2026!" -AsPlainText -Force)))
+Get-DhcpServerDnsCredential
+Get-ADGroupMember DnsUpdateProxy
+
+
+PSComputerName : DC1
+RunspaceId     : b3e36b49-0d71-4302-9603-06c09af3dd41
+DomainName     : TECHSYSTEMS
+UserName       : svc-dhcpdns
+
+
+
+

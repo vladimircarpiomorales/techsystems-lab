@@ -1,0 +1,16 @@
+PS C:\> Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -contains "80" | Get-NetFirewallRule | Where-Object Enabled -eq True | Format-Table DisplayName,Action,Profile -AutoSize
+Set-NetFirewallRule -DisplayName "Hyper-V Replica HTTP Listener (TCP-In)" -RemoteAddress 192.168.80.22
+Get-NetFirewallRule -DisplayName "Hyper-V Replica HTTP Listener (TCP-In)" | Get-NetFirewallAddressFilter | Format-List RemoteAddress
+
+DisplayName                            Action Profile
+-----------                            ------ -------
+TS-Intranet-HTTP                        Allow  Domain
+Hyper-V Replica HTTP Listener (TCP-In)  Allow     Any
+
+
+
+
+RemoteAddress : 192.168.80.22
+
+
+

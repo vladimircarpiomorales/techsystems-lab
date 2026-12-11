@@ -1,0 +1,12 @@
+PS C:\> "--- por nombre:"; Invoke-Command -ComputerName SRV1 { hostname }
+"--- por IP:"; Invoke-Command -ComputerName 192.168.80.21 { hostname }
+--- por nombre:
+SRV1
+--- por IP:
+[192.168.80.21] Connecting to remote server 192.168.80.21 failed with the following error message : The WinRM client cannot process the request. Default authentication may be used with an IP address 
+under the following conditions: the transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use winrm.cmd to configure TrustedHosts. Note that 
+computers in the TrustedHosts list might not be authenticated. For more information on how to set TrustedHosts run the following command: winrm help config. For more information, see the 
+about_Remote_Troubleshooting Help topic.
+    + CategoryInfo          : OpenError: (192.168.80.21:String) [], PSRemotingTransportException
+    + FullyQualifiedErrorId : CannotUseIPAddress,PSSessionStateBroken
+

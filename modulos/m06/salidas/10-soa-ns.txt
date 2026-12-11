@@ -1,0 +1,24 @@
+PS C:\> Get-DnsServerResourceRecord -ZoneName techsystems.internal -RRType Soa | Select-Object -ExpandProperty RecordData | Format-List
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -RRType Ns | Format-Table HostName,RecordType,@{n="Servidor";e={$_.RecordData.NameServer}} -AutoSize
+
+
+ExpireLimit       : 1.00:00:00
+MinimumTimeToLive : 01:00:00
+PrimaryServer     : dc1.techsystems.internal.
+RefreshInterval   : 00:15:00
+ResponsiblePerson : hostmaster.techsystems.internal.
+RetryDelay        : 00:10:00
+SerialNumber      : 91
+PSComputerName    : 
+
+
+
+
+HostName RecordType Servidor                 
+-------- ---------- --------                 
+@        NS         dc1.techsystems.internal.
+@        NS         dc2.techsystems.internal.
+_msdcs   NS         dc1.techsystems.internal.
+
+
+

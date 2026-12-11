@@ -1,0 +1,12 @@
+PS C:\> net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd
+net : System error 67 has occurred.
+At line:1 char:94
++ ... tinue'; & { net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (System error 67 has occurred.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+The network name cannot be found.
+
+

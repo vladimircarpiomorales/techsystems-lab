@@ -1,0 +1,14 @@
+PS C:\> Start-Sleep 60
+Get-WinEvent -LogName ForwardedEvents -MaxEvents 10 | Format-Table TimeCreated,MachineName,Id,ProviderName,@{n="Texto";e={if ($_.Message) { ($_.Message -split "`n")[0] } else { $_.Properties[0].Value }}} -AutoSize | Out-String -Width 220
+
+TimeCreated         MachineName               Id ProviderName                     Texto                      
+-----------         -----------               -- ------------                     -----                      
+09/12/2026 15:34:46 CLI.techsystems.internal 777 TSLab                            Prueba de reenvio desde CLI
+09/12/2026 15:34:46 DC2.techsystems.internal 778 TSLab                            Prueba de reenvio desde DC2
+09/12/2026 15:34:02 CLI.techsystems.internal 111 Microsoft-Windows-EventForwarder                            
+09/12/2026 15:34:02 DC2.techsystems.internal 111 Microsoft-Windows-EventForwarder                            
+09/12/2026 15:31:18 CLI.techsystems.internal 111 Microsoft-Windows-EventForwarder                            
+09/12/2026 15:31:18 DC2.techsystems.internal 111 Microsoft-Windows-EventForwarder                            
+
+
+

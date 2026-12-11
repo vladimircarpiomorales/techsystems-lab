@@ -1,0 +1,18 @@
+PS C:\> # Solo para el lab: la tarea programada necesita «Log on as a batch job». En la vida real portega abre PowerShell en su puesto.
+$sid = (New-Object Security.Principal.NTAccount("TECHSYSTEMS\GG-Soporte")).Translate([Security.Principal.SecurityIdentifier]).Value
+secedit /export /cfg C:\Windows\Temp\sec.inf /areas USER_RIGHTS | Out-Null
+$l = Get-Content C:\Windows\Temp\sec.inf | Where-Object { $_ -like "SeBatchLogonRight*" }; $l
+@("[Unicode]","Unicode=yes","[Version]","signature=`"`$CHICAGO`$`"","Revision=1","[Privilege Rights]","$l,*$sid") | Set-Content C:\Windows\Temp\batch.inf -Encoding Unicode
+secedit /configure /db C:\Windows\Temp\batch.sdb /cfg C:\Windows\Temp\batch.inf /areas USER_RIGHTS | Select-String "completed|error"
+SeBatchLogonRight = *S-1-5-32-544,*S-1-5-32-551,*S-1-5-32-559
+
+Completed 6 percent (0/15) 	Process Privilege Rights area        
+Completed 13 percent (1/15) 	Process Privilege Rights area        
+Completed 20 percent (2/15) 	Process Privilege Rights area        
+Completed 26 percent (3/15) 	Process Privilege Rights area        
+Completed 33 percent (4/15) 	Process Privilege Rights area        
+Completed 100 percent (15/15) 	Process Privilege Rights area        
+The task has completed successfully.
+
+
+

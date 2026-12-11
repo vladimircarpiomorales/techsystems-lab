@@ -1,0 +1,17 @@
+PS C:\> Get-ADOptionalFeature "Privileged Access Management Feature" | Format-List Name,EnabledScopes
+Add-ADGroupMember "Schema Admins" -Members adm-portega -MemberTimeToLive (New-TimeSpan -Minutes 2)
+
+
+Name          : Privileged Access Management Feature
+EnabledScopes : {}
+
+
+
+Add-ADGroupMember : The parameter is incorrect
+At line:2 char:1
++ Add-ADGroupMember "Schema Admins" -Members adm-portega -MemberTimeToL ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (Schema Admins:ADGroup) [Add-ADGroupMember], ADIn    validOperationException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:87,Microsoft.ActiveDirectory.Management.Comma    nds.AddADGroupMember
+ 
+

@@ -1,0 +1,22 @@
+PS C:\> $s = New-PSSession -ComputerName SRV1
+Invoke-Command -Session $s { $inicio = Get-Date; $n = (Get-Process).Count }
+Start-Sleep 3
+Invoke-Command -Session $s { "Procesos al empezar: $n; han pasado $([int]((Get-Date) - $inicio).TotalSeconds) s" }
+Get-PSSession | Format-Table Id,Name,ComputerName,State,ConfigurationName,Availability -AutoSize
+Copy-Item C:\Windows\System32\drivers\etc\hosts -Destination C:\Users\Public\hosts-dc1.txt -ToSession $s
+Invoke-Command -Session $s { Get-Item C:\Users\Public\hosts-dc1.txt | Format-Table Name,Length,LastWriteTime -AutoSize }
+Remove-PSSession $s; Get-PSSession
+Procesos al empezar: 96; han pasado 3 s
+
+Id Name   ComputerName  State ConfigurationName    Availability
+-- ----   ------------  ----- -----------------    ------------
+ 1 WinRM1 SRV1         Opened Microsoft.PowerShell    Available
+
+
+
+Name          Length LastWriteTime      
+----          ------ -------------      
+hosts-dc1.txt    824 08/12/2026 17:08:48
+
+
+

@@ -1,0 +1,18 @@
+PS C:\> Get-WindowsFeature Hyper-V,RSAT-Hyper-V-Tools,Hyper-V-PowerShell,Hyper-V-Tools | Format-Table Name,DisplayName,InstallState -AutoSize
+Get-Service vmms,vmcompute -ErrorAction SilentlyContinue | Format-Table Name,DisplayName,Status -AutoSize
+
+Name               DisplayName                           InstallState
+----               -----------                           ------------
+Hyper-V            Hyper-V                                  Installed
+RSAT-Hyper-V-Tools Hyper-V Management Tools                 Installed
+Hyper-V-Tools      Hyper-V GUI Management Tools             Installed
+Hyper-V-PowerShell Hyper-V Module for Windows PowerShell    Installed
+
+
+
+Name      DisplayName                         Status
+----      -----------                         ------
+vmcompute Hyper-V Host Compute Service       Running
+vmms      Hyper-V Virtual Machine Management Running
+
+

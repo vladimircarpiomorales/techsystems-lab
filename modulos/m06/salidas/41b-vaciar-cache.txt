@@ -1,0 +1,3 @@
+PS C:\> Clear-DnsServerCache -Force; "Caché del servidor vaciada"
+Caché del servidor vaciada
+

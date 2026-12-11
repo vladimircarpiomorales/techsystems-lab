@@ -1,0 +1,9 @@
+PS C:\> New-GPLink -Name "TS-Equipos-Firewall" -Target "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Format-List DisplayName,Order
+
+
+DisplayName : TS-Equipos-Firewall
+Order       : 3
+
+
+
+

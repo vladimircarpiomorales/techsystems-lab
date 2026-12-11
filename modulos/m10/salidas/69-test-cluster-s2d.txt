@@ -1,0 +1,13 @@
+PS C:\> $r = Test-Cluster -Node SRV1,SRV2 -Include "Storage Spaces Direct","Inventory","Network","System Configuration" -WarningAction SilentlyContinue
+$h = Get-Content $r.FullName -Raw
+$t = ($h -replace "(?s)<script.*?</script>","" -replace "(?s)<style.*?</style>","" -replace "<[^>]+>","|") -replace "\s+"," "
+"--- pruebas de Storage Spaces Direct y las que no salen Success:"
+$s = $t.IndexOf("|Storage Spaces Direct|"); $e = $t.IndexOf("|System Configuration|", $s)
+[regex]::Matches($t, "\|\|\|([^|]+)\|\|\| \|\|\|\|\| \|\|(Success|Warning|Failed|Not Applicable)\|\|") | Where-Object { $_.Groups[2].Value -ne "Success" -or ($_.Index -gt $s -and $_.Index -lt $e) } | ForEach-Object { "{0,-8} {1}" -f $_.Groups[2].Value, $_.Groups[1].Value }
+$t -match "Overall Result\|+ \|([^|]+)" | Out-Null; "--- conclusión:"; $Matches[1]
+--- pruebas de Storage Spaces Direct y las que no salen Success:
+Warning  Validate Network Communication
+Failed   List All Disks for Storage Spaces Direct
+--- conclusión:
+Testing has completed for the tests you selected. One or more tests indicate that the configuration is not suitable for clustering. A cluster solution is supported by Microsoft only if you run all cluster validation tests, and all tests succeed (with or without warnings).
+

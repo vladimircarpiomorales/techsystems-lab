@@ -1,0 +1,10 @@
+PS C:\> Limit-EventLog -LogName Application -MaximumSize 64MB -OverflowAction OverwriteAsNeeded
+wevtutil sl Security /ms:209715200
+Get-WinEvent -ListLog Application,Security | Format-Table LogName,@{n="MaxMB";e={$_.MaximumSizeInBytes/1MB}},LogMode -AutoSize
+
+LogName     MaxMB  LogMode
+-------     -----  -------
+Application    32 Circular
+Security      192 Circular
+
+

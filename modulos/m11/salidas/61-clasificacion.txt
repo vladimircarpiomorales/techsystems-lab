@@ -1,0 +1,56 @@
+PS C:\> New-FsrmClassificationPropertyDefinition -Name Confidencial -Type YesNo -Description "Contiene datos personales" | Format-Table Name,Type -AutoSize
+"Nómina de Lucía Romero, DNI 12345678Z" | Set-Content E:\Compartido\Contabilidad\nomina-lromero.txt
+New-FsrmClassificationRule -Name "Detectar DNI" -Property Confidencial -PropertyValue 1 -Namespace @("E:\Compartido\Contabilidad") -ClassificationMechanism "Content Classifier" -ContentRegularExpression "\b\d{8}[A-Z]\b" -ReevaluateProperty Overwrite | Format-List Name,Property,PropertyValue,Namespace,ClassificationMechanism,ContentRegularExpression
+Start-FsrmClassification -Confirm:$false
+do { Start-Sleep 3 } while ((Get-FsrmClassification).Status -ne "NotRunning")
+Get-FsrmClassification | Format-List Status,LastError
+"--- propiedades (COM Fsrm.FsrmClassificationManager):"; $cm = New-Object -ComObject Fsrm.FsrmClassificationManager
+Get-ChildItem E:\Compartido\Contabilidad -File | ForEach-Object { $v = ($cm.EnumFileProperties($_.FullName, 0) | Where-Object Name -eq Confidencial).Value; [pscustomobject]@{Fichero=$_.Name; Confidencial=$v} } | Format-Table -AutoSize
+
+Name          Type
+----          ----
+Confidencial YesNo
+
+
+
+
+Name                     : Detectar DNI
+Property                 : Confidencial
+PropertyValue            : 1
+Namespace                : {E:\Compartido\Contabilidad}
+ClassificationMechanism  : Content Classifier
+ContentRegularExpression : {\b\d{8}[A-Z]\b}
+
+
+
+
+
+Continuous        : False
+ContinuousLog     : False
+ContinuousLogSize : 1024
+ExcludeNamespace  : {[AllVolumes]\$Extend /s, [AllVolumes]\System Volume Information /s, %SystemDrive%\Windows /s, 
+                    [AllVolumes]\Boot /s...}
+LastError         : 
+Schedule          : 
+Server            : Reserved
+Status            : Queued
+PSComputerName    : 
+
+
+
+
+
+Status    : NotRunning
+LastError : 
+
+
+
+--- propiedades (COM Fsrm.FsrmClassificationManager):
+
+Fichero            Confidencial
+-------            ------------
+balance.txt                    
+nomina-lromero.txt 1           
+nota.txt                       
+
+

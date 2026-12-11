@@ -1,0 +1,28 @@
+PS C:\> $d = Get-Disk | Where-Object SerialNumber -eq SRV1-D2
+$d | Clear-Disk -RemoveData -Confirm:$false; $d | Initialize-Disk -PartitionStyle MBR
+1..3 | ForEach-Object { $d | New-Partition -Size 2GB -MbrType IFS | Out-Null }
+$d | New-Partition -Size 2GB -MbrType IFS | Out-Null; $d | New-Partition -Size 1GB -MbrType IFS | Out-Null
+Get-Partition -DiskNumber $d.Number | Format-Table PartitionNumber,Type,MbrType,Size -AutoSize
+"--- diskpart:"; "select disk $($d.Number)`nlist partition" | diskpart | Select-String "Partition|Primary|Extended|Logical"
+
+PartitionNumber Type            MbrType        Size
+--------------- ----            -------        ----
+              1 IFS                   7  2147483648
+              2 IFS                   7  2147483648
+              3 IFS                   7  2147483648
+              0 XINT13 Extended      15 10735321088
+              4 IFS                   7  2147483648
+              5 IFS                   7  1073741824
+
+
+--- diskpart:
+
+  Partition ###  Type              Size     Offset
+  Partition 1    Primary           2048 MB  1024 KB
+  Partition 2    Primary           2048 MB  2049 MB
+  Partition 3    Primary           2048 MB  4097 MB
+  Partition 0    Extended             9 GB  6145 MB
+  Partition 4    Logical           2048 MB  6146 MB
+  Partition 5    Logical           1024 MB     8 GB
+
+

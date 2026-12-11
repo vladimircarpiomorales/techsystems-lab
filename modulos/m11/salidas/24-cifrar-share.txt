@@ -1,0 +1,10 @@
+PS C:\> Set-SmbShare Contabilidad -EncryptData $true -Force
+Get-SmbShare Contabilidad,Departamentos | Format-Table Name,EncryptData -AutoSize
+Get-SmbSession | Where-Object ClientComputerName -eq 192.168.80.50 | Close-SmbSession -Force
+
+Name          EncryptData
+----          -----------
+Contabilidad         True
+Departamentos       False
+
+

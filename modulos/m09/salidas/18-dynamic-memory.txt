@@ -1,0 +1,39 @@
+PS C:\> Get-VMMemory WEB01 | Format-List DynamicMemoryEnabled,Startup,Minimum,Maximum,Buffer,Priority
+Get-VM WEB01 | Format-Table Name,MemoryAssigned,MemoryDemand,MemoryStatus -AutoSize
+"--- carga de memoria dentro de WEB01 (1,2 GB durante 40 s):"
+Invoke-Command -VMName WEB01 -Credential $g { Start-Job { $a = New-Object byte[] (1200MB); for ($i=0; $i -lt $a.Length; $i+=4096) { $a[$i]=1 }; Start-Sleep 40 } | Out-Null; Start-Sleep 25 }
+Get-VM WEB01 | Format-Table Name,MemoryAssigned,MemoryDemand,MemoryStatus -AutoSize
+Start-Sleep 60
+"--- al terminar la carga:"
+Get-VM WEB01 | Format-Table Name,MemoryAssigned,MemoryDemand,MemoryStatus -AutoSize
+
+
+DynamicMemoryEnabled : True
+Startup              : 1073741824
+Minimum              : 536870912
+Maximum              : 2147483648
+Buffer               : 20
+Priority             : 50
+
+
+
+
+Name  MemoryAssigned MemoryDemand MemoryStatus
+----  -------------- ------------ ------------
+WEB01      872415232    758120448 Low         
+
+
+--- carga de memoria dentro de WEB01 (1,2 GB durante 40 s):
+
+Name  MemoryAssigned MemoryDemand MemoryStatus
+----  -------------- ------------ ------------
+WEB01     2147483648   2104492032 Low         
+
+
+--- al terminar la carga:
+
+Name  MemoryAssigned MemoryDemand MemoryStatus
+----  -------------- ------------ ------------
+WEB01     2147483648    729808896 OK          
+
+

@@ -1,0 +1,21 @@
+PS C:\> New-Item -ItemType Directory C:\Lab -Force | Out-Null; Copy-Item C:\Windows\System32\cmd.exe C:\Lab\prueba.exe
+Set-ProcessMitigation -Name prueba.exe -Enable AuditChildProcess
+Get-ProcessMitigation -Name prueba.exe | Select-Object -ExpandProperty ChildProcess | Format-List
+C:\Lab\prueba.exe /c whoami; Start-Sleep 2
+Get-WinEvent -LogName Microsoft-Windows-Security-Mitigations/KernelMode -MaxEvents 3 -ErrorAction SilentlyContinue | Format-Table TimeCreated,Id,Message -AutoSize -Wrap
+
+
+OverrideChildProcess         : False
+DisallowChildProcessCreation : NOTSET
+Audit                        : ON
+
+
+
+nt authority\system
+
+TimeCreated         Id Message                                                                                         
+-----------         -- -------                                                                                         
+09/12/2026 11:25:21  3 Process '\Device\HarddiskVolume3\Lab\prueba.exe' (PID 10048) would have been blocked from       
+                       creating a child process 'C:\Windows\System32\whoami.exe' with command line 'whoami'.           
+
+

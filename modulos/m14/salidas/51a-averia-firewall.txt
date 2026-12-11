@@ -1,0 +1,7 @@
+PS C:\> New-NetFirewallRule -DisplayName "LAB m14 bloquear DC1" -Direction Inbound -RemoteAddress 192.168.80.10 -Action Block | Format-Table DisplayName,Enabled,Action -AutoSize
+
+DisplayName          Enabled Action
+-----------          ------- ------
+LAB m14 bloquear DC1    True  Block
+
+

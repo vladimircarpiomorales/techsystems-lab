@@ -1,0 +1,11 @@
+PS C:\> $rp = (Get-BitLockerVolume B:).KeyProtector | Where-Object KeyProtectorType -eq RecoveryPassword
+Backup-BitLockerKeyProtector -MountPoint B: -KeyProtectorId $rp.KeyProtectorId | Out-Null; "backup pedido"
+backup pedido
+Backup-BitLockerKeyProtector : Group policy does not permit the storage of recovery information to Active Directory. 
+The operation was not attempted.
+At line:2 char:1
++ Backup-BitLockerKeyProtector -MountPoint B: -KeyProtectorId $rp.KeyPr ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,Backup-BitLockerKeyProtector
+ 

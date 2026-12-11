@@ -1,0 +1,2 @@
+PS C:\> Stop-Service w32time; Set-Date (Get-Date).AddMinutes(12) | Out-Null; "SRV1 adelantado 12 min: " + (Get-Date -f T)
+SRV1 adelantado 12 min: 15:58:55

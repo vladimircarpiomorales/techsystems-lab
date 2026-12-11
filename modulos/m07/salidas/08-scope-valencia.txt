@@ -1,0 +1,19 @@
+PS C:\> Add-DhcpServerv4Scope -Name "Valencia - Puestos" -StartRange 192.168.90.100 -EndRange 192.168.90.199 -SubnetMask 255.255.255.0 -LeaseDuration 8:00:00
+Set-DhcpServerv4OptionValue -ScopeId 192.168.90.0 -Router 192.168.90.1
+Get-DhcpServerv4Scope | Format-Table ScopeId,Name,StartRange,EndRange,State -AutoSize
+Get-DhcpServerv4ScopeStatistics | Format-Table ScopeId,Free,InUse,Reserved,PercentageInUse -AutoSize
+
+ScopeId      Name               StartRange     EndRange       State 
+-------      ----               ----------     --------       ----- 
+192.168.80.0 Madrid - Puestos   192.168.80.100 192.168.80.199 Active
+192.168.90.0 Valencia - Puestos 192.168.90.100 192.168.90.199 Active
+
+
+
+ScopeId      Free InUse Reserved PercentageInUse
+-------      ---- ----- -------- ---------------
+192.168.80.0   90     0        0               0
+192.168.90.0  100     0        0               0
+
+
+

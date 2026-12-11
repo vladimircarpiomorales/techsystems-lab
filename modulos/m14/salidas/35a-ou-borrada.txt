@@ -1,0 +1,13 @@
+PS C:\> $base = "OU=TechSystems,DC=techsystems,DC=internal"
+New-ADOrganizationalUnit -Name Proyectos -Path $base
+"Ana Uno","Luis Dos","Eva Tres" | % { $n = $_ -split " "; New-ADUser -Name $_ -SamAccountName ($n[0].Substring(0,1)+$n[1]).ToLower() -Path "OU=Proyectos,$base" -Enabled $false }
+"--- borrar la OU (protegida por defecto):"; Remove-ADOrganizationalUnit "OU=Proyectos,$base" -Recursive -Confirm:$false
+Set-ADOrganizationalUnit "OU=Proyectos,$base" -ProtectedFromAccidentalDeletion $false
+Remove-ADOrganizationalUnit "OU=Proyectos,$base" -Recursive -Confirm:$false
+--- borrar la OU (protegida por defecto):
+Remove-ADOrganizationalUnit : Access is denied
+At line:4 char:46
++ ... defecto):"; Remove-ADOrganizationalUnit "OU=Proyectos,$base" -Recursi ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (OU=Proyectos,OU...ems,DC=internal:ADOrganization    alUnit) [Remove-ADOrganizationalUnit], UnauthorizedAccessException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:System.UnauthorizedAccessException,Microsoft.    ActiveDirectory.Management.Commands.RemoveADOrganizationalUnit

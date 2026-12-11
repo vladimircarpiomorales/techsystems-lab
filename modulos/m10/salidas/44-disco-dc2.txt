@@ -1,0 +1,12 @@
+lab@host:~$ source <(sed -n "/^QV=/,/^case/p" practica-m10.sh | grep -v "^case")
+scsi dc2; disco dc2 iscsi 40G
+virsh -c qemu:///system domblklist az802-dc2
+Device attached successfully
+
+Disk attached successfully
+
+ Target   Source
+----------------------------------------------------------
+ vda      /var/lib/libvirt/images/az802-dc2.qcow2
+ sdb      /var/lib/libvirt/images/az802-dc2-iscsi.qcow2
+

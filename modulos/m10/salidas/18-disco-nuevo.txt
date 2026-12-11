@@ -1,0 +1,10 @@
+lab@host:~$ source <(sed -n "/^QV=/,/^case/p" practica-m10.sh | grep -v "^case")
+disco srv1 d5 16G
+virsh -c qemu:///system domblklist az802-srv1 | grep srv1-d
+Disk attached successfully
+
+ vdb      /var/lib/libvirt/images/az802-srv1-datos.qcow2
+ sdb      /var/lib/libvirt/images/az802-srv1-d1.qcow2
+ sdc      /var/lib/libvirt/images/az802-srv1-d2.qcow2
+ sdd      /var/lib/libvirt/images/az802-srv1-d3.qcow2
+ sde      /var/lib/libvirt/images/az802-srv1-d5.qcow2

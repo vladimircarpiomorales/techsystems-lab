@@ -1,0 +1,11 @@
+PS C:\> Add-ADGroupMember "Backup Operators" -Members jpena
+$r = [adsi]"LDAP://DC1/RootDSE"; $r.Put("runProtectAdminGroupsTask",1); $r.SetInfo(); Start-Sleep 15
+Get-ADUser jpena -Properties adminCount,nTSecurityDescriptor | Format-List adminCount,@{n="HerenciaCortada";e={$_.nTSecurityDescriptor.AreAccessRulesProtected}}
+
+
+adminCount      : 1
+HerenciaCortada : True
+
+
+
+

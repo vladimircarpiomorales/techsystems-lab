@@ -1,0 +1,24 @@
+PS C:\> Get-PartitionSupportedSize -DriveLetter E | Format-List @{n="MinGB";e={[math]::Round($_.SizeMin/1GB,2)}},@{n="MaxGB";e={[math]::Round($_.SizeMax/1GB,2)}}
+Resize-Partition -DriveLetter E -Size (Get-PartitionSupportedSize -DriveLetter E).SizeMax
+Get-Volume E | Format-Table DriveLetter,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+Resize-Partition -DriveLetter E -Size 6GB
+Get-Volume E | Format-Table DriveLetter,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+
+
+MinGB : 3,05
+MaxGB : 15,98
+
+
+
+
+DriveLetter    GB
+-----------    --
+          E 15,98
+
+
+
+DriveLetter GB
+----------- --
+          E  6
+
+

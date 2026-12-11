@@ -1,0 +1,5 @@
+PS C:\> Invoke-DhcpServerv4FailoverReplication -ScopeId 192.168.80.0 -Force
+"SRV2: " + (Get-DhcpServerv4Scope -ScopeId 192.168.80.0 -ComputerName srv2.techsystems.internal).LeaseDuration
+192.168.80.0
+SRV2: 1.00:00:00
+

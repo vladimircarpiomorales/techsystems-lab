@@ -1,0 +1,42 @@
+PS C:\> Get-Content "C:\Windows\System32\dhcp\DhcpSrvLog-$((Get-Date).DayOfWeek.ToString().Substring(0,3)).log" | Select-Object -First 33
+Get-Content "C:\Windows\System32\dhcp\DhcpSrvLog-$((Get-Date).DayOfWeek.ToString().Substring(0,3)).log" | Select-Object -Last 6
+		Microsoft DHCP Service Activity Log
+
+
+Event ID  Meaning
+00	The log was started.
+01	The log was stopped.
+02	The log was temporarily paused due to low disk space.
+10	A new IP address was leased to a client.
+11	A lease was renewed by a client.
+12	A lease was released by a client.
+13	An IP address was found to be in use on the network.
+14	A lease request could not be satisfied because the scope's address pool was exhausted.
+15	A lease was denied.
+16	A lease was deleted.
+17	A lease was expired and DNS records for an expired leases have not been deleted.
+18	A lease was expired and DNS records were deleted.
+20	A BOOTP address was leased to a client.
+21	A dynamic BOOTP address was leased to a client.
+22	A BOOTP request could not be satisfied because the scope's address pool for BOOTP was exhausted.
+23	A BOOTP IP address was deleted after checking to see it was not in use.
+24	IP address cleanup operation has began.
+25	IP address cleanup statistics.
+30	DNS update request to the named DNS server.
+31	DNS update failed.
+32	DNS update successful.
+33	Packet dropped due to NAP policy.
+34	DNS update request failed.as the DNS update request queue limit exceeded.
+35	DNS update request failed.
+36	Packet dropped because the server is in failover standby role or the hash of the client ID does not match.
+50+	Codes above 50 are used for Rogue Server Detection information.
+
+QResult: 0: NoQuarantine, 1:Quarantine, 2:Drop Packet, 3:Probation,6:No Quarantine Information ProbationTime:Year-Month-Day Hour:Minute:Second:MilliSecond.
+
+01,12/08/26,14:27:17,Stopped,,,,,0,6,,,,,,,,,0
+00,12/08/26,14:27:21,Started,,,,,0,6,,,,,,,,,0
+56,12/08/26,14:27:21,Authorization failure, stopped servicing,,techsystems.internal,,,0,6,,,,,,,,,0
+55,12/08/26,14:27:23,Authorized(servicing),,techsystems.internal,,,0,6,,,,,,,,,0
+10,12/08/26,14:28:52,Assign,192.168.80.110,CLI.techsystems.internal,5254005ACB80,,3234095825,0,,,,0x4D53465420352E30,MSFT 5.0,,,,0
+10,12/08/26,15:17:11,Assign,192.168.80.110,CLI.techsystems.internal,5254005ACB80,,2120951996,0,,,,0x4D53465420352E30,MSFT 5.0,,,,0
+

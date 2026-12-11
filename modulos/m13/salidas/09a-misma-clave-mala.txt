@@ -1,0 +1,11 @@
+PS C:\> net use * /delete /y 2>&1 | Out-Null
+$u = [adsi]"LDAP://DC1/CN=Pablo Ortega,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal"
+foreach ($i in 1..3) { net use \\SRV1\IPC$ /user:TECHSYSTEMS\portega Mala.1234 2>&1 | Out-Null; $u.RefreshCache(); "intento $i (Mala.1234): badPwdCount = $($u.badPwdCount)" }
+net use \\SRV1\IPC$ /user:TECHSYSTEMS\portega Pa55w.rd 2>&1 | Select-String "error|successfully" | ForEach-Object Line
+$u.RefreshCache(); "tras entrar con la buena: badPwdCount = $($u.badPwdCount)"; net use * /delete /y 2>&1 | Out-Null
+intento 1 (Mala.1234): badPwdCount = 1
+intento 2 (Mala.1234): badPwdCount = 1
+intento 3 (Mala.1234): badPwdCount = 1
+The command completed successfully.
+tras entrar con la buena: badPwdCount = 0
+

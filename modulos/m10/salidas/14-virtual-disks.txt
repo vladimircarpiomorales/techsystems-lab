@@ -1,0 +1,20 @@
+PS C:\> New-VirtualDisk -StoragePoolFriendlyName Pool1 -FriendlyName Rapido -ResiliencySettingName Simple -ProvisioningType Thin -Size 100GB | Out-Null
+New-VirtualDisk -StoragePoolFriendlyName Pool1 -FriendlyName Paridad -ResiliencySettingName Parity -ProvisioningType Fixed -Size 8GB | Out-Null
+New-Volume -StoragePoolFriendlyName Pool1 -FriendlyName Espejo -ResiliencySettingName Mirror -ProvisioningType Fixed -Size 8GB -FileSystem ReFS -DriveLetter M | Format-Table DriveLetter,FileSystemLabel,FileSystem,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+foreach ($v in @(@("Rapido","S"),@("Paridad","Q"))) { Get-VirtualDisk $v[0] | Get-Disk | Initialize-Disk -PartitionStyle GPT -PassThru | New-Partition -UseMaximumSize -DriveLetter $v[1] | Format-Volume -FileSystem NTFS -NewFileSystemLabel $v[0] | Out-Null }
+Get-VirtualDisk | Sort-Object FriendlyName | Format-Table FriendlyName,ResiliencySettingName,ProvisioningType,NumberOfDataCopies,NumberOfColumns,PhysicalDiskRedundancy,@{n="GB";e={[math]::Round($_.Size/1GB,2)}},@{n="EnPoolGB";e={[math]::Round($_.FootprintOnPool/1GB,2)}} -AutoSize
+
+DriveLetter FileSystemLabel FileSystem   GB
+----------- --------------- ----------   --
+          M Espejo          ReFS       7,94
+
+
+
+FriendlyName ResiliencySettingName ProvisioningType NumberOfDataCopies NumberOfColumns PhysicalDiskRedundancy  GB EnPoo
+                                                                                                                    lGB
+------------ --------------------- ---------------- ------------------ --------------- ----------------------  -- -----
+Espejo       Mirror                Fixed                             2               2                      1   8  16,5
+Paridad      Parity                Fixed                             1               3                      1   8  14,5
+Rapido       Simple                Thin                              1               4                      0 100     4
+
+

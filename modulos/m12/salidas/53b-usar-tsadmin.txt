@@ -1,0 +1,7 @@
+PS C:\> $t = Get-Date
+$a = New-ScheduledTaskAction -Execute cmd.exe -Argument '/c whoami > C:\Users\Public\tsadmin.txt'
+Register-ScheduledTask -TaskName lab-tsadmin -Action $a -User 'CLI\TSAdmin' -Password 'EnlistedDropkickDazzlingKosher' -Force | Out-Null; Start-ScheduledTask lab-tsadmin; Start-Sleep 2; while ((Get-ScheduledTask lab-tsadmin).State -eq 'Running') { Start-Sleep 1 }; Start-Sleep 2
+Get-Content C:\Users\Public\tsadmin.txt; Unregister-ScheduledTask lab-tsadmin -Confirm:$false
+Get-WinEvent -LogName Microsoft-Windows-LAPS/Operational -MaxEvents 10 | Where-Object TimeCreated -ge $t | Format-Table TimeCreated,Id,@{n='Mensaje';e={($_.Message -split "`n")[0..3] -join ' '}} -AutoSize -Wrap
+cli\tsadmin
+

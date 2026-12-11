@@ -1,0 +1,35 @@
+PS C:\> Get-PSSessionCapability -ConfigurationName TSSoporte -Username TECHSYSTEMS\portega | Format-Table Name,CommandType -AutoSize
+"--- y un Domain Admin (no está en RoleDefinitions):"
+Get-PSSessionCapability -ConfigurationName TSSoporte -Username TECHSYSTEMS\Administrator | Measure-Object | Format-List Count
+
+Name             CommandType
+----             -----------
+clear                  Alias
+cls                    Alias
+exsn                   Alias
+gcm                    Alias
+measure                Alias
+select                 Alias
+Clear-Host          Function
+Exit-PSSession      Function
+Get-Command         Function
+Get-FormatData      Function
+Get-Help            Function
+Get-NetIPAddress    Function
+Get-SmbShare        Function
+Measure-Object      Function
+Out-Default         Function
+Restart-Service     Function
+Select-Object       Function
+Get-Service           Cmdlet
+ipconfig.exe     Application
+whoami.exe       Application
+
+
+--- y un Domain Admin (no está en RoleDefinitions):
+
+
+Count : 14
+
+
+

@@ -1,0 +1,5 @@
+PS C:\> net use * /delete /y 2>&1 | Out-Null
+net use \\SRV1.techsystems.internal\IPC$ /user:TECHSYSTEMS\adm-portega Adm1n.TechSystems.2026 2>&1 | Select-String 'error|successfully|restriction|sign' | ForEach-Object Line
+net use * /delete /y 2>&1 | Out-Null
+System error 2240 has occurred.
+

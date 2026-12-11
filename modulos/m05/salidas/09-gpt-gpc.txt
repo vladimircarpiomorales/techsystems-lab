@@ -1,0 +1,27 @@
+PS C:\> $g = Get-GPO "TS-Equipos-Base"
+Get-ADObject "CN={$($g.Id)},CN=Policies,CN=System,DC=techsystems,DC=internal" -Properties displayName,gPCFileSysPath,versionNumber,gPCMachineExtensionNames | Format-List displayName,gPCFileSysPath,versionNumber,gPCMachineExtensionNames
+Get-Content "C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\{$($g.Id)}\GPT.INI"
+Get-ChildItem "C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\{$($g.Id)}" -Recurse | Format-Table FullName,Length -AutoSize
+
+
+displayName              : TS-Equipos-Base
+gPCFileSysPath           : \\techsystems.internal\SysVol\techsystems.internal\Policies\{0F6F3266-E59E-4D0A-8B8D-E7D4087B1959}
+versionNumber            : 2
+gPCMachineExtensionNames : [{35378EAC-683F-11D2-A89A-00C04FBBCFA2}{D02B1F72-3407-48AE-BA88-E8213C6761F1}]
+
+
+
+[General]
+Version=2
+displayName=New Group Policy Object
+
+FullName                                                                                                           Length
+--------                                                                                                           ------
+C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\{0f6f3266-e59e-4d0a-8b8d-e7d4087b1959}\Machine                    
+C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\{0f6f3266-e59e-4d0a-8b8d-e7d4087b1959}\User                       
+C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\{0f6f3266-e59e-4d0a-8b8d-e7d4087b1959}\GPO.cmt              154   
+C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\{0f6f3266-e59e-4d0a-8b8d-e7d4087b1959}\GPT.INI              59    
+C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\{0f6f3266-e59e-4d0a-8b8d-e7d4087b1959}\Machine\Registry.pol 350   
+
+
+

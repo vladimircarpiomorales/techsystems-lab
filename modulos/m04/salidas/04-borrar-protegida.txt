@@ -1,0 +1,10 @@
+PS C:\> Remove-ADOrganizationalUnit "OU=Grupos,OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal" -Confirm:$false -Credential $c
+Remove-ADOrganizationalUnit : Access is denied
+At line:1 char:265
++ ... ext -Force; Remove-ADOrganizationalUnit "OU=Grupos,OU=Valencia,OU=Tec ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (OU=Grupos,OU=Va...ems,DC=internal:ADOrganizationalUnit) [Remove-ADOrg 
+   anizationalUnit], UnauthorizedAccessException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:System.UnauthorizedAccessException,Microsoft.ActiveDirectory.Manag 
+   ement.Commands.RemoveADOrganizationalUnit
+ 

@@ -1,0 +1,18 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+Invoke-LapsPolicyProcessing
+Get-WinEvent -LogName Microsoft-Windows-LAPS/Operational -MaxEvents 20 | Where-Object Id -in 10018,10020,10029 | Select-Object -First 2 | Format-Table TimeCreated,Id,Message -AutoSize -Wrap
+
+TimeCreated            Id Message                                                                                                                                                                       
+-----------            -- -------                                                                                                                                                                       
+09/12/2026 11:07:20 10020 LAPS successfully updated the local admin account with the new password.                                                                                                      
+                                                                                                                                                                                                        
+                           Account name: Administrator                                                                                                                                                  
+                           Account RID: 0x1F4                                                                                                                                                           
+                                                                                                                                                                                                        
+                           See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.                                                                                                    
+09/12/2026 11:07:20 10018 LAPS successfully updated Active Directory with the new password.                                                                                                             
+                                                                                                                                                                                                        
+                           See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.                                                                                                    
+
+
+

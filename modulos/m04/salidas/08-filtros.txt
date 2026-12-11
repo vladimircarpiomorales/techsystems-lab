@@ -1,0 +1,19 @@
+PS C:\> Get-ADUser -Filter "Department -eq 'Contabilidad'" -Properties Department | Format-Table Name,Department -AutoSize
+Get-ADUser -LDAPFilter "(&(objectCategory=person)(physicalDeliveryOfficeName=Valencia))" | Format-Table Name,SamAccountName -AutoSize
+
+Name          Department  
+----          ----------  
+Lucía Romero  Contabilidad
+Marta Gil     Contabilidad
+Irene Navarro Contabilidad
+Jorge Peña    Contabilidad
+
+
+
+Name          SamAccountName
+----          --------------
+Irene Navarro inavarro      
+Sergio Ferrer sferrer       
+Ana Ruiz      aruiz         
+
+

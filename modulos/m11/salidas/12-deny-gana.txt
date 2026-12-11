@@ -1,0 +1,14 @@
+PS C:\> net use \\srv1\Contabilidad /user:TECHSYSTEMS\lromero Pa55w.rd | Out-Null
+"--- lromero (Modify por grupo + Deny Write explícito):"; Add-Content \\srv1\Contabilidad\nota.txt "otra línea"
+Get-Content \\srv1\Contabilidad\nota.txt
+net use * /delete /y 2>&1 | Out-Null
+--- lromero (Modify por grupo + Deny Write explícito):
+Add-Content : Access to the path '\\srv1\Contabilidad\nota.txt' is denied.
+At line:2 char:59
++ ... e explícito):"; Add-Content \\srv1\Contabilidad\nota.txt "otra línea"
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Contabilidad\nota.txt:String) [Add-Content], UnauthorizedAcces    sException
+    + FullyQualifiedErrorId : GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.AddContentCommand
+ 
+Cierre de mes
+

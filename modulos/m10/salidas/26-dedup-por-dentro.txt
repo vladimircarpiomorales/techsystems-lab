@@ -1,0 +1,31 @@
+PS C:\> $f = Get-ChildItem Q:\Compartido\RRHH -File | Sort-Object Length -Descending | Select-Object -First 1
+$f | Format-List Name,Length,Attributes
+"--- tamaño en disco:"; fsutil file layout $f.FullName | Select-String "Reparse|Size on disk|Allocated" | Select-Object -First 4
+Get-DedupSchedule | Format-Table Name,Type,Days,Start,DurationHours,Enabled -AutoSize
+"--- la copia sigue abriendo:"; (Get-FileHash $f.FullName).Hash -eq (Get-FileHash ("C:\Windows\System32\" + $f.Name)).Hash
+
+
+Name       : vmms.exe
+Length     : 14005664
+Attributes : Archive, SparseFile, ReparsePoint
+
+
+
+--- tamaño en disco:
+
+File attributes         : 0x00000620: Archive | Sparse | Reparse point
+    Flags               : 0x0000000c: Resident | No clusters allocated
+    Allocated Size      : 72
+    Flags               : 0x0000000c: Resident | No clusters allocated
+
+
+
+Name                                 Type Days     Start              DurationHours Enabled
+----                                 ---- ----     -----              ------------- -------
+BackgroundOptimization       Optimization                                              True
+WeeklyGarbageCollection GarbageCollection Saturday 09/12/2026 2:45:00 48               True
+WeeklyScrubbing                 Scrubbing Saturday 09/12/2026 3:45:00 72               True
+
+
+--- la copia sigue abriendo:
+True

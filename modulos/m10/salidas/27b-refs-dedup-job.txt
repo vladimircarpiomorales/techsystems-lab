@@ -1,0 +1,47 @@
+PS C:\> $r = New-Object byte[] (300MB); (New-Object Random).NextBytes($r); [IO.File]::WriteAllBytes("C:\grande.bin",$r)
+New-Item -ItemType Directory M:\Copias -Force | Out-Null; Copy-Item C:\grande.bin M:\Copias\backup-lunes.bin; Copy-Item C:\grande.bin M:\Copias\backup-martes.bin
+Get-ChildItem M:\Copias | Format-Table Name,@{n="MB";e={$_.Length/1MB}} -AutoSize
+$antes = (Get-Volume M).SizeRemaining; "Libre en M: antes: {0:N0} MB" -f ($antes/1MB)
+$t = (Get-ReFSDedupStatus -Volume M:).LastRunTime
+Start-ReFSDedupJob -Volume M: -FullRun | Out-Null
+do { Start-Sleep 10; $e = Get-ReFSDedupStatus -Volume M: } while ($e.Running -or $e.LastRunTime -eq $t)
+Get-ReFSDedupStatus -Volume M: | Format-List
+"Libre en M: después: {0:N0} MB" -f ((Get-Volume M).SizeRemaining/1MB)
+Get-ReFSDedupSchedule -Volume M: | Format-List Volume,Enabled,Type,MinimumLastModifiedTimeHours,CompressionFormat,Days
+
+Name               MB
+----               --
+backup-lunes.bin  300
+backup-martes.bin 300
+
+
+Libre en M: antes: 10.216 MB
+
+
+Volume           : M:
+Enabled          : True
+Type             : Dedup
+Status           : Succeeded
+Used             : 1,96 GiB
+Deduped          : 141,5 MiB
+ScannedOnLastRun : 600 MiB
+DedupedOnLastRun : 141,5 MiB
+FullRun          : True
+LastRunTime      : 08/12/2026 22:17:36
+LastRunDuration  : 00m:04.097s
+NextRunTime      : N/A
+
+
+
+Libre en M: después: 10.214 MB
+
+
+Volume                       : M:
+Enabled                      : True
+Type                         : Dedup
+MinimumLastModifiedTimeHours : 0
+CompressionFormat            : LZ4
+Days                         : None
+
+
+

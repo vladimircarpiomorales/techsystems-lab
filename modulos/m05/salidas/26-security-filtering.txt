@@ -1,0 +1,25 @@
+PS C:\> New-GPO -Name "TS-Usuarios-Contabilidad" -Comment "Contabilidad: sin símbolo del sistema (los scripts sí)" | Out-Null
+Set-GPRegistryValue -Name "TS-Usuarios-Contabilidad" -Key "HKCU\Software\Policies\Microsoft\Windows\System" -ValueName DisableCMD -Type DWord -Value 2 | Out-Null
+Set-GPPermission -Name "TS-Usuarios-Contabilidad" -TargetName "Authenticated Users" -TargetType Group -PermissionLevel GpoRead -Replace | Out-Null
+Set-GPPermission -Name "TS-Usuarios-Contabilidad" -TargetName "GG-Contabilidad" -TargetType Group -PermissionLevel GpoApply | Out-Null
+Get-GPPermission -Name "TS-Usuarios-Contabilidad" -All | Format-Table @{n="Trustee";e={$_.Trustee.Name}},Permission,Denied -AutoSize
+New-GPLink -Name "TS-Usuarios-Contabilidad" -Target "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Format-List DisplayName,Order
+
+Trustee                                        Permission Denied
+-------                                        ---------- ------
+GG-Contabilidad                                  GpoApply  False
+Domain Admins                 GpoEditDeleteModifySecurity  False
+Enterprise Admins             GpoEditDeleteModifySecurity  False
+Authenticated Users                               GpoRead  False
+ENTERPRISE DOMAIN CONTROLLERS                     GpoRead  False
+SYSTEM                        GpoEditDeleteModifySecurity  False
+
+
+
+
+DisplayName : TS-Usuarios-Contabilidad
+Order       : 2
+
+
+
+

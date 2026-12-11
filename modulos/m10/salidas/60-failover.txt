@@ -1,0 +1,37 @@
+PS C:\> Start-Sleep 60
+Get-ClusterNode | Format-Table Name,State -AutoSize
+Get-ClusterGroup | Format-Table Name,OwnerNode,State -AutoSize
+Get-VM VMHA01 | Format-Table Name,State,Uptime -AutoSize
+Get-WinEvent -FilterHashtable @{LogName="System"; ProviderName="Microsoft-Windows-FailoverClustering"; StartTime=(Get-Date).AddMinutes(-3)} | Select-Object -First 8 | Format-Table TimeCreated,Id,@{n="Mensaje";e={$_.Message.Substring(0,[math]::Min(110,$_.Message.Length))}} -AutoSize -Wrap
+
+Name State
+---- -----
+SRV1    Up
+SRV2  Down
+
+
+
+Name              OwnerNode   State
+----              ---------   -----
+Available Storage SRV1      Offline
+Cluster Group     SRV1       Online
+FS-CLU1           SRV1       Online
+VMHA01            SRV2       Online
+
+
+Get-VM : Hyper-V was unable to find a virtual machine with name "VMHA01".
+At line:4 char:1
++ Get-VM VMHA01 | Format-Table Name,State,Uptime -AutoSize
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (VMHA01:String) [Get-VM], VirtualizationException
+    + FullyQualifiedErrorId : InvalidParameter,Microsoft.HyperV.PowerShell.Commands.GetVM
+ 
+
+TimeCreated           Id Mensaje                                                                                                       
+-----------           -- -------                                                                                                       
+08/12/2026 23:31:44 1673 Cluster node 'SRV2' has entered the isolated state.                                                           
+08/12/2026 23:31:44 1681 Virtual machines on node 'SRV2' have entered an unmonitored state. The virtual machines health will be monitor
+08/12/2026 23:31:44 1135 Cluster node 'SRV2' was removed from the active failover cluster membership. The Cluster service on this node 
+
+
+

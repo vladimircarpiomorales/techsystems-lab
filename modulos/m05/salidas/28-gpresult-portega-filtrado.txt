@@ -1,0 +1,55 @@
+PS C:\> gpresult /user TECHSYSTEMS\portega /r /scope user
+
+Microsoft (R) Windows (R) Operating System Group Policy Result tool v2.0
+© Microsoft Corporation. All rights reserved.
+
+Created on ‎08/‎12/‎2026 at 12:15:17
+
+
+RSOP data for TECHSYSTEMS\portega on CLI : Logging Mode
+--------------------------------------------------------
+
+OS Configuration:            Member Workstation
+OS Version:                  10.0.26300
+Site Name:                   N/A
+Roaming Profile:             N/A
+Local Profile:               C:\Users\portega
+Connected over a slow link?: No
+
+
+USER SETTINGS
+--------------
+    CN=Pablo Ortega,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+    Last time Group Policy was applied: 08/12/2026 at 12:14:06
+    Group Policy was applied from:      N/A
+    Group Policy slow link threshold:   500 kbps
+    Domain Name:                        TECHSYSTEMS
+    Domain Type:                        Windows 2008 or later
+    
+    Applied Group Policy Objects
+    -----------------------------
+        TS-Usuarios-Escritorio
+        TS-Dominio-Salvapantallas
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        TS-Usuarios-Contabilidad
+            Filtering:  Denied (Security)
+
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+    The user is a part of the following security groups
+    ---------------------------------------------------
+        Domain Users
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\INTERACTIVE
+        CONSOLE LOGON
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        LOCAL
+        GG-Soporte
+        Authentication authority asserted identity
+        Medium Mandatory Level
+        

@@ -1,0 +1,9 @@
+PS C:\> ([adsi]"LDAP://DC1/CN=Jorge Peña,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").Invoke("SetPassword","Pa55w.rd.2027"); if ($?) { "jpena: contraseña cambiada por portega" }
+Exception calling "Invoke" with "2" argument(s): "Access is denied. (Exception from HRESULT: 0x80070005 (E_ACCESSDENIED))"
+At line:1 char:45
++ ... tinue'; & { ([adsi]"LDAP://DC1/CN=Jorge Peña,OU=Usuarios,OU=Madrid,OU ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], MethodInvocationException
+    + FullyQualifiedErrorId : DotNetMethodTargetInvocation
+ 
+

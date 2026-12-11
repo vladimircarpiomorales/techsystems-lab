@@ -1,0 +1,22 @@
+PS C:\> Remove-VMSwitch Externo -Force
+New-VMSwitch -Name SET -NetAdapterName "Ethernet 2","Ethernet 3" -EnableEmbeddedTeaming $true -AllowManagementOS $false | Out-Null
+Get-VMSwitch SET | Format-List Name,SwitchType,EmbeddedTeamingEnabled,NetAdapterInterfaceDescriptions
+Get-VMSwitchTeam -Name SET | Format-List Name,NetAdapterInterfaceDescription,TeamingMode,LoadBalancingAlgorithm
+
+
+Name                            : SET
+SwitchType                      : External
+EmbeddedTeamingEnabled          : True
+NetAdapterInterfaceDescriptions : {Red Hat VirtIO Ethernet Adapter #2, Red Hat VirtIO Ethernet Adapter #3}
+
+
+
+
+
+Name                           : SET
+NetAdapterInterfaceDescription : {Red Hat VirtIO Ethernet Adapter #2, Red Hat VirtIO Ethernet Adapter #3}
+TeamingMode                    : SwitchIndependent
+LoadBalancingAlgorithm         : HyperVPort
+
+
+

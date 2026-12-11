@@ -1,0 +1,12 @@
+PS C:\> Get-DnsServerZone | Format-Table ZoneName,ZoneType,IsDsIntegrated,ReplicationScope,DirectoryPartitionName,IsAutoCreated,DynamicUpdate -AutoSize
+
+ZoneName                    ZoneType IsDsIntegrated ReplicationScope DirectoryPartitionName              IsAutoCreated DynamicUpdate
+--------                    -------- -------------- ---------------- ----------------------              ------------- -------------
+_msdcs.techsystems.internal Primary            True Forest           ForestDnsZones.techsystems.internal         False Secure       
+0.in-addr.arpa              Primary           False None                                                          True None         
+127.in-addr.arpa            Primary           False None                                                          True None         
+255.in-addr.arpa            Primary           False None                                                          True None         
+techsystems.internal        Primary            True Domain           DomainDnsZones.techsystems.internal         False Secure       
+
+
+

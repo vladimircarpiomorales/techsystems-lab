@@ -1,0 +1,25 @@
+PS C:\> $g = New-Object PSCredential("Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+"Arranque dentro de APP01 antes: $(Invoke-Command -VMName APP01 -Credential $g { (Get-CimInstance Win32_OperatingSystem).LastBootUpTime })"
+$r = Compare-VM -Name APP01 -DestinationHost SRV2.techsystems.internal -IncludeStorage -DestinationStoragePath C:\Hyper-V\Discos
+$r.Incompatibilities | Format-Table MessageId,Message -AutoSize | Out-String -Width 160
+$r.VM.NetworkAdapters | Connect-VMNetworkAdapter -SwitchName SET
+$r = Compare-VM -CompatibilityReport $r
+"Incompatibilidades: $($r.Incompatibilities.Count)"
+$t = Get-Date; Move-VM -CompatibilityReport $r; "Move-VM tardó $([int]((Get-Date)-$t).TotalSeconds) s"
+Invoke-Command -ComputerName SRV2 { $g = New-Object PSCredential("Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force)); "Arranque dentro de APP01 después (en $env:COMPUTERNAME): $(Invoke-Command -VMName APP01 -Credential $g { (Get-CimInstance Win32_OperatingSystem).LastBootUpTime })" }
+"VMs en SRV1: $((Get-VM).Count)"
+Arranque dentro de APP01 antes: 12/08/2026 18:53:33
+
+MessageId Message                                                                                                                                               
+--------- -------                                                                                                                                               
+    21026 Virtual machine migration operation for 'APP01' failed at migration destination 'SRV2.techsystems.internal'. (Virtual machine ID 769494D1-1F96-4161...
+    24000 The virtual machine 'APP01' is not compatible with physical computer 'SRV2'. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)                
+    33012 Could not find Ethernet switch 'Externo'.                                                                                                             
+
+
+
+Incompatibilidades: 0
+Move-VM tardó 26 s
+Arranque dentro de APP01 después (en SRV2): 12/08/2026 18:53:33
+VMs en SRV1: 0
+

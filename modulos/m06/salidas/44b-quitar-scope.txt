@@ -1,0 +1,13 @@
+PS C:\> Remove-DnsServerQueryResolutionPolicy -Name IntranetPuestos -ZoneName techsystems.internal -Force
+Remove-DnsServerZoneScope -ZoneName techsystems.internal -Name Puestos -Force
+Remove-DnsServerClientSubnet -Name Puestos -Force; Remove-DnsServerClientSubnet -Name Servidores -Force
+Get-DnsServerZoneScope -ZoneName techsystems.internal | Format-Table ZoneScope -AutoSize
+Get-DnsServerClientSubnet; "Subredes de cliente: ninguna"
+
+ZoneScope           
+---------           
+techsystems.internal
+
+
+Subredes de cliente: ninguna
+

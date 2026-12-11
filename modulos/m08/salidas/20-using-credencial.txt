@@ -1,0 +1,14 @@
+PS C:\> $c = New-Object PSCredential("TECHSYSTEMS\Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+Invoke-Command -ComputerName SRV1 {
+  New-PSDrive -Name N -PSProvider FileSystem -Root \\DC2\SYSVOL -Credential $using:c | Out-Null
+  Get-ChildItem N:\ | Format-Table Name,Length -AutoSize
+  Invoke-Command -ComputerName DC2 -Credential $using:c { "Segundo salto hasta $env:COMPUTERNAME" }
+}
+
+Name                 Length
+----                 ------
+techsystems.internal       
+
+
+Segundo salto hasta DC2
+

@@ -1,0 +1,8 @@
+PS C:\> Invoke-GPUpdate -Computer CLI.techsystems.internal -Force -RandomDelayInMinutes 0
+ Computer "CLI.techsystems.internal" is not responding. The target computer is either turned off or Remote Scheduled Tasks Management Firewall rules are disabled.
+Parameter name: computer
+    + CategoryInfo          : OperationTimeout: (:) [Invoke-GPUpdate], ArgumentException
+    + FullyQualifiedErrorId : COMException,Microsoft.GroupPolicy.Commands.InvokeGPUpdateCommand
+    + PSComputerName        : DC1
+ 
+

@@ -1,0 +1,10 @@
+PS C:\> New-ADOrganizationalUnit -Name Administracion -Path 'OU=TechSystems,DC=techsystems,DC=internal'
+New-ADGroup -Name GG-Admins-T0 -GroupScope Global -GroupCategory Security -Path 'OU=Administracion,OU=TechSystems,DC=techsystems,DC=internal'
+$p = ConvertTo-SecureString 'Adm1n.TechSystems.2026' -AsPlainText -Force
+New-ADUser -Name 'adm-portega' -GivenName Pablo -Surname Ortega -DisplayName 'Pablo Ortega (admin T0)' -UserPrincipalName adm-portega@techsystems.internal -Path 'OU=Administracion,OU=TechSystems,DC=techsystems,DC=internal' -AccountPassword $p -Enabled $true
+Add-ADGroupMember 'Domain Admins' -Members adm-portega
+Add-ADGroupMember GG-Admins-T0 -Members adm-portega
+Get-ADUser adm-portega -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+CN=GG-Admins-T0,OU=Administracion,OU=TechSystems,DC=techsystems,DC=internal
+CN=Domain Admins,CN=Users,DC=techsystems,DC=internal
+

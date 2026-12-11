@@ -1,0 +1,22 @@
+PS C:\> Add-DnsServerPrimaryZone -Name GlobalNames -ReplicationScope Forest -PassThru | Format-List ZoneName,ReplicationScope
+Set-DnsServerGlobalNameZone -Enable $true -PassThru | Format-List Enable,GlobalOverLocal,PreferAaaa,SendTimeout,BlockUpdates
+Add-DnsServerResourceRecordCName -ZoneName GlobalNames -Name portal -HostNameAlias intranet.techsystems.internal
+Invoke-Command -ComputerName DC2 { Set-DnsServerGlobalNameZone -Enable $true }
+
+
+ZoneName         : GlobalNames
+ReplicationScope : Forest
+
+
+
+
+
+Enable          : True
+GlobalOverLocal : False
+PreferAaaa      : False
+SendTimeout     : 3
+BlockUpdates    : True
+
+
+
+

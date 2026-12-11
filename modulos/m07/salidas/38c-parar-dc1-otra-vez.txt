@@ -1,0 +1,8 @@
+PS C:\> Stop-Service DHCPServer; (Get-Service DHCPServer).Status
+
+PSComputerName RunspaceId                           Value  
+-------------- ----------                           -----  
+DC1            74773fc5-0cae-46d1-be9d-0dbd13e87131 Stopped
+
+
+

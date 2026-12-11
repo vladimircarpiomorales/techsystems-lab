@@ -1,0 +1,13 @@
+PS C:\> net use \\srv1\Contabilidad /user:TECHSYSTEMS\lromero Pa55w.rd
+Set-Content \\srv1\Contabilidad\nota.txt "Cierre de mes"; Get-ChildItem \\srv1\Contabilidad | Format-Table Name,Length -AutoSize
+net use * /delete /y 2>&1 | Out-Null
+The command completed successfully.
+
+
+Name        Length
+----        ------
+balance.txt     14
+nota.txt        15
+
+
+

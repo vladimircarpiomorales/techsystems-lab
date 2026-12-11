@@ -1,0 +1,7 @@
+PS C:\> Get-ADTrust -Filter * | Format-Table Name,Direction,ForestTransitive,SelectiveAuthentication -AutoSize
+
+Name                     Direction ForestTransitive SelectiveAuthentication
+----                     --------- ---------------- -----------------------
+techsystems.internal BiDirectional             True                   False
+
+

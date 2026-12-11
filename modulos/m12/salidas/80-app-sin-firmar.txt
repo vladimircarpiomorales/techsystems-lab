@@ -1,0 +1,10 @@
+PS C:\> Add-Type -OutputType ConsoleApplication -OutputAssembly C:\Lab\hola.exe -TypeDefinition "public class P { public static void Main() { System.Console.WriteLine(""Hola desde una app sin firmar de TechSystems""); } }"
+Get-AuthenticodeSignature C:\Lab\hola.exe | Format-Table Status,Path -AutoSize
+C:\Lab\hola.exe
+
+   Status Path           
+   ------ ----           
+NotSigned C:\Lab\hola.exe
+
+
+Hola desde una app sin firmar de TechSystems

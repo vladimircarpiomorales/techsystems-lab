@@ -1,0 +1,27 @@
+PS C:\> "--- primer salto (DC1 -> SRV1):"
+Invoke-Command -ComputerName SRV1 { hostname; Get-ChildItem C:\ | Select-Object -First 3 Name }
+"--- segundo salto (DC1 -> SRV1 -> DC2):"
+Invoke-Command -ComputerName SRV1 { Get-ChildItem \\DC2\SYSVOL }
+Invoke-Command -ComputerName SRV1 { Get-ADUser portega -Server dc2.techsystems.internal | Select-Object Name }
+--- primer salto (DC1 -> SRV1):
+SRV1
+
+Name          PSComputerName RunspaceId                          
+----          -------------- ----------                          
+inetpub       SRV1           c00edc02-565d-4b87-89d7-2f1626f55de2
+PerfLogs      SRV1           c00edc02-565d-4b87-89d7-2f1626f55de2
+Program Files SRV1           c00edc02-565d-4b87-89d7-2f1626f55de2
+--- segundo salto (DC1 -> SRV1 -> DC2):
+Cannot find path '\\DC2\SYSVOL' because it does not exist.
+    + CategoryInfo          : ObjectNotFound: (\\DC2\SYSVOL:String) [Get-ChildItem], ItemNotFound    Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+    + PSComputerName        : SRV1
+ 
+Unable to contact the server. This may be because this server does not exist, it is currently down, or it does not have the Active Directory Web Services running.
+    + CategoryInfo          : ResourceUnavailable: (portega:ADUser) [Get-ADUser], ADServerDownExc    eption
+    + FullyQualifiedErrorId : ActiveDirectoryServer:0,Microsoft.ActiveDirectory.Management.Comman    ds.GetADUser
+    + PSComputerName        : SRV1
+ 
+
+
+

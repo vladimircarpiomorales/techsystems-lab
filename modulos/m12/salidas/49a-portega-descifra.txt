@@ -1,0 +1,13 @@
+PS C:\> Get-LapsADPassword -Identity CLI -AsPlainText | Format-List Account,Password,PasswordUpdateTime,Source,DecryptionStatus,AuthorizedDecryptor
+
+
+Account             : TSAdmin
+Password            : StokeJailbirdLibrarySeminar
+PasswordUpdateTime  : 09/12/2026 11:09:10
+Source              : EncryptedPassword
+DecryptionStatus    : Success
+AuthorizedDecryptor : TECHSYSTEMS\GG-Soporte
+
+
+
+

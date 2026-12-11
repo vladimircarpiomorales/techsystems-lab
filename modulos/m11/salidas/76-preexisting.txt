@@ -1,0 +1,24 @@
+PS C:\> Get-ChildItem E:\Compartido\Plantillas | Format-Table Name -AutoSize; Get-Content E:\Compartido\Plantillas\quien.txt
+"--- DfsrPrivate\PreExisting:"; Get-ChildItem E:\Compartido\Plantillas\DfsrPrivate\PreExisting -Force -Recurse -File | Format-Table Name,Length -AutoSize
+Get-DfsrPreservedFiles -Path E:\Compartido\Plantillas\DfsrPrivate\PreExistingManifest.xml | Format-Table PreservedName,OriginalPath -AutoSize
+
+Name          
+----          
+carta-SRV1.txt
+quien.txt     
+
+
+Plantilla servida por SRV1
+--- DfsrPrivate\PreExisting:
+
+Name                                                      Length
+----                                                      ------
+carta-SRV2-{D05776FE-043E-4DD9-B657-D9690EC49608}-v10.txt     15
+
+
+
+PreservedName                                             OriginalPath
+-------------                                             ------------
+carta-SRV2-{D05776FE-043E-4DD9-B657-D9690EC49608}-v10.txt             
+
+

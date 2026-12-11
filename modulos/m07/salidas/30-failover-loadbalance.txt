@@ -1,0 +1,37 @@
+PS C:\> Add-DhcpServerv4Failover -Name "DC1-SRV2" -PartnerServer srv2.techsystems.internal -ScopeId 192.168.80.0 -LoadBalancePercent 50 -MaxClientLeadTime 1:00:00 -SharedSecret "Fail.Over-2026" -AutoStateTransition $true -StateSwitchInterval 0:10:00 -Force -PassThru
+Get-DhcpServerv4Failover | Format-List
+
+
+Name                : DC1-SRV2
+PartnerServer       : srv2.techsystems.internal
+Mode                : LoadBalance
+LoadBalancePercent  : 50
+ServerRole          : 
+ReservePercent      : 
+MaxClientLeadTime   : 01:00:00
+StateSwitchInterval : 00:10:00
+State               : Startup
+ScopeId             : 192.168.80.0
+AutoStateTransition : True
+EnableAuth          : True
+
+
+
+
+
+Name                : DC1-SRV2
+PartnerServer       : srv2.techsystems.internal
+Mode                : LoadBalance
+LoadBalancePercent  : 50
+ServerRole          : 
+ReservePercent      : 
+MaxClientLeadTime   : 01:00:00
+StateSwitchInterval : 00:10:00
+State               : Normal
+ScopeId             : 192.168.80.0
+AutoStateTransition : True
+EnableAuth          : True
+
+
+
+

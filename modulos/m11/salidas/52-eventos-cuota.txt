@@ -1,0 +1,25 @@
+PS C:\> Get-WinEvent -FilterHashtable @{LogName="Application"; ProviderName="SRMSVC"; StartTime=(Get-Date).AddMinutes(-5)} | Format-Table TimeCreated,Id,LevelDisplayName,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -Wrap
+
+TimeCreated           Id LevelDisplayName Mensaje                                                                      
+-----------           -- ---------------- -------                                                                      
+09/12/2026 1:15:46 12325 Warning          E:\Compartido\Marketing al 85% (44,00 MB de 50,00 MB)                        
+09/12/2026 1:14:05  8215 Warning          The system detected that user NT AUTHORITY\SYSTEM saved                      
+                                          E:\Compartido\Contabilidad\macro.bat on E:\Compartido\Contabilidad on server 
+                                          SRV1. This file matches the "Executable Files" file group. These files can   
+                                          be harmful as they may contain malicious code or viruses.                    
+09/12/2026 1:14:05 12303 Error            A File Server Resource Manager Service email action could not be run because 
+                                          there is no SMTP server set.  Use the FSRM management console to specify the 
+                                          SMTP server to use.                                                          
+09/12/2026 1:14:01  8215 Warning          TECHSYSTEMS\lromero intentó guardar E:\Compartido\Marketing\cancion.mp3 en   
+                                          E:\Compartido\Marketing                                                      
+09/12/2026 1:13:58 12295 Information      File Server Resource Manager has completed a configuration request from the  
+                                          file screen filter driver for volume 'E:'.                                   
+09/12/2026 1:13:58 12295 Information      File Server Resource Manager has completed a configuration request from the  
+                                          file screen filter driver for volume 'E:'.                                   
+09/12/2026 1:13:58 12294 Information      File Server Resource Manager has received a configuration request from the   
+                                          file screen filter driver for volume 'E:'.                                   
+09/12/2026 1:13:58 12294 Information      File Server Resource Manager has received a configuration request from the   
+                                          file screen filter driver for volume 'E:'.                                   
+09/12/2026 1:13:46 12325 Warning          E:\Compartido\Marketing al 85% (42,94 MB de 50,00 MB)                        
+
+

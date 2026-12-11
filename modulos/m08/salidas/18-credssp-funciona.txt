@@ -1,0 +1,40 @@
+PS C:\> $c = New-Object PSCredential("TECHSYSTEMS\Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+"--- sin CredSSP:"
+Invoke-Command -ComputerName srv2.techsystems.internal { Get-ChildItem \\DC2\SYSVOL }
+"--- con CredSSP:"
+Invoke-Command -ComputerName srv2.techsystems.internal -Authentication CredSSP -Credential $c { Get-ChildItem \\DC2\SYSVOL | Select-Object Name,LastWriteTime | Out-String; klist | Select-String "Server:" | Out-String }
+"--- CredSSP con el nombre corto (no está en la lista de delegación):"
+Invoke-Command -ComputerName SRV2 -Authentication CredSSP -Credential $c { hostname }
+--- sin CredSSP:
+Access is denied
+    + CategoryInfo          : PermissionDenied: (\\DC2\SYSVOL:String) [Get-ChildItem], Unauthoriz    edAccessException
+    + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.Get    ChildItemCommand
+    + PSComputerName        : srv2.techsystems.internal
+ 
+Cannot find path '\\DC2\SYSVOL' because it does not exist.
+    + CategoryInfo          : ObjectNotFound: (\\DC2\SYSVOL:String) [Get-ChildItem], ItemNotFound    Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+    + PSComputerName        : srv2.techsystems.internal
+ 
+--- con CredSSP:
+
+Name                 LastWriteTime     
+----                 -------------     
+techsystems.internal 08/12/2026 9:14:51
+
+
+
+
+	Server: krbtgt/TECHSYSTEMS.INTERNAL @ TECHSYSTEMS.INTERNAL
+	Server: cifs/DC2 @ TECHSYSTEMS.INTERNAL
+
+
+
+--- CredSSP con el nombre corto (no está en la lista de delegación):
+[SRV2] Connecting to remote server SRV2 failed with the following error message : The WinRM client cannot process the request. A computer policy does not allow the delegation of the user credentials 
+to the target computer. Use gpedit.msc and look at the following policy: Computer Configuration -> Administrative Templates -> System -> Credentials Delegation -> Allow Delegating Fresh Credentials.  
+Verify that it is enabled and configured with an SPN appropriate for the target computer. For example, for a target computer name "myserver.domain.com", the SPN can be one of the following: 
+WSMAN/myserver.domain.com or WSMAN/*.domain.com. For more information, see the about_Remote_Troubleshooting Help topic.
+    + CategoryInfo          : OpenError: (SRV2:String) [], PSRemotingTransportException
+    + FullyQualifiedErrorId : -2144108125,PSSessionStateBroken
+

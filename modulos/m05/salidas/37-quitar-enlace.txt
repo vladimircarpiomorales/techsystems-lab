@@ -1,0 +1,9 @@
+PS C:\> Remove-GPLink -Name "TS-Usuarios-Escritorio" -Target "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Out-Null
+(Get-GPInheritance "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").GpoLinks | Format-Table DisplayName,Order -AutoSize
+
+DisplayName              Order
+-----------              -----
+TS-Usuarios-Contabilidad     1
+
+
+

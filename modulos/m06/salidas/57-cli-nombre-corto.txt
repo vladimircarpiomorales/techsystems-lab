@@ -1,0 +1,44 @@
+PS C:\> Clear-DnsClientCache
+foreach ($n in "portal.techsystems.internal","portal") { "--- Resolve-DnsName $n"; Resolve-DnsName $n -DnsOnly 2>&1 | Out-String -Width 150 }
+"--- nslookup portal"; nslookup portal 2>&1
+Get-DnsClientGlobalSetting | Format-List SuffixSearchList,UseDevolution,DevolutionLevel
+--- Resolve-DnsName portal.techsystems.internal
+
+Name                           Type   TTL   Section    NameHost                                                                                       
+----                           ----   ---   -------    --------                                                                                       
+portal.techsystems.internal    CNAME  3600  Answer     intranet.techsystems.internal                                                                  
+
+Name       : intranet.techsystems.internal
+QueryType  : A
+TTL        : 3600
+Section    : Answer
+IP4Address : 192.168.80.21
+
+
+
+
+--- Resolve-DnsName portal
+Resolve-DnsName : portal : DNS server failure
+At line:2 char:84
++ ...  { "--- Resolve-DnsName $n"; Resolve-DnsName $n -DnsOnly 2>&1 | Out-S ...
++                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (portal:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : RCODE_SERVER_FAILURE,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+
+--- nslookup portal
+Server:  DC1.techsystems.internal
+Address:  192.168.80.10
+
+Name:    intranet.techsystems.internal
+Address:  192.168.80.21
+Aliases:  portal.techsystems.internal
+
+
+
+SuffixSearchList : {techsystems.internal}
+UseDevolution    : True
+DevolutionLevel  : 0
+
+
+

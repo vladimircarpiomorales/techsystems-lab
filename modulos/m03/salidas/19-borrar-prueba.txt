@@ -1,0 +1,1 @@
+PS C:\> Remove-ADOrganizationalUnit "OU=PruebaReplica,DC=techsystems,DC=internal" -Confirm:$false -Credential $c

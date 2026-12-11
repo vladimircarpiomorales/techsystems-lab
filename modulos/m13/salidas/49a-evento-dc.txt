@@ -1,0 +1,36 @@
+PS C:\> Start-Sleep 5; Get-WinEvent Microsoft-Windows-NTLM/Operational -MaxEvents 1 | Format-List TimeCreated,Id,Message
+
+
+TimeCreated : 09/12/2026 13:46:12
+Id          : 4032
+Message     : The DC DC1 processed a forwarded NTLM authentication request originating from this domain.
+              
+              Client Information:
+              	Client Name: portega
+              	Client Domain: TECHSYSTEMS
+              	Client Machine: CLI
+              
+              Server Information:
+              	Server Name: SRV1
+              	Server Domain: DC1
+              	Server IP: 192.168.80.21
+              	Server OS: Windows Server 2025 Datacenter Evaluation
+              
+              NTLM Security:
+              	NTLM Version: NTLMv2
+              	Service Binding: cifs/192.168.80.21
+              	Target Machine: SRV1.techsystems.internal
+              	Target Domain: techsystems.internal
+              	Mic Status: MIC Protected
+              	Flags values: 0x2
+              	Flags: MIC Provided
+              
+              Status: 0x0
+              Status Message: STATUS_SUCCESS
+              
+              For more information, see aka.ms/ntlmlogandblock
+              
+
+
+
+

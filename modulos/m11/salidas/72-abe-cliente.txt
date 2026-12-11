@@ -1,0 +1,8 @@
+PS C:\> foreach ($u in 'lromero','portega') { Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue
+  net use \\techsystems.internal\Empresa /user:TECHSYSTEMS\$u Pa55w.rd | Out-Null; "--- $u ve:"; (Get-ChildItem \\techsystems.internal\Empresa).Name; net use * /delete /y 2>&1 | Out-Null }
+--- lromero ve:
+Contabilidad
+Plantillas
+--- portega ve:
+Plantillas
+

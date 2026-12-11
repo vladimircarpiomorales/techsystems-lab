@@ -1,0 +1,15 @@
+PS C:\> Move-VM -Name APP01 -DestinationHost SRV1.techsystems.internal -IncludeStorage -DestinationStoragePath V:\Hyper-V\APP01
+Move-VM : Virtual machine migration operation failed at migration source.
+
+Failed to create folder.
+
+Virtual machine migration operation for 'APP01' failed at migration source 'SRV2'. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)
+
+Migration did not succeed. Failed to create folder '\\SRV1\SRV2.3258990817$\V\Hyper-V\APP01\Virtual Hard Disks': 'The network path was not found.'('0x80070035').
+At line:1 char:45
++ ... tinue'; & { Move-VM -Name APP01 -DestinationHost SRV1.techsystems.int ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Move-VM], VirtualizationException
+    + FullyQualifiedErrorId : OperationFailed,Microsoft.HyperV.PowerShell.Commands.MoveVM
+ 
+

@@ -1,0 +1,23 @@
+PS C:\> Invoke-Command DC1,DC2 { Install-WindowsFeature RSAT-DFS-Mgmt-Con } | Format-Table PSComputerName,Success,FeatureResult -AutoSize
+dfsrmig /getglobalstate
+Get-DfsrBacklog -GroupName "Domain System Volume" -FolderName "SYSVOL Share" -SourceComputerName DC1 -DestinationComputerName DC2 -EA Continue | Measure-Object | % { "Backlog DC1->DC2: " + $_.Count }
+Get-SmbShare -CimSession DC2 -Name SYSVOL,NETLOGON | Format-Table Name,Path -AutoSize
+
+PSComputerName Success FeatureResult                              
+-------------- ------- -------------                              
+DC1               True {DFS Management Tools, File Services Tools}
+DC2               True {DFS Management Tools, File Services Tools}
+
+
+Current DFSR global state: 'Eliminated'
+Succeeded.
+
+Backlog DC1->DC2: 0
+
+Name     Path                                                 
+----     ----                                                 
+NETLOGON C:\WINDOWS\SYSVOL\sysvol\techsystems.internal\SCRIPTS
+SYSVOL   C:\WINDOWS\SYSVOL\sysvol                             
+
+
+

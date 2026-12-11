@@ -1,0 +1,18 @@
+PS C:\> curl.exe -sSL -o C:\Users\Public\WindowsAdminCenter.exe https://aka.ms/WACDownload
+Get-Item C:\Users\Public\WindowsAdminCenter.exe | Format-List Name,Length,@{n="Version";e={$_.VersionInfo.ProductVersion}}
+Get-AuthenticodeSignature C:\Users\Public\WindowsAdminCenter.exe | Format-List Status,@{n="Firmante";e={$_.SignerCertificate.Subject}}
+
+
+Name    : WindowsAdminCenter.exe
+Length  : 404128248
+Version : 3.0.0.6                                           
+
+
+
+
+
+Status   : Valid
+Firmante : CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US
+
+
+

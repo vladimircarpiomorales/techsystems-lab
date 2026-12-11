@@ -1,0 +1,8 @@
+PS C:\> New-NetFirewallRule -DisplayName "Bloquear SMB TCP desde CLI (lab m11)" -Direction Inbound -Protocol TCP -LocalPort 445 -RemoteAddress 192.168.80.50 -Action Block | Format-Table DisplayName,Action,Enabled -AutoSize
+Get-SmbSession | Where-Object ClientComputerName -eq 192.168.80.50 | Close-SmbSession -Force
+
+DisplayName                          Action Enabled
+-----------                          ------ -------
+Bloquear SMB TCP desde CLI (lab m11)  Block    True
+
+

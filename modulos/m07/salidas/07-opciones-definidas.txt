@@ -1,0 +1,17 @@
+PS C:\> Get-DhcpServerv4OptionDefinition | Where-Object OptionId -in 3,6,15,42,44,46,51,66,67,81,119,121,252 | Format-Table OptionId,Name,Type,MultiValued -AutoSize
+
+OptionId Name                    Type        MultiValued
+-------- ----                    ----        -----------
+     121 Classless Static Routes BinaryData        False
+       3 Router                  IPv4Address        True
+       6 DNS Servers             IPv4Address        True
+      15 DNS Domain Name         String            False
+      42 NTP Servers             IPv4Address        True
+      44 WINS/NBNS Servers       IPv4Address        True
+      46 WINS/NBT Node Type      Byte              False
+      51 Lease                   DWord             False
+      66 Boot Server Host Name   String            False
+      67 Bootfile Name           String            False
+
+
+

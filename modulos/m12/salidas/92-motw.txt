@@ -1,0 +1,32 @@
+PS C:\> $f = "C:\Users\Public\Downloads\instalador.exe"; Copy-Item C:\Windows\System32\whoami.exe $f
+"[ZoneTransfer]`r`nZoneId=3`r`nHostUrl=https://descargas.ejemplo.com/instalador.exe" | Set-Content $f -Stream Zone.Identifier
+Get-Item $f -Stream * | Format-Table Stream,Length -AutoSize
+Get-Content $f -Stream Zone.Identifier
+"--- Unblock-File:"; Unblock-File $f; Get-Item $f -Stream * | Format-Table Stream,Length -AutoSize
+"--- Invoke-WebRequest NO marca lo que baja:"; Invoke-WebRequest http://srv1/index.html -OutFile C:\Users\Public\Downloads\web.html -UseBasicParsing; Get-Item C:\Users\Public\Downloads\web.html -Stream * | Format-Table Stream -AutoSize
+Remove-Item $f, C:\Users\Public\Downloads\web.html
+
+Stream          Length
+------          ------
+:$DATA           98304
+Zone.Identifier     80
+
+
+[ZoneTransfer]
+ZoneId=3
+HostUrl=https://descargas.ejemplo.com/instalador.exe
+--- Unblock-File:
+
+Stream Length
+------ ------
+:$DATA  98304
+
+
+--- Invoke-WebRequest NO marca lo que baja:
+
+Stream
+------
+:$DATA
+
+
+

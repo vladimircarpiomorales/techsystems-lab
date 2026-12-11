@@ -1,0 +1,21 @@
+PS C:\> ntdsutil "activate instance ntds" snapshot create quit quit
+ntdsutil snapshot "list all" quit quit
+C:\WINDOWS\system32\ntdsutil.exe: activate instance ntds
+Active instance set to "ntds".
+C:\WINDOWS\system32\ntdsutil.exe: snapshot
+snapshot: create
+Creating snapshot...
+Snapshot set {deaeb37a-effa-4e93-b71e-abaff3678c88} generated successfully.
+snapshot: quit
+C:\WINDOWS\system32\ntdsutil.exe: quit
+C:\WINDOWS\system32\ntdsutil.exe: snapshot
+snapshot: list all
+ 1: 2026/12/09:15:52 {eb25a832-d609-4952-a756-30f4cb564826}
+ 2:   C: {78be3c2c-9eb4-4dc0-99a0-36fc9e46e059} 
+
+ 3: 2026/12/09:15:55 {deaeb37a-effa-4e93-b71e-abaff3678c88}
+ 4:   C: {705d309c-47e9-4d3b-a357-935ef028972d} 
+
+snapshot: quit
+C:\WINDOWS\system32\ntdsutil.exe: quit
+

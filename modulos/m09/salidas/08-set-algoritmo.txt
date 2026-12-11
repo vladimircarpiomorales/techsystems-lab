@@ -1,0 +1,22 @@
+PS C:\> Set-VMSwitchTeam -Name SET -LoadBalancingAlgorithm Dynamic
+Get-VMSwitchTeam -Name SET | Format-List Name,TeamingMode,LoadBalancingAlgorithm
+"--- intentar LACP:"; Set-VMSwitchTeam -Name SET -TeamingMode Lacp
+
+
+Name                   : SET
+TeamingMode            : SwitchIndependent
+LoadBalancingAlgorithm : Dynamic
+
+
+
+--- intentar LACP:
+Set-VMSwitchTeam : Cannot bind parameter 'TeamingMode'. Cannot convert value "Lacp" to type 
+"Microsoft.HyperV.PowerShell.VMSwitchTeamingMode". Error: "Unable to match the identifier name Lacp to a valid 
+enumerator name. Specify one of the following enumerator names and try again:
+SwitchIndependent"
+At line:3 char:63
++ "--- intentar LACP:"; Set-VMSwitchTeam -Name SET -TeamingMode Lacp
++                                                               ~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Set-VMSwitchTeam], ParameterBindingException
+    + FullyQualifiedErrorId : CannotConvertArgumentNoMessage,Microsoft.HyperV.PowerShell.Commands.SetVMSwitchTeam
+ 

@@ -1,0 +1,29 @@
+PS C:\> Get-ChildItem C:\Hyper-V\Discos\WEB01* | Format-Table Name -AutoSize
+Get-VMSnapshot WEB01 | Remove-VMSnapshot
+while (Get-ChildItem C:\Hyper-V\Discos\WEB01_*.avhdx) { Start-Sleep 2 }   # el merge va en segundo plano
+"--- después de borrar los checkpoints:"
+Get-VMSnapshot WEB01
+Get-ChildItem C:\Hyper-V\Discos\WEB01* | Format-Table Name -AutoSize
+Get-VMHardDiskDrive WEB01 | Format-Table Path -AutoSize
+
+Name                                            
+----                                            
+WEB01.vhdx                                      
+WEB01_138888A9-AE10-4CE5-9A2F-7972EF1C1C1F.avhdx
+WEB01_339E1D49-77AD-4A2E-BD3C-005A1D138B45.avhdx
+WEB01_76462D26-F0FD-4F82-B2B1-12B28BEEE5CF.avhdx
+
+
+--- después de borrar los checkpoints:
+
+Name      
+----      
+WEB01.vhdx
+
+
+
+Path                        
+----                        
+C:\Hyper-V\Discos\WEB01.vhdx
+
+

@@ -1,0 +1,28 @@
+PS C:\> Install-WindowsFeature FS-DFS-Namespace,FS-DFS-Replication,RSAT-DFS-Mgmt-Con | Format-Table Success,RestartNeeded,ExitCode -AutoSize
+Get-WindowsFeature FS-DFS* | Format-Table Name,InstallState -AutoSize
+New-Item -ItemType Directory E:\DFSRoots\Empresa,E:\Compartido\Plantillas | Out-Null
+New-SmbShare -Name Empresa -Path E:\DFSRoots\Empresa -ReadAccess Everyone | Out-Null
+New-SmbShare -Name Plantillas -Path E:\Compartido\Plantillas -FullAccess "Authenticated Users" | Out-Null
+"Plantilla servida por $env:COMPUTERNAME" | Set-Content E:\Compartido\Plantillas\quien.txt
+"Carta de $env:COMPUTERNAME" | Set-Content E:\Compartido\Plantillas\carta-$env:COMPUTERNAME.txt
+Get-SmbShare Empresa,Plantillas | Format-Table Name,Path -AutoSize
+
+Success RestartNeeded ExitCode
+------- ------------- --------
+   True            No  Success
+
+
+
+Name               InstallState
+----               ------------
+FS-DFS-Namespace      Installed
+FS-DFS-Replication    Installed
+
+
+
+Name       Path                    
+----       ----                    
+Empresa    E:\DFSRoots\Empresa     
+Plantillas E:\Compartido\Plantillas
+
+

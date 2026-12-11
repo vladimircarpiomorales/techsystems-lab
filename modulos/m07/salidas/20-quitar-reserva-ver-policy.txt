@@ -1,0 +1,9 @@
+PS C:\> Remove-DhcpServerv4Reservation -ScopeId 192.168.80.0 -ClientId 52-54-00-5a-cb-80
+Get-DhcpServerv4Lease -ScopeId 192.168.80.0 | Format-Table IPAddress,ClientId,HostName,AddressState,LeaseExpiryTime -AutoSize
+
+IPAddress     ClientId          HostName                 AddressState LeaseExpiryTime    
+---------     --------          --------                 ------------ ---------------    
+192.168.80.50 52-54-00-5a-cb-80 CLI.techsystems.internal Active       08/12/2026 23:19:40
+
+
+

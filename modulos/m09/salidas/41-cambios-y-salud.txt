@@ -1,0 +1,20 @@
+PS C:\> Invoke-Command -VMName WEB01 -Credential $g { Set-Content C:\replicado.txt "escrito en SRV2 a las $(Get-Date -Format HH:mm:ss)" }
+Start-Sleep 90
+Measure-VMReplication -VMName WEB01 | Format-List Name,State,Health,LReplTime,PReplSize,AvgLatency,SuccessReplCount,ReplicaServerName
+Get-VMReplication WEB01 | Select-Object -ExpandProperty LastReplicationTime
+
+
+Name              : WEB01
+State             : Replicating
+Health            : Normal
+LReplTime         : 08/12/2026 19:56:35
+PReplSize         : 4096
+AvgLatency        : 00:00:25
+ReplicaServerName : SRV1.techsystems.internal
+
+
+
+
+martes, 8 de diciembre de 2026 19:56:35
+
+

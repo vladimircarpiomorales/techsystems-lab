@@ -1,0 +1,36 @@
+PS C:\> New-Item -ItemType Directory I:\iSCSI | Out-Null
+New-IscsiVirtualDisk -Path I:\iSCSI\Testigo.vhdx -SizeBytes 1GB | Out-Null
+New-IscsiVirtualDisk -Path I:\iSCSI\Archivos.vhdx -SizeBytes 10GB | Out-Null
+New-IscsiVirtualDisk -Path I:\iSCSI\VMs.vhdx -SizeBytes 20GB | Out-Null
+Get-IscsiVirtualDisk | Format-Table Path,@{n="GB";e={$_.Size/1GB}},DiskType,Status -AutoSize
+New-IscsiServerTarget -TargetName CLU1 -InitiatorIds "IQN:iqn.1991-05.com.microsoft:srv1.techsystems.internal","IQN:iqn.1991-05.com.microsoft:srv2.techsystems.internal" | Out-Null
+"Testigo","Archivos","VMs" | ForEach-Object { Add-IscsiVirtualDiskTargetMapping -TargetName CLU1 -Path "I:\iSCSI\$_.vhdx" }
+Get-IscsiServerTarget CLU1 | Format-List TargetName,TargetIqn,InitiatorIds,Status,LunMappings
+Get-NetFirewallRule -DisplayGroup "iSCSI Target group" | Format-Table DisplayName,Enabled,Direction -AutoSize
+
+Path                   GB DiskType       Status
+----                   -- --------       ------
+I:\iSCSI\VMs.vhdx      20  Dynamic NotConnected
+I:\iSCSI\Testigo.vhdx   1  Dynamic NotConnected
+I:\iSCSI\Archivos.vhdx 10  Dynamic NotConnected
+
+
+
+
+TargetName   : CLU1
+TargetIqn    : iqn.1991-05.com.microsoft:dc2-clu1-target
+InitiatorIds : {Iqn:iqn.1991-05.com.microsoft:srv1.techsystems.internal, 
+               Iqn:iqn.1991-05.com.microsoft:srv2.techsystems.internal}
+Status       : NotConnected
+LunMappings  : {TargetName:CLU1;VHD:"I:\iSCSI\Testigo.vhdx";LUN:0, TargetName:CLU1;VHD:"I:\iSCSI\Archivos.vhdx";LUN:1, 
+               TargetName:CLU1;VHD:"I:\iSCSI\VMs.vhdx";LUN:2}
+
+
+
+
+DisplayName                   Enabled Direction
+-----------                   ------- ---------
+iSCSI Target (TCP-In)            True   Inbound
+iSCSI Target Service (RPC-In)    True   Inbound
+
+

@@ -1,0 +1,12 @@
+PS C:\> Remove-NetFirewallRule -DisplayName "LAB m14 bloquear DC1"
+"--- /AdeP EMPUJA desde DC2; para TRAER hacia DC2 es /Ade:"; repadmin /syncall DC2 /Ade | Select -Last 1
+"--- rreplica ya en DC2:"; (Get-ADUser -LDAPFilter "(sAMAccountName=rreplica)" | Measure-Object).Count
+repadmin /showrepl DC2 | Select-String "Last attempt" | Select -First 4 | % { $_.Line.Trim() }
+--- /AdeP EMPUJA desde DC2; para TRAER hacia DC2 es /Ade:
+
+--- rreplica ya en DC2:
+1
+Last attempt @ 2026-12-09 18:09:00 was successful.
+Last attempt @ 2026-12-09 18:09:00 was successful.
+Last attempt @ 2026-12-09 18:09:00 was successful.
+Last attempt @ 2026-12-09 18:09:00 was successful.

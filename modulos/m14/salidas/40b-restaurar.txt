@@ -1,0 +1,16 @@
+PS C:\> wbadmin get versions | Select-String "Version identifier|Backup time"
+$v = (wbadmin get versions | Select-String "Version identifier: (.*)" | Select -Last 1).Matches.Groups[1].Value
+wbadmin start systemstaterecovery -version:$v -quiet | Select-String -NotMatch "^\s*$" | Select -Last 8
+
+Backup time: 09/12/2026 15:58 
+Version identifier: 12/09/2026-14:58
+Press [Y] to restart the computer now.
+[Y] Yes A computer restart is required to complete the system state recovery operation.
+Press [Y] to restart the computer now.
+[Y] Yes A computer restart is required to complete the system state recovery operation.
+Press [Y] to restart the computer now.
+[Y] Yes A computer restart is required to complete the system state recovery operation.
+Press [Y] to restart the computer now.
+[Y] Yes 
+
+

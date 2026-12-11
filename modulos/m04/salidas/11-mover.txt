@@ -1,0 +1,10 @@
+PS C:\> Move-ADObject (Get-ADUser aruiz).DistinguishedName -TargetPath "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Credential $c
+Set-ADUser aruiz -Office Madrid -Credential $c
+Get-ADUser aruiz -Properties Office | Format-List DistinguishedName,Office
+
+
+DistinguishedName : CN=Ana Ruiz,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+Office            : Madrid
+
+
+

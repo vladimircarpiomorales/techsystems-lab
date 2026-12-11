@@ -1,0 +1,21 @@
+PS C:\> Get-CimInstance Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | Format-List VirtualizationBasedSecurityStatus,@{n="Disponible";e={$_.AvailableSecurityProperties -join ","}},@{n="Configurado";e={$_.SecurityServicesConfigured -join ","}},@{n="EnMarcha";e={$_.SecurityServicesRunning -join ","}}
+$k = "HKLM:\SYSTEM\CurrentControlSet\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity"
+New-Item $k -Force | Out-Null; Set-ItemProperty $k -Name Enabled -Value 1 -Type DWord
+Get-ItemProperty $k | Format-List Enabled
+Restart-Computer -Force
+
+
+VirtualizationBasedSecurityStatus : 2
+Disponible                        : 1,2,4,5
+Configurado                       : 0
+EnMarcha                          : 1
+
+
+
+
+
+Enabled : 1
+
+
+
+

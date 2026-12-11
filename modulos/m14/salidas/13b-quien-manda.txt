@@ -1,0 +1,36 @@
+PS C:\> "--- SRV2 (mismo baseline; en SRV1 OSConfig sigue con «system is busy» desde m12)"; Limit-EventLog -LogName Application -MaximumSize 64MB; "Limit-EventLog 64MB -> " + (Get-WinEvent -ListLog Application).MaximumSizeInBytes/1MB + " MB"
+"--- la directiva:"; Get-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application | Format-List MaxSize,Retention
+"--- quién la pone (no hay GPO de dominio que lo toque; es la baseline de OSConfig):"
+Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer | ? Name -like "EventLogMaxSize*" | Format-Table Name,Value -AutoSize
+Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer -Setting EventLogMaxSizeApplication -Value 65536
+Start-Sleep 5
+"--- después de cambiarlo en OSConfig:"; Get-WinEvent -ListLog Application | Format-Table LogName,@{n="MaxMB";e={$_.MaximumSizeInBytes/1MB}} -AutoSize
+(Get-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\EventLog\Application).MaxSize
+--- SRV2 (mismo baseline; en SRV1 OSConfig sigue con «system is busy» desde m12)
+Limit-EventLog 64MB -> 32 MB
+--- la directiva:
+
+
+MaxSize   : 32768
+Retention : 0
+
+
+
+--- quién la pone (no hay GPO de dominio que lo toque; es la baseline de OSConfig):
+
+Name                        Value
+----                        -----
+EventLogMaxSizeApplication  32768
+EventLogMaxSizeSecurity    196608
+EventLogMaxSizeSystem       32768
+
+
+Processed 1 out of 1 settings.
+--- después de cambiarlo en OSConfig:
+
+LogName     MaxMB
+-------     -----
+Application    32
+
+
+65536

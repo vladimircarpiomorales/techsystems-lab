@@ -1,0 +1,61 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+$v = Invoke-LapsPolicyProcessing -Verbose 4>&1; $v | Select-Object -Last 3
+Get-WinEvent -LogName Microsoft-Windows-LAPS/Operational -MaxEvents 30 | Where-Object Id -in 10018,10020,10021,10022,10029,10051,10052 | Select-Object -First 4 | Format-Table TimeCreated,Id,Message -AutoSize -Wrap
+
+TimeCreated            Id Message                                                                                      
+-----------            -- -------                                                                                      
+09/12/2026 11:06:59 10021 The current LAPS policy is configured as follows:                                            
+                                                                                                                       
+                           Policy source: GPO                                                                          
+                           Backup directory: Active Directory                                                          
+                           Local administrator account name:                                                           
+                           Password age in days: 30                                                                    
+                           Password complexity: 4                                                                      
+                           Password length: 20                                                                         
+                           Password expiration protection enabled: 1                                                   
+                           Password encryption enabled: 1                                                              
+                           Password encryption target principal:                                                       
+                           Password encrypted history size: 3                                                          
+                           Backup DSRM password on domain controllers: 0                                               
+                           Post authentication grace period (hours): 24                                                
+                           Post authentication actions: 0x3                                                            
+                           Automatic account management enabled: 0                                                     
+                           Automatic account management: Target: CustomAdminAccount                                    
+                           Automatic account management: Name or name prefix: NULL                                     
+                           Automatic account management: Account enabled: 0                                            
+                           Automatic account management: Randomize name: 0                                             
+                                                                                                                       
+                           See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.                   
+09/12/2026 11:06:59 10020 LAPS successfully updated the local admin account with the new password.                     
+                                                                                                                       
+                           Account name: Administrator                                                                 
+                           Account RID: 0x1F4                                                                          
+                                                                                                                       
+                           See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.                   
+09/12/2026 11:06:59 10018 LAPS successfully updated Active Directory with the new password.                            
+                                                                                                                       
+                           See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.                   
+09/12/2026 11:06:58 10021 The current LAPS policy is configured as follows:                                            
+                                                                                                                       
+                           Policy source: GPO                                                                          
+                           Backup directory: Active Directory                                                          
+                           Local administrator account name:                                                           
+                           Password age in days: 30                                                                    
+                           Password complexity: 4                                                                      
+                           Password length: 20                                                                         
+                           Password expiration protection enabled: 1                                                   
+                           Password encryption enabled: 1                                                              
+                           Password encryption target principal:                                                       
+                           Password encrypted history size: 3                                                          
+                           Backup DSRM password on domain controllers: 0                                               
+                           Post authentication grace period (hours): 24                                                
+                           Post authentication actions: 0x3                                                            
+                           Automatic account management enabled: 0                                                     
+                           Automatic account management: Target: CustomAdminAccount                                    
+                           Automatic account management: Name or name prefix: NULL                                     
+                           Automatic account management: Account enabled: 0                                            
+                           Automatic account management: Randomize name: 0                                             
+                                                                                                                       
+                           See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.                   
+
+

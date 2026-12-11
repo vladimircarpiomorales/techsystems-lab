@@ -1,0 +1,21 @@
+lab@host:~$ PS=~/Proyectos/az802-lab/ps.sh
+$PS az802-srv1 "Set-Content E:\Compartido\Plantillas\factura.txt \"Versión de SRV1\"" &
+$PS az802-srv2 "Set-Content E:\Compartido\Plantillas\factura.txt \"Versión de SRV2\"" & wait; sleep 40
+for s in srv1 srv2; do echo "--- $s:"; $PS az802-$s "Get-Content E:\Compartido\Plantillas\factura.txt; Get-DfsrPreservedFiles -Path E:\Compartido\Plantillas\DfsrPrivate\ConflictAndDeletedManifest.xml -ErrorAction SilentlyContinue | Format-Table PreservedName,PreservedReason,OriginalPath -AutoSize"; done
+--- srv1:
+Versión de SRV1
+
+PreservedName                                          PreservedReason OriginalPath
+-------------                                          --------------- ------------
+factura-{D05776FE-043E-4DD9-B657-D9690EC49608}-v14.txt  UpdateConflict             
+
+
+--- srv2:
+Versión de SRV1
+
+PreservedName                                          PreservedReason OriginalPath
+-------------                                          --------------- ------------
+quien-{D05776FE-043E-4DD9-B657-D9690EC49608}-v11.txt    UpdateConflict             
+factura-{D05776FE-043E-4DD9-B657-D9690EC49608}-v14.txt  UpdateConflict             
+
+

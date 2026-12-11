@@ -1,0 +1,10 @@
+PS C:\> $r = [adsi]"LDAP://DC1/RootDSE"; $r.Put("runProtectAdminGroupsTask",1); $r.SetInfo(); Start-Sleep 15
+Get-ADUser adm-portega -Properties adminCount,nTSecurityDescriptor | Format-List adminCount,@{n="HerenciaCortada";e={$_.nTSecurityDescriptor.AreAccessRulesProtected}}
+
+
+adminCount      : 1
+HerenciaCortada : True
+
+
+
+

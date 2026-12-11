@@ -1,0 +1,10 @@
+PS C:\> New-GPLink -Name "TS-Usuarios-Escritorio" -Target "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Order 1 | Out-Null
+(Get-GPInheritance "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").GpoLinks | Format-Table DisplayName,Order -AutoSize
+
+DisplayName              Order
+-----------              -----
+TS-Usuarios-Escritorio       1
+TS-Usuarios-Contabilidad     2
+
+
+

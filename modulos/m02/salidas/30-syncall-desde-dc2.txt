@@ -1,0 +1,70 @@
+PS C:\> repadmin /syncall DC2 /AdeP
+
+Syncing all NC's held on DC2.
+Syncing partition: DC=ForestDnsZones,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication is in progress:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication completed successfully:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll terminated with no errors.
+Syncing partition: DC=DomainDnsZones,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication is in progress:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication completed successfully:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll terminated with no errors.
+Syncing partition: CN=Schema,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication is in progress:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication completed successfully:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll terminated with no errors.
+Syncing partition: CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication is in progress:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication completed successfully:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll terminated with no errors.
+Syncing partition: DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication is in progress:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: The following replication completed successfully:
+    From: CN=NTDS 
+Settings,CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+    To  : CN=NTDS 
+Settings,CN=DC1,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+CALLBACK MESSAGE: SyncAll Finished.
+SyncAll terminated with no errors.
+
+

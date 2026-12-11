@@ -1,0 +1,33 @@
+PS C:\> Add-DnsServerSecondaryZone -Name techsystems.internal -ZoneFile techsystems.internal.dns -MasterServers 192.168.80.10
+Start-Sleep 20
+Get-DnsServerZone techsystems.internal | Format-List ZoneName,ZoneType,IsPaused,IsShutdown,MasterServers,LastZoneTransferAttempt,LastSuccessfulZoneTransfer,LastZoneTransferResult
+Get-WinEvent -FilterHashtable @{LogName="DNS Server";StartTime=(Get-Date).AddMinutes(-2)} -MaxEvents 3 | Format-List TimeCreated,Id,Message
+
+
+ZoneName                   : techsystems.internal
+ZoneType                   : Secondary
+IsPaused                   : False
+IsShutdown                 : True
+MasterServers              : 192.168.80.10
+LastZoneTransferAttempt    : 08/12/2026 13:25:37
+LastSuccessfulZoneTransfer : 01/01/1970 1:00:00
+LastZoneTransferResult     : 9005
+
+
+
+
+
+TimeCreated : 08/12/2026 13:25:37
+Id          : 6525
+Message     : A zone transfer request for the secondary zone techsystems.internal was refused by the master DNS server at 192.168.80.10. Check the zone at the master server 192.168.80.10 to verify 
+              that zone transfer is enabled to this server.  To do so, use the DNS console, and select master server 192.168.80.10 as the applicable server, then in secondary zone 
+              techsystems.internal Properties, view the settings on the Zone Transfers tab.  Based on the settings you choose, make any configuration adjustments there (or possibly in the Name 
+              Servers tab) so that a zone transfer can be made to this server.
+
+TimeCreated : 08/12/2026 13:25:37
+Id          : 6522
+Message     : A more recent version, version 91 of zone techsystems.internal was found at the DNS server at 192.168.80.10. Zone transfer is in progress.
+
+
+
+

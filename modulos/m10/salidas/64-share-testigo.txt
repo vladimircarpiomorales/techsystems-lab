@@ -1,0 +1,11 @@
+PS C:\> New-Item -ItemType Directory C:\Testigo-CLU1 | Out-Null
+New-SmbShare -Name Testigo-CLU1 -Path C:\Testigo-CLU1 -FullAccess "TECHSYSTEMS\CLU1`$","TECHSYSTEMS\Domain Admins" | Format-Table Name,Path -AutoSize
+icacls C:\Testigo-CLU1 /grant "TECHSYSTEMS\CLU1`$:(OI)(CI)F" | Select-Object -First 1
+
+Name         Path           
+----         ----           
+Testigo-CLU1 C:\Testigo-CLU1
+
+
+processed file: C:\Testigo-CLU1
+

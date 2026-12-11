@@ -1,0 +1,13 @@
+PS C:\> Get-Service NTDS,DNS,Netlogon,KDC,DFSR,W32Time,ADWS | Format-Table Name,DisplayName,Status,StartType -AutoSize
+
+Name     DisplayName                       Status StartType
+----     -----------                       ------ ---------
+ADWS     Active Directory Web Services    Running Automatic
+DFSR     DFS Replication                  Running Automatic
+DNS      DNS Server                       Running Automatic
+KDC      Kerberos Key Distribution Center Running Automatic
+Netlogon Netlogon                         Running Automatic
+NTDS     Active Directory Domain Services Running Automatic
+W32Time  Windows Time                     Running Automatic
+
+

@@ -1,0 +1,22 @@
+PS C:\> Get-PhysicalDisk | Where-Object SerialNumber -like "SRV1-*" | Sort-Object SerialNumber | Format-Table SerialNumber,CanPool,CannotPoolReason -AutoSize
+Get-Disk | Where-Object SerialNumber -like "SRV1-D*" | ForEach-Object { $_ | Clear-Disk -RemoveData -RemoveOEM -Confirm:$false }
+"--- tras Clear-Disk:"; Get-PhysicalDisk | Where-Object SerialNumber -like "SRV1-*" | Sort-Object SerialNumber | Format-Table SerialNumber,CanPool,CannotPoolReason,@{n="GB";e={$_.Size/1GB}} -AutoSize
+
+SerialNumber CanPool CannotPoolReason
+------------ ------- ----------------
+SRV1-D1         True                 
+SRV1-D2         True                 
+SRV1-D3         True                 
+SRV1-D4         True                 
+
+
+--- tras Clear-Disk:
+
+SerialNumber CanPool CannotPoolReason GB
+------------ ------- ---------------- --
+SRV1-D1         True                  16
+SRV1-D2         True                  16
+SRV1-D3         True                  16
+SRV1-D4         True                  16
+
+

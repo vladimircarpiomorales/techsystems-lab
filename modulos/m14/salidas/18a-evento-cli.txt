@@ -1,0 +1,4 @@
+PS C:\> eventcreate /ID 777 /L APPLICATION /T WARNING /SO TSLab /D "Prueba de reenvio desde CLI"
+
+SUCCESS: An event of type 'WARNING' was created in the 'APPLICATION' log with 'TSLab' as the source.
+

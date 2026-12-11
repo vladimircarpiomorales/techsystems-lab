@@ -1,0 +1,18 @@
+PS C:\> $o = "E:\Compartido\Contabilidad\balance.txt"
+Copy-Item $o E:\Compartido\Departamentos\Soporte\copia.txt
+New-Item E:\Compartido\Contabilidad\movido.txt -Value "x" | Out-Null; Move-Item E:\Compartido\Contabilidad\movido.txt E:\Compartido\Departamentos\Soporte\movido.txt
+"--- copiado (hereda de Soporte):"; icacls E:\Compartido\Departamentos\Soporte\copia.txt
+"--- movido en el mismo volumen (se lleva sus permisos):"; icacls E:\Compartido\Departamentos\Soporte\movido.txt
+--- copiado (hereda de Soporte):
+E:\Compartido\Departamentos\Soporte\copia.txt NT AUTHORITY\SYSTEM:(I)(M)
+                                              BUILTIN\Administrators:(I)(M)
+                                              TECHSYSTEMS\GG-Soporte:(I)(M)
+
+Successfully processed 1 files; Failed processing 0 files
+--- movido en el mismo volumen (se lleva sus permisos):
+E:\Compartido\Departamentos\Soporte\movido.txt NT AUTHORITY\SYSTEM:(I)(F)
+                                               BUILTIN\Administrators:(I)(F)
+                                               TECHSYSTEMS\DL-Contabilidad-RW:(I)(M)
+                                               TECHSYSTEMS\DL-Contabilidad-RO:(I)(RX)
+
+Successfully processed 1 files; Failed processing 0 files

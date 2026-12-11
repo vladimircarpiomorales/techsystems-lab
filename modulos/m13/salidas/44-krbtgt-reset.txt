@@ -1,0 +1,22 @@
+PS C:\> $k = Get-ADUser krbtgt -Properties PasswordLastSet,msDS-KeyVersionNumber
+"Antes:   PasswordLastSet {0}  kvno {1}" -f $k.PasswordLastSet, $k."msDS-KeyVersionNumber"
+$c = -join ((33..126) | Get-Random -Count 32 | ForEach-Object { [char]$_ })
+Set-ADAccountPassword krbtgt -Reset -NewPassword (ConvertTo-SecureString $c -AsPlainText -Force)
+$k = Get-ADUser krbtgt -Properties PasswordLastSet,msDS-KeyVersionNumber
+"Después: PasswordLastSet {0}  kvno {1}" -f $k.PasswordLastSet, $k."msDS-KeyVersionNumber"
+repadmin /syncall DC1 /AdeP | Select-Object -Last 1
+"En DC2: kvno " + (Get-ADUser krbtgt -Server DC2 -Properties msDS-KeyVersionNumber)."msDS-KeyVersionNumber"
+"--- krbtgt del RODC (otra cuenta, otra clave):"; Get-ADUser -Filter "SamAccountName -like krbtgt_*" -Properties msDS-KeyVersionNumber,msDS-KrbTgtLinkBl | Format-List SamAccountName,msDS-KeyVersionNumber,msDS-KrbTgtLinkBl
+Antes:   PasswordLastSet 08/12/2026 8:49:50  kvno 2
+Después: PasswordLastSet 09/12/2026 13:45:15  kvno 3
+
+En DC2: kvno 3
+--- krbtgt del RODC (otra cuenta, otra clave):
+Get-ADUser : Error parsing query: 'SamAccountName -like krbtgt_*' Error Message: 'syntax error' at position: '22'.
+At line:9 char:51
++ ... a clave):"; Get-ADUser -Filter "SamAccountName -like krbtgt_*" -Prope ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ParserError: (:) [Get-ADUser], ADFilterParsingException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:Microsoft.ActiveDirectory.Management.ADFilter    ParsingException,Microsoft.ActiveDirectory.Management.Commands.GetADUser
+ 
+

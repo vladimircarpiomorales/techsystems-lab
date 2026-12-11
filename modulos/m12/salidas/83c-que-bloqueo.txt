@@ -1,0 +1,8 @@
+PS C:\> Invoke-Command -ComputerName SRV1 { Get-WinEvent -LogName Microsoft-Windows-CodeIntegrity/Operational -MaxEvents 200 | Where-Object { $_.Id -eq 3077 -and $_.Message -notlike "*hola.exe*" } | ForEach-Object { if ($_.Message -match "process \((.+?)\) attempted to load (.+?) that") { "{0} -> {1}" -f (Split-Path $Matches[1] -Leaf),$Matches[2] } } | Group-Object | Format-Table Count,Name -AutoSize -Wrap }
+
+Count Name                                                                                
+----- ----                                                                                
+    2 qemu-ga.exe -> \Device\HarddiskVolume3\Program Files\Qemu-ga\gspawn-win64-helper.exe
+
+
+

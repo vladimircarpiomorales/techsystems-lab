@@ -1,0 +1,15 @@
+PS C:\> foreach ($l in "ProtectedUserFailures-DomainController","ProtectedUserSuccesses-DomainController","AuthenticationPolicyFailures-DomainController") {
+  wevtutil sl "Microsoft-Windows-Authentication/$l" /e:true; Get-WinEvent -ListLog "Microsoft-Windows-Authentication/$l" | Format-Table LogName,IsEnabled -AutoSize -HideTableHeaders }
+
+Microsoft-Windows-Authentication/ProtectedUserFailures-DomainController      True
+
+
+
+Microsoft-Windows-Authentication/ProtectedUserSuccesses-DomainController      True
+
+
+
+Microsoft-Windows-Authentication/AuthenticationPolicyFailures-DomainController      True
+
+
+

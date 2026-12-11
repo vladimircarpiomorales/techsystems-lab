@@ -1,0 +1,11 @@
+PS C:\> "OU=Servidores,OU=TechSystems","OU=Equipos,OU=Madrid,OU=TechSystems" | ForEach-Object { Remove-GPLink -Name "TS-Aislamiento-Dominio" -Target "$_,DC=techsystems,DC=internal" | Out-Null }
+Get-GPO "TS-Aislamiento-Dominio" | Format-List DisplayName,GpoStatus; "Enlaces quitados (la GPO se queda para consultarla)"
+
+
+DisplayName : TS-Aislamiento-Dominio
+GpoStatus   : AllSettingsEnabled
+
+
+
+Enlaces quitados (la GPO se queda para consultarla)
+

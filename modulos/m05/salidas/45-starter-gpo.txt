@@ -1,0 +1,19 @@
+PS C:\> New-GPStarterGPO -Name "TS-Plantilla-Usuarios" -Comment "Punto de partida para las GPO de usuario" | Format-List DisplayName,Id,StarterGpoType
+Get-ChildItem C:\Windows\SYSVOL\sysvol\techsystems.internal -Directory | Format-Table Name -AutoSize
+
+
+DisplayName    : TS-Plantilla-Usuarios
+Id             : 275336fa-e7e4-42f1-99cd-00480db2ba49
+StarterGpoType : Custom
+
+
+
+
+Name       
+----       
+Policies   
+scripts    
+StarterGpos
+
+
+

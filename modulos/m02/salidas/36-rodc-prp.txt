@@ -1,0 +1,17 @@
+PS C:\> Get-ADDomainControllerPasswordReplicationPolicy -Identity RODC1 -Allowed | ft Name; Get-ADDomainControllerPasswordReplicationPolicy -Identity RODC1 -Denied | ft Name
+
+Name                                   
+----                                   
+Allowed RODC Password Replication Group
+
+
+
+Name                                  
+----                                  
+Denied RODC Password Replication Group
+Account Operators                     
+Server Operators                      
+Backup Operators                      
+Administrators                        
+
+

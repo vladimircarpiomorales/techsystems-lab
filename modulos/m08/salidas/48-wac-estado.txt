@@ -1,0 +1,47 @@
+PS C:\> Get-Service WindowsAdminCenter* | Format-Table Name,Status,StartType -AutoSize
+Get-NetTCPConnection -LocalPort 443 -State Listen | Format-Table LocalAddress,LocalPort,State,@{n="Proceso";e={(Get-Process -Id $_.OwningProcess).Name}} -AutoSize
+Get-NetFirewallRule | Where-Object DisplayName -like "Wac*" | Format-Table DisplayName,Enabled,Profile,Direction -AutoSize
+Get-ChildItem Cert:\LocalMachine\My | Format-Table Subject,Issuer,NotAfter -AutoSize
+Import-Module "$env:ProgramFiles\WindowsAdminCenter\PowerShellModules\Microsoft.WindowsAdminCenter.Configuration" -ErrorAction SilentlyContinue
+Get-Command -Module Microsoft.WindowsAdminCenter.Configuration | Measure-Object | Format-List Count
+Get-WACHttpsPorts -ErrorAction SilentlyContinue
+
+Name                                 Status StartType
+----                                 ------ ---------
+WindowsAdminCenter                  Running Automatic
+WindowsAdminCenterAccountManagement Running    Manual
+
+
+
+LocalAddress LocalPort  State Proceso           
+------------ ---------  ----- -------           
+::                 443 Listen WindowsAdminCenter
+
+
+
+DisplayName             Enabled                 Profile Direction
+-----------             -------                 ------- ---------
+WacInboundOpenException    True Domain, Private, Public   Inbound
+
+
+
+Subject                         Issuer                          NotAfter           
+-------                         ------                          --------           
+CN=srv1.techsystems.internal    CN=srv1.techsystems.internal    08/12/2027 17:26:13
+CN=WindowsAdminCenterSelfSigned CN=WindowsAdminCenterSelfSigned 06/02/2027 17:31:35
+
+
+
+
+Count : 111
+
+
+
+
+Name                  Value
+----                  -----
+ServicePortRangeStart 6601 
+ServicePortRangeEnd   6610 
+WacPort               443  
+
+

@@ -1,0 +1,29 @@
+PS C:\> Invoke-DnsServerZoneSign -ZoneName tienda.internal -SignWithDefault -Force
+Get-DnsServerZone tienda.internal | Format-List ZoneName,IsSigned,IsDsIntegrated
+Get-DnsServerDnsSecZoneSetting -ZoneName tienda.internal | Format-List ZoneName,KeyMasterServer,IsKeyMasterServer,DenialOfExistence,NSec3HashAlgorithm,NSec3Iterations,NSec3OptOut,DistributeTrustAnchor,EnableRfc5011KeyRollover,DSRecordGenerationAlgorithm,DnsKeyRecordSetTtl,SignatureInceptionOffset
+
+
+ZoneName       : tienda.internal
+IsSigned       : True
+IsDsIntegrated : True
+
+
+
+
+
+ZoneName                    : tienda.internal
+KeyMasterServer             : DC1.techsystems.internal
+IsKeyMasterServer           : True
+DenialOfExistence           : NSec3
+NSec3HashAlgorithm          : RsaSha1
+NSec3Iterations             : 50
+NSec3OptOut                 : False
+DistributeTrustAnchor       : {None}
+EnableRfc5011KeyRollover    : True
+DSRecordGenerationAlgorithm : {Sha1, Sha256}
+DnsKeyRecordSetTtl          : 01:00:00
+SignatureInceptionOffset    : 01:00:00
+
+
+
+

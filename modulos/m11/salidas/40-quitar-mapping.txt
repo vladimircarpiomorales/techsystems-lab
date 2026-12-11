@@ -1,0 +1,9 @@
+PS C:\> Remove-SmbMapping -RemotePath \\srv1.techsystems.internal\Departamentos -Force; Get-SmbMapping
+Remove-SmbMapping : No MSFT_SmbMapping objects found with property 'RemotePath' equal to '\\srv1.techsystems.internal\Departamentos'.  Verify the value of the property and retry.
+At line:1 char:94
++ ... tinue'; & { Remove-SmbMapping -RemotePath \\srv1.techsystems.internal ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (\\srv1.techsyst...l\Departamentos:String) [Remove-SmbMapping], CimJobEx    ception
+    + FullyQualifiedErrorId : CmdletizationQuery_NotFound_RemotePath,Remove-SmbMapping
+ 
+

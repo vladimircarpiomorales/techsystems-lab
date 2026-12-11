@@ -1,0 +1,1 @@
+PS C:\> Move-ADDirectoryServerOperationMasterRole -Identity DC2 -OperationMasterRole PDCEmulator,RIDMaster -Credential $c -Confirm:$false

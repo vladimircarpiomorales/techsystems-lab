@@ -1,0 +1,27 @@
+PS C:\> $b = Get-ChildItem C:\GPOBackup -Directory | ForEach-Object { [xml]$i = Get-Content "$($_.FullName)\bkupInfo.xml"; [pscustomobject]@{Nombre=$i.BackupInst.GPODisplayName."#cdata-section"; Id=$_.Name} } | Where-Object Nombre -eq "TS-Equipos-Firewall"
+Remove-GPO -Name "TS-Equipos-Firewall"
+Get-GPO -Name "TS-Equipos-Firewall" -ErrorAction SilentlyContinue | Measure-Object | Select-Object Count
+Restore-GPO -BackupId $b.Id.Trim("{}") -Path C:\GPOBackup | Format-List DisplayName,Id,GpoStatus
+(Get-GPInheritance "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").GpoLinks | Format-Table DisplayName,Order -AutoSize
+
+Count PSComputerName RunspaceId                          
+----- -------------- ----------                          
+    0 DC1            3942f3cc-9bf6-41b1-adc2-56c15e9807e3
+
+
+
+
+DisplayName : TS-Equipos-Firewall
+Id          : b950cb8b-7b64-4062-830f-63778389d179
+GpoStatus   : AllSettingsEnabled
+
+
+
+
+DisplayName         Order
+-----------         -----
+TS-Equipos-Base         1
+TS-Equipos-Loopback     2
+
+
+

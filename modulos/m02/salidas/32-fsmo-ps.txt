@@ -1,0 +1,16 @@
+PS C:\> Get-ADDomain | Format-List PDCEmulator,RIDMaster,InfrastructureMaster; Get-ADForest | Format-List SchemaMaster,DomainNamingMaster
+
+
+PDCEmulator          : DC2.techsystems.internal
+RIDMaster            : DC2.techsystems.internal
+InfrastructureMaster : DC1.techsystems.internal
+
+
+
+
+
+SchemaMaster       : DC1.techsystems.internal
+DomainNamingMaster : DC1.techsystems.internal
+
+
+

@@ -1,0 +1,20 @@
+PS C:\> "--- SRV1 -> DC1 (no está en la lista de DC1):"
+Invoke-Command -ComputerName SRV1 { Get-ChildItem \\DC1\SYSVOL }
+"--- quitar la delegación:"
+Set-ADComputer DC2 -PrincipalsAllowedToDelegateToAccount $null
+Get-ADComputer DC2 -Properties PrincipalsAllowedToDelegateToAccount | Format-List Name,PrincipalsAllowedToDelegateToAccount
+--- SRV1 -> DC1 (no está en la lista de DC1):
+Cannot find path '\\DC1\SYSVOL' because it does not exist.
+    + CategoryInfo          : ObjectNotFound: (\\DC1\SYSVOL:String) [Get-ChildItem], ItemNotFound    Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+    + PSComputerName        : SRV1
+ 
+--- quitar la delegación:
+
+
+Name                                 : DC2
+PrincipalsAllowedToDelegateToAccount : {}
+
+
+
+

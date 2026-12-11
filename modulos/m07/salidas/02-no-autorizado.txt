@@ -1,0 +1,10 @@
+PS C:\> Get-DhcpServerInDC
+Get-WinEvent -LogName "Microsoft-Windows-Dhcp-Server/Operational" -MaxEvents 5 2>&1 | Format-Table TimeCreated,Id,Message -Wrap
+Get-WinEvent : No events were found that match the specified selection criteria.
+At line:2 char:1
++ Get-WinEvent -LogName "Microsoft-Windows-Dhcp-Server/Operational" -Ma ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (:) [Get-WinEvent], Exception
+    + FullyQualifiedErrorId : NoMatchingEventsFound,Microsoft.PowerShell.Commands.GetWinEventCommand
+ 
+

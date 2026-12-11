@@ -1,0 +1,9 @@
+PS C:\> gpupdate /target:computer /force
+Get-WinEvent -LogName Microsoft-Windows-GroupPolicy/Operational -MaxEvents 30 | Where-Object Id -eq 1065 | Select-Object -First 1 | Format-List TimeCreated,Id,LevelDisplayName,Message
+Updating policy...
+
+Computer policy could not be updated successfully. The following errors were encountered:
+
+The processing of Group Policy failed. Windows could not evaluate the Windows Management Instrumentation (WMI) filter for the Group Policy object cn={3C66B5E7-0757-4E58-9F22-86C3F0C69550},cn=policies,cn=system,DC=techsystems,DC=internal. This could be caused by RSOP being disabled  or Windows Management Instrumentation (WMI) service being disabled, stopped, or other WMI errors. Make sure the WMI service is started and the startup type is set to automatic. New Group Policy objects or settings will not process until this event has been resolved.
+
+To diagnose the failure, review the event log or run GPRESULT /H GPReport.html from the command line to access information about Group Policy results.

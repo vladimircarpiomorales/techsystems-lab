@@ -1,0 +1,8 @@
+PS C:\> Get-ADDomain | Format-List ComputersContainer,UsersContainer
+
+
+ComputersContainer : CN=Computers,DC=techsystems,DC=internal
+UsersContainer     : CN=Users,DC=techsystems,DC=internal
+
+
+

@@ -1,0 +1,13 @@
+PS C:\> Get-LapsADPassword -Identity CLI -AsPlainText | Format-List ComputerName,Account,Password,Source,DecryptionStatus,AuthorizedDecryptor
+
+
+ComputerName        : CLI
+Account             : 
+Password            : 
+Source              : EncryptedPassword
+DecryptionStatus    : Unauthorized
+AuthorizedDecryptor : TECHSYSTEMS\Domain Admins
+
+
+
+

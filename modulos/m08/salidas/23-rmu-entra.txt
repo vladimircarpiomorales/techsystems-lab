@@ -1,0 +1,17 @@
+PS C:\> Invoke-Command -ComputerName SRV2 -Credential $h { whoami; whoami /groups | Select-String "Remote Management|Administrators" | ForEach-Object Line; Get-Service Spooler | Format-Table Name,Status -AutoSize }
+Invoke-Command -ComputerName SRV2 -Credential $h { Restart-Service Spooler }
+techsystems\portega
+BUILTIN\Remote Management Users            Alias            S-1-5-32-580                                  Mandatory group, Enabled by default, Enabled group
+
+Name     Status
+----     ------
+Spooler Running
+
+
+Service 'Print Spooler (Spooler)' cannot be stopped due to the following error: Cannot open Spooler service on 
+computer '.'.
+    + CategoryInfo          : CloseError: (System.ServiceProcess.ServiceController:ServiceController) [Restart-Service 
+   ], ServiceCommandException
+    + FullyQualifiedErrorId : CouldNotStopService,Microsoft.PowerShell.Commands.RestartServiceCommand
+    + PSComputerName        : SRV2
+ 

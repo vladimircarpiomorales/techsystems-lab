@@ -1,0 +1,31 @@
+PS C:\> Set-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas -TargetPath \\SRV2.techsystems.internal\Plantillas -ReferralPriorityClass SiteCostNormal | Out-Null
+Set-DfsnRoot -Path \\techsystems.internal\Empresa -EnableAccessBasedEnumeration $true | Out-Null
+Grant-DfsnAccess -Path \\techsystems.internal\Empresa\Contabilidad -AccountName TECHSYSTEMS\DL-Contabilidad-RW | Out-Null
+Grant-DfsnAccess -Path \\techsystems.internal\Empresa\Contabilidad -AccountName TECHSYSTEMS\DL-Contabilidad-RO | Out-Null
+Get-DfsnRoot -Path \\techsystems.internal\Empresa | Format-List Path,Flags
+Get-DfsnAccess -Path \\techsystems.internal\Empresa\Contabilidad | Format-Table Path,AccountName,AccessRight -AutoSize
+"--- en el disco:"; icacls E:\DFSRoots\Empresa\Contabilidad
+
+
+Path  : \\techsystems.internal\Empresa
+Flags : AccessBased Enumeration
+
+
+
+
+Path                                        AccountName                    AccessRight
+----                                        -----------                    -----------
+\\techsystems.internal\Empresa\Contabilidad TECHSYSTEMS\DL-Contabilidad-RO            
+\\techsystems.internal\Empresa\Contabilidad TECHSYSTEMS\DL-Contabilidad-RW            
+
+
+--- en el disco:
+Successfully processed 0 files; Failed processing 1 files
+icacls : E:\DFSRoots\Empresa\Contabilidad: Access is denied.
+At line:7 char:21
++ "--- en el disco:"; icacls E:\DFSRoots\Empresa\Contabilidad } *>&1 |  ...
++                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (E:\DFSRoots\Emp...cess is denied.:String) [], Remote    Exception
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+

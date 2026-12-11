@@ -1,0 +1,22 @@
+PS C:\> Set-DnsServerForwarder -IPAddress 1.1.1.1,9.9.9.9 -UseRootHint $true -Timeout 3 -PassThru | Format-List IPAddress,UseRootHint,Timeout
+Clear-DnsServerCache -Force
+Resolve-DnsName www.debian.org -Server 127.0.0.1 -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+
+
+IPAddress   : {1.1.1.1, 9.9.9.9}
+UseRootHint : True
+Timeout     : 3
+
+
+
+
+Name           Type IPAddress                       
+----           ---- ---------                       
+www.debian.org AAAA 2001:67c:2564:a119::77          
+www.debian.org AAAA 2603:400a:ffff:bb8::801f:3e     
+www.debian.org AAAA 2605:bc80:3010:b00:0:deb:166:200
+www.debian.org    A 128.31.0.62                     
+www.debian.org    A 140.211.166.200                 
+
+
+

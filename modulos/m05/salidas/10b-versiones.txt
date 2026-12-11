@@ -1,0 +1,11 @@
+PS C:\> Get-GPO -All | Sort-Object DisplayName | Format-Table DisplayName,@{n="Equipo (AD/SYSVOL)";e={"$($_.Computer.DSVersion)/$($_.Computer.SysvolVersion)"}},@{n="Usuario (AD/SYSVOL)";e={"$($_.User.DSVersion)/$($_.User.SysvolVersion)"}} -AutoSize
+
+DisplayName                       Equipo (AD/SYSVOL) Usuario (AD/SYSVOL)
+-----------                       ------------------ -------------------
+Default Domain Controllers Policy 1/1                0/0                
+Default Domain Policy             1/1                0/0                
+TS-Equipos-Base                   2/2                0/0                
+TS-Usuarios-Escritorio            0/0                4/4                
+
+
+

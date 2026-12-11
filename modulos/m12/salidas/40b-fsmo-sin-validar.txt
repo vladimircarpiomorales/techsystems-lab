@@ -1,0 +1,42 @@
+PS C:\> Get-WinEvent -LogName "Directory Service" -MaxEvents 500 | Where-Object Id -eq 2092 | Select-Object -First 1 | Format-List TimeCreated,Id,@{n="Mensaje";e={($_.Message -split "`n")[1..9] -join "`n"}}
+netdom query fsmo
+repadmin /syncall DC1 /AdeP | Select-Object -Last 3
+repadmin /showrepl DC1 /csv | ConvertFrom-Csv | Select-Object -First 4 | Format-Table "Naming Context","Source DSA","Number of Failures","Last Success Time" -AutoSize
+
+
+TimeCreated : 09/12/2026 10:50:50
+Id          : 2092
+Mensaje     : This server is the owner of the following FSMO role, but does not consider it valid. For the partition which contains the FSMO, this server has not replicated successfully with any of 
+              its partners since this server has been restarted. Replication errors are preventing validation of this role. 
+               
+              Operations which require contacting a FSMO operation master will fail until this condition is corrected. 
+               
+              FSMO Role: CN=Schema,CN=Configuration,DC=techsystems,DC=internal 
+               
+              User Action: 
+               
+              1. Initial synchronization is the first early replications done by a system as it is starting. A failure to initially synchronize may explain why a FSMO role cannot be validated. This 
+              process is explained in KB article 305476. 
+
+
+
+Schema master               DC1.techsystems.internal
+Domain naming master        DC1.techsystems.internal
+PDC                         DC1.techsystems.internal
+RID pool manager            DC1.techsystems.internal
+Infrastructure master       DC1.techsystems.internal
+The command completed successfully.
+
+
+
+
+
+Naming Context                                        Source DSA Number of Failures Last Success Time  
+--------------                                        ---------- ------------------ -----------------  
+DC=techsystems,DC=internal                            DC2        0                  2026-12-09 11:05:56
+CN=Configuration,DC=techsystems,DC=internal           DC2        0                  2026-12-09 11:00:05
+CN=Schema,CN=Configuration,DC=techsystems,DC=internal DC2        0                  2026-12-09 10:54:42
+DC=DomainDnsZones,DC=techsystems,DC=internal          DC2        0                  2026-12-09 11:01:11
+
+
+

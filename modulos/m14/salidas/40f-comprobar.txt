@@ -1,0 +1,29 @@
+PS C:\> Start-Sleep 60; repadmin /syncall DC2 /AdeP | Select -Last 1
+foreach ($dc in "DC2","DC1") { "--- ${dc}:"; Get-ADUser -SearchBase "OU=Proyectos,OU=TechSystems,DC=techsystems,DC=internal" -Filter * -Server $dc -EA Continue | Format-Table Name,SamAccountName -AutoSize }
+"--- versión de la OU (salto de +100000) vista en DC1:"
+repadmin /showobjmeta DC1 "OU=Proyectos,OU=TechSystems,DC=techsystems,DC=internal" | Select-String "isDeleted|  ou$|name$|objectClass" | % { $_.Line.Trim() }
+
+--- DC2:
+
+Name     SamAccountName
+----     --------------
+Luis Dos ldos          
+Eva Tres etres         
+Ana Uno  auno          
+
+
+--- DC1:
+
+Name     SamAccountName
+----     --------------
+Ana Uno  auno          
+Luis Dos ldos          
+Eva Tres etres         
+
+
+--- versión de la OU (salto de +100000) vista en DC1:
+62527                              Valencia\DC2     61455 2026-12-09 17:37:23100001 objectClass
+62530                              Valencia\DC2     61455 2026-12-09 17:37:23100002 isDeleted
+62529                              Valencia\DC2     61455 2026-12-09 17:37:23100003 name
+Distinguished Name
+

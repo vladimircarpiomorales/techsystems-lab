@@ -1,0 +1,48 @@
+PS C:\> New-FsrmStorageReport -Name "Informe m11" -Namespace @("E:\Compartido","E:\Usuarios") -ReportType QuotaUsage,FilesByFileGroup,LargeFiles -LargeFileMinimum 1MB -Interactive -ReportFormat Html,Csv | Format-List Name,Status,ReportType
+"--- un informe interactivo se borra solo al terminar:"
+$n = 0; while ((Get-FsrmStorageReport -Name "Informe m11" -ErrorAction SilentlyContinue) -and $n -lt 60) { Start-Sleep 3; $n++ }
+Get-FsrmStorageReport | Measure-Object | Format-List Count
+Get-FsrmSetting | Format-List ReportLocationIncident,ReportLocationScheduled,ReportLocationOnDemand
+Get-ChildItem C:\StorageReports\Interactive -File | Where-Object Name -match "QuotaUsage|FilesByType|LargeFiles" | Format-Table Name,Length -AutoSize
+"--- QuotaUsage (CSV, final):"; Get-ChildItem C:\StorageReports\Interactive -Filter "QuotaUsage*.csv" | Get-Content | Select-Object -Last 6
+
+
+Name       : Informe m11
+Status     : Queued
+ReportType : {QuotaUsage, FilesByFileGroup, LargeFiles}
+
+
+
+--- un informe interactivo se borra solo al terminar:
+
+
+Count : 0
+
+
+
+
+
+ReportLocationIncident  : C:\StorageReports\Incident
+ReportLocationScheduled : C:\StorageReports\Scheduled
+ReportLocationOnDemand  : C:\StorageReports\Interactive
+
+
+
+
+Name                                  Length
+----                                  ------
+FilesByType16_2026-12-09_01-27-23.csv   1721
+FilesByType16_2026-12-09_01-27-23.htm  15256
+LargeFiles17_2026-12-09_01-27-23.csv     763
+LargeFiles17_2026-12-09_01-27-23.htm    6396
+QuotaUsage15_2026-12-09_01-27-23.csv    1069
+QuotaUsage15_2026-12-09_01-27-23.htm    8005
+
+
+--- QuotaUsage (CSV, final):
+"e:\compartido\Marketing","BUILTIN\Administrators","50,0 MB","0,01 MB","0,02" %,"61,8 MB","09/12/2026 1:15:52"
+"e:\usuarios\lromero","BUILTIN\Administrators","100,0 MB","0,00 MB","0,00" %,"0,00 MB","09/12/2026 1:15:55"
+"e:\usuarios\portega","BUILTIN\Administrators","100,0 MB","0,00 MB","0,00" %,"0,00 MB","09/12/2026 1:15:55"
+"e:\usuarios\sferrer","BUILTIN\Administrators","100,0 MB","0,00 MB","0,00" %,"0,00 MB","09/12/2026 1:15:55"
+
+

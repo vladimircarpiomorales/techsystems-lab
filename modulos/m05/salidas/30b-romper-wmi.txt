@@ -1,0 +1,10 @@
+PS C:\> $g = Get-GPO "TS-Clientes-Experiencias"
+Set-ADObject "CN={$($g.Id)},CN=Policies,CN=System,DC=techsystems,DC=internal" -Replace @{gPCWQLFilter="[techsystems.internal;;0]"}
+Get-ADObject "CN={$($g.Id)},CN=Policies,CN=System,DC=techsystems,DC=internal" -Properties gPCWQLFilter | Format-List gPCWQLFilter
+
+
+gPCWQLFilter : [techsystems.internal;;0]
+
+
+
+

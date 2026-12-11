@@ -1,0 +1,23 @@
+PS C:\> Get-HotFix | Sort InstalledOn -Desc | Select -First 5 | Format-Table HotFixID,Description,InstalledOn -AutoSize
+$s = New-Object -ComObject Microsoft.Update.Session; $h = $s.CreateUpdateSearcher(); $n = $h.GetTotalHistoryCount()
+"--- historial de Windows Update ($n):"; $h.QueryHistory(0,[Math]::Min($n,5)) | Format-Table Date,@{n="Res";e={$_.ResultCode}},Title -AutoSize | Out-String -Width 200
+
+HotFixID  Description     InstalledOn       
+--------  -----------     -----------       
+KB5072725 Security Update 11/01/2026 0:00:00
+KB5073379 Security Update 11/01/2026 0:00:00
+KB5066131 Update          11/01/2026 0:00:00
+
+
+--- historial de Windows Update (6):
+
+Date                Res Title                                                                                                                    
+----                --- -----                                                                                                                    
+09/12/2026 12:08:41   2 Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.465.16.0) - Current Channel (Broad) 
+09/12/2026 9:50:46    2 Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.465.15.0) - Current Channel (Broad) 
+08/12/2026 23:52:31   2 Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.465.8.0) - Current Channel (Broad)  
+08/12/2026 11:21:13   2 Update for Microsoft Defender Antivirus antimalware platform - KB4052623 (Version 4.18.26100.4) - Current Channel (Broad)
+08/12/2026 11:11:02   2 Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.463.660.0) - Current Channel (Broad)
+
+
+

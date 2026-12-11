@@ -1,0 +1,28 @@
+PS C:\> Set-SmbServerCertificateMapping -Name srv1.techsystems.internal -RequireClientAuthentication $false -Confirm:$false
+Remove-NetFirewallRule -DisplayName "Bloquear SMB TCP desde CLI (lab m11)"
+Get-SmbServerAlternativePort | Remove-SmbServerAlternativePort -Force; Remove-NetFirewallRule -DisplayName "SMB over QUIC UDP 5443 (lab m11)"
+Get-SmbClientAccessToServer -Name srv1.techsystems.internal | Revoke-SmbClientAccessToServer -Force; Get-ChildItem Cert:\LocalMachine\Root | Where-Object Subject -eq "CN=cli.techsystems.internal" | Remove-Item
+Get-SmbServerCertificateMapping | Format-Table Name,Type,RequireClientAuthentication -AutoSize
+Get-NetFirewallRule -DisplayName "*lab m11*" -ErrorAction SilentlyContinue | Measure-Object | Format-List Count
+
+
+Name              : srv1.techsystems.internal
+AccessControlType : Allow
+IdentifierType    : SHA256
+Identifier        : 40AA3D9F8A9485DFB2354DED66B99A2D001C4619EB5534D540E417958C6FACE0
+Description       : 
+
+
+
+
+Name                      Type RequireClientAuthentication
+----                      ---- ---------------------------
+srv1.techsystems.internal QUIC                       False
+
+
+
+
+Count : 0
+
+
+

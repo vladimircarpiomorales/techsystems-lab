@@ -1,0 +1,40 @@
+PS C:\> klist tgt | Select-String "StartTime|EndTime|RenewUntil"; whoami
+Register-ScheduledTask : This user isn't allowed to sign in to this computer.
+At line:3 char:1
++ Register-ScheduledTask -TaskName lab-t -Action $a -User 'TECHSYSTEMS\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (PS_ScheduledTask:Root/Microsoft/...S_ScheduledTask) [Register-ScheduledTa 
+   sk], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80070531,Register-ScheduledTask
+ 
+Start-ScheduledTask : The system cannot find the file specified.
+At line:4 char:1
++ Start-ScheduledTask lab-t; Start-Sleep 2
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PS_ScheduledTask:Root/Microsoft/...S_ScheduledTask) [Start-ScheduledTas 
+   k], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80070002,Start-ScheduledTask
+ 
+Get-ScheduledTask : No MSFT_ScheduledTask objects found with property 'TaskName' equal to 'lab-t'.  Verify the value 
+of the property and retry.
+At line:5 char:9
++ while ((Get-ScheduledTask lab-t).State -eq 'Running') { Start-Sleep 1 ...
++         ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (lab-t:String) [Get-ScheduledTask], CimJobException
+    + FullyQualifiedErrorId : CmdletizationQuery_NotFound_TaskName,Get-ScheduledTask
+ 
+Unregister-ScheduledTask : No MSFT_ScheduledTask objects found with property 'TaskName' equal to 'lab-t'.  Verify the 
+value of the property and retry.
+At line:6 char:1
++ Unregister-ScheduledTask lab-t -Confirm:$false; Get-Content C:\Users\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (lab-t:String) [Unregister-ScheduledTask], CimJobException
+    + FullyQualifiedErrorId : CmdletizationQuery_NotFound_TaskName,Unregister-ScheduledTask
+ 
+Get-Content : Cannot find path 'C:\Users\Public\lab-t.txt' because it does not exist.
+At line:6 char:49
++ ... uledTask lab-t -Confirm:$false; Get-Content C:\Users\Public\lab-t.txt
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Users\Public\lab-t.txt:String) [Get-Content], ItemNotFoundException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 

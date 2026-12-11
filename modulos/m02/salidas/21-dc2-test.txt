@@ -1,0 +1,16 @@
+PS C:\> Test-ADDSDomainControllerInstallation -DomainName techsystems.internal -InstallDns -Credential $c -SafeModeAdministratorPassword $p
+
+Message                                                     Context                                                RebootRequired  Status
+-------                                                     -------                                                --------------  ------
+Test VerifyAdminTrustedForDelegation completed successfully Test.VerifyAdminTrustedForDelegation.DCPromo.General.1          False Success
+Test VerifyADPrepPrerequisites completed successfully       Test.VerifyADPrepPrerequisites.ADPrep.General.0                 False Success
+A delegation for this DNS server cannot be created because the authoritative parent zone cannot be found or it does not run Windows DNS server. If 
+you are integrating with an existing DNS infrastructure, you should manually create a delegation to this DNS server in the parent zone to ensure 
+reliable name resolution from outside the domain "techsystems.internal". Otherwise, no action is required.
+
+
+Operation completed successfully                            Test.VerifyDcPromoCore.DCPromo.General.3                        False Success
+Test VerifyOutboundReplicationEnabled completed successf... Test.VerifyOutboundReplicationEnabled.DCPromo.Gener...          False Success
+
+
+

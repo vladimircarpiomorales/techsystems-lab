@@ -1,0 +1,19 @@
+PS C:\> Add-DnsServerPrimaryZone -NetworkId "192.168.80.0/24" -ReplicationScope Domain -DynamicUpdate Secure -PassThru | Format-List ZoneName,ZoneType,IsDsIntegrated,ReplicationScope,DynamicUpdate
+Add-DnsServerPrimaryZone -NetworkId "192.168.90.0/24" -ReplicationScope Domain -DynamicUpdate Secure -PassThru | Format-Table ZoneName,ZoneType,ReplicationScope -AutoSize
+
+
+ZoneName         : 80.168.192.in-addr.arpa
+ZoneType         : Primary
+IsDsIntegrated   : True
+ReplicationScope : Domain
+DynamicUpdate    : Secure
+
+
+
+
+ZoneName                ZoneType ReplicationScope
+--------                -------- ----------------
+90.168.192.in-addr.arpa Primary  Domain          
+
+
+

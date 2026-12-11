@@ -1,0 +1,9 @@
+PS C:\> Remove-GPRegistryValue -Name TS-Equipos-Base -Key "HKLM\Software\TechSystems" -ValueName Lab14 | Out-Null; (Get-GPO TS-Equipos-Base).Computer | Format-List DSVersion,SysvolVersion
+
+
+DSVersion     : 5
+SysvolVersion : 5
+
+
+
+

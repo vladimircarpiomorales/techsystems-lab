@@ -1,0 +1,25 @@
+PS C:\> Get-Counter "\Memory\Available MBytes","\Memory\Committed Bytes","\Memory\Commit Limit","\Memory\Pages/sec","\Memory\Page Faults/sec","\Memory\Pool Nonpaged Bytes" -SampleInterval 2 -MaxSamples 1 | % CounterSamples | Format-Table Path,@{n="Valor";e={[math]::Round($_.CookedValue)}} -AutoSize
+"--- los 5 procesos con más memoria (working set, MB):"
+Get-Process | Sort WorkingSet64 -Desc | Select -First 5 Name,Id,@{n="WS MB";e={[int]($_.WorkingSet64/1MB)}},@{n="Privada MB";e={[int]($_.PrivateMemorySize64/1MB)}} | Format-Table -AutoSize
+
+Path                                   Valor
+----                                   -----
+\\srv1\memory\available mbytes          2330
+\\srv1\memory\committed bytes     3390246912
+\\srv1\memory\commit limit        8166727680
+\\srv1\memory\pages/sec                    8
+\\srv1\memory\page faults/sec            194
+\\srv1\memory\pool nonpaged bytes  483934208
+
+
+--- los 5 procesos con más memoria (working set, MB):
+
+Name                                  Id WS MB Privada MB
+----                                  -- ----- ----------
+MsMpEng                             4404   454        356
+dns                                 3356   127        127
+WindowsAdminCenter                  5412   119         33
+WindowsAdminCenterAccountManagement 5940    92         31
+WindowsAdminCenter                  6700    84         26
+
+

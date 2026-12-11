@@ -1,0 +1,18 @@
+PS C:\> Set-DhcpServerv4FilterList -Deny $true
+Add-DhcpServerv4Filter -List Deny -MacAddress 52-54-00-5a-cb-80 -Description "Bloqueado para la prueba"
+Get-DhcpServerv4FilterList | Format-List
+Get-DhcpServerv4Filter | Format-Table List,MacAddress,Description -AutoSize
+
+
+Allow : False
+Deny  : True
+
+
+
+
+List MacAddress        Description             
+---- ----------        -----------             
+Deny 52-54-00-5A-CB-80 Bloqueado para la prueba
+
+
+

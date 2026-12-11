@@ -1,0 +1,3 @@
+PS C:\> $h = New-Object PSCredential("TECHSYSTEMS\portega",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+Set-ADAccountPassword lromero -Reset -NewPassword (ConvertTo-SecureString "Otr4.Clave" -AsPlainText -Force) -Credential $h; "lromero: contraseña cambiada"
+lromero: contraseña cambiada

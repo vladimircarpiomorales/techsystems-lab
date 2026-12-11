@@ -1,0 +1,3 @@
+PS C:\> Get-Content \\FS-CLU1\Proyectos\plan.txt
+Plan de proyectos 2027
+

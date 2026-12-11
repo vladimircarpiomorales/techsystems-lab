@@ -1,0 +1,20 @@
+PS C:\> Get-ScheduledTask -TaskPath "\Microsoft\Windows\GroupPolicy\" | Format-Table TaskName,State,@{n="Accion";e={$_.Actions.Execute + " " + $_.Actions.Arguments}} -AutoSize -Wrap
+Get-WinEvent -LogName Microsoft-Windows-GroupPolicy/Operational -MaxEvents 40 | Where-Object Id -in 4004,4005,8004,8005 | Select-Object -First 4 | Format-Table TimeCreated,Id,Message -AutoSize -Wrap
+
+TaskName                               State Accion                              
+--------                               ----- ------                              
+GPUpdate                               Ready gpupdate.exe /target:computer /force
+GPUpdate (jpena@TECHSYSTEMS)           Ready gpupdate.exe /target:user /force    
+{3E0A038B-D834-4930-9981-E89C9BFF83AA} Ready gpupdate.exe /target:computer       
+{A7719E0F-10DB-4640-AD8C-490CC6AD5202} Ready gpupdate.exe /target:user           
+
+
+
+TimeCreated           Id Message                                                                                       
+-----------           -- -------                                                                                       
+08/12/2026 12:05:10 8005 Completed manual processing of policy for user TECHSYSTEMS\jpena in 0 seconds.                
+08/12/2026 12:05:09 8004 Completed manual processing of policy for computer TECHSYSTEMS\CLI$ in 0 seconds.             
+08/12/2026 12:05:09 4005 Starting manual processing of policy for user TECHSYSTEMS\jpena.                              
+                         Activity id: {e16f3f42-39a2-4897-84e3-5ed15d486e44}                                           
+
+

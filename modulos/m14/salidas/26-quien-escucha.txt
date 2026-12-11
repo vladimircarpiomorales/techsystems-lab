@@ -1,0 +1,24 @@
+PS C:\> Get-NetTCPConnection -State Listen | ? LocalPort -in 80,443,445,3389,5985,5986,22,135 | Sort LocalPort -Unique | Format-Table LocalAddress,LocalPort,OwningProcess,@{n="Proceso";e={(Get-Process -Id $_.OwningProcess).Name}} -AutoSize
+"--- y las conexiones establecidas con DC1:"; Get-NetTCPConnection -State Established -RemoteAddress 192.168.80.10 | Group-Object RemotePort | Format-Table Name,Count -AutoSize
+
+LocalAddress LocalPort OwningProcess Proceso           
+------------ --------- ------------- -------           
+::                  22          4248 sshd              
+::                  80             4 System            
+::                 135          1300 svchost           
+::                 443          5412 WindowsAdminCenter
+::                 445             4 System            
+0.0.0.0           3389          1692 svchost           
+::                5985             4 System            
+::                5986             4 System            
+
+
+--- y las conexiones establecidas con DC1:
+
+Name  Count
+----  -----
+445       1
+49678     2
+389       1
+
+

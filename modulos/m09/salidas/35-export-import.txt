@@ -1,0 +1,55 @@
+PS C:\> "--- exportar APP01 (encendida) con el padre en solo lectura:"; Export-VM APP01 -Path V:\Export
+Remove-Item V:\Export -Recurse -Force
+Set-ItemProperty C:\Hyper-V\Base\ws2025-core.vhdx IsReadOnly $false
+"--- sin el atributo de solo lectura:"; Export-VM APP01 -Path V:\Export
+Set-ItemProperty C:\Hyper-V\Base\ws2025-core.vhdx IsReadOnly $true
+Get-ChildItem V:\Export\APP01 -Recurse -File | Format-Table @{n="Fichero";e={$_.FullName.Replace("V:\Export\APP01\","")}},@{n="MB";e={[int]($_.Length/1MB)}} -AutoSize | Out-String -Width 160
+"--- importar con el mismo Id (choca con la original):"
+$cfg = (Get-ChildItem V:\Export\APP01\"Virtual Machines"\*.vmcx).FullName
+Import-VM -Path $cfg
+"--- importar como copia nueva:"
+$vm = Import-VM -Path $cfg -Copy -GenerateNewId -VirtualMachinePath V:\VMs\APP01-copia -VhdDestinationPath V:\VMs\APP01-copia
+Rename-VM $vm -NewName APP01-copia
+Get-VM | Format-Table Name,State,VMId -AutoSize
+Remove-VM APP01-copia -Force; Remove-Item V:\VMs,V:\Export -Recurse -Force
+--- exportar APP01 (encendida) con el padre en solo lectura:
+--- sin el atributo de solo lectura:
+
+Fichero                                                       MB
+-------                                                       --
+Virtual Hard Disks\APP01.vhdx                              10178
+Virtual Hard Disks\ws2025-core.vhdx                         7652
+Virtual Machines\769494D1-1F96-4161-82ED-E828C63286C0.vmcx     0
+Virtual Machines\769494D1-1F96-4161-82ED-E828C63286C0.vmgs     4
+Virtual Machines\769494D1-1F96-4161-82ED-E828C63286C0.VMRS   513
+
+
+
+--- importar con el mismo Id (choca con la original):
+--- importar como copia nueva:
+
+Name          State VMId                                
+----          ----- ----                                
+APP01       Running 769494d1-1f96-4161-82ed-e828c63286c0
+APP01-copia   Saved 5525a7a6-b20c-45ec-9a1a-1d9c7192873d
+WEB01       Running 903af092-13b6-4845-bca2-ba89791dcfec
+
+
+Export-VM : Export failed for virtual machine 'APP01'.
+Export failed for virtual machine 'APP01' (769494D1-1F96-4161-82ED-E828C63286C0) with error 'Access is denied.' 
+(0x80070005).
+At line:1 char:154
++ ... dida) con el padre en solo lectura:"; Export-VM APP01 -Path V:\Export
++                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (:) [Export-VM], VirtualizationException
+    + FullyQualifiedErrorId : AccessDenied,Microsoft.HyperV.PowerShell.Commands.ExportVM
+ 
+Import-VM : Failed to create virtual machine.
+The operation failed because a virtual machine with the same identifier already exists. Select a new identifier and 
+try the operation again.
+At line:9 char:1
++ Import-VM -Path $cfg
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Import-VM], VirtualizationException
+    + FullyQualifiedErrorId : OperationFailed,Microsoft.HyperV.PowerShell.Commands.ImportVM
+ 

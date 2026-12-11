@@ -1,0 +1,8 @@
+PS C:\> Get-ADOrganizationalUnit "OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal" -Properties ProtectedFromAccidentalDeletion | Format-List Name,ProtectedFromAccidentalDeletion
+
+
+Name                            : Valencia
+ProtectedFromAccidentalDeletion : True
+
+
+

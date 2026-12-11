@@ -1,0 +1,11 @@
+PS C:\> Add-DnsServerClientSubnet -Name Puestos -IPv4Subnet 192.168.80.48/28
+Add-DnsServerClientSubnet -Name Servidores -IPv4Subnet 192.168.80.0/27
+Get-DnsServerClientSubnet | Format-Table Name,IPv4Subnet -AutoSize
+
+Name       IPv4Subnet        
+----       ----------        
+Puestos    {192.168.80.48/28}
+Servidores {192.168.80.0/27} 
+
+
+

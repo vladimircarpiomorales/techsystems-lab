@@ -1,0 +1,20 @@
+PS C:\> New-VHD -Path E:\proyecto.vhdx -SizeBytes 2GB -Dynamic | Format-List Path,VhdFormat,VhdType,@{n="FileSizeMB";e={$_.FileSize/1MB}}
+$m = Mount-VHD E:\proyecto.vhdx -Passthru | Initialize-Disk -PartitionStyle GPT -Passthru | New-Partition -UseMaximumSize -DriveLetter P | Format-Volume -FileSystem NTFS -NewFileSystemLabel Proyecto
+Get-Disk | Where-Object BusType -eq "File Backed Virtual" | Format-Table Number,FriendlyName,Location,@{n="GB";e={$_.Size/1GB}} -AutoSize
+Dismount-VHD E:\proyecto.vhdx; Get-Volume P -ErrorAction SilentlyContinue; "P: desmontado"
+
+
+Path       : E:\proyecto.vhdx
+VhdFormat  : VHDX
+VhdType    : Dynamic
+FileSizeMB : 4
+
+
+
+
+Number FriendlyName      Location         GB
+------ ------------      --------         --
+     6 Msft Virtual Disk E:\proyecto.vhdx  2
+
+
+P: desmontado

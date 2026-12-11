@@ -1,0 +1,15 @@
+PS C:\> $cred = New-Object PSCredential("TECHSYSTEMS\Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+Test-ComputerSecureChannel -Repair -Credential $cred -Verbose 4>&1
+nltest /sc_verify:techsystems.internal | Select-String "Status|Trusted DC"
+klist purge -li 0x3e7 | Out-Null; klist get cifs/SRV1.techsystems.internal -li 0x3e7 | Select-String "retrieved"
+Performing the operation "Test-ComputerSecureChannel" on target "CLI".
+True
+The secure channel between the local computer and the domain techsystems.internal was successfully repaired.
+
+Trusted DC Name \\DC1.techsystems.internal 
+Trusted DC Connection Status Status = 0 0x0 NERR_Success
+Trust Verification Status = 0 0x0 NERR_Success
+A ticket to cifs/SRV1.techsystems.internal has been retrieved successfully.
+
+
+

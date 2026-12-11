@@ -1,0 +1,10 @@
+PS C:\> $b = Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer -ErrorAction Continue
+"Ajustes: $(($b | Measure-Object).Count)"; $b | Group-Object { $_.Compliance.Status } | Format-Table Count,Name -AutoSize
+Ajustes: 343
+
+Count Name        
+----- ----        
+  235 NotCompliant
+  108 Compliant   
+
+

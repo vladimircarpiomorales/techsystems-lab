@@ -1,0 +1,1 @@
+PS C:\> New-ADOrganizationalUnit -Name PruebaReplica -ProtectedFromAccidentalDeletion $false -Credential $c; Get-ADOrganizationalUnit -LDAPFilter "(ou=PruebaReplica)" -Server DC2

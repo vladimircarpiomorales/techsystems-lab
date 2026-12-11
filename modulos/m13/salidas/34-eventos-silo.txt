@@ -1,0 +1,46 @@
+PS C:\> Get-WinEvent "Microsoft-Windows-Authentication/AuthenticationPolicyFailures-DomainController" -MaxEvents 1 | Format-List TimeCreated,Id,Message
+
+
+TimeCreated : 09/12/2026 13:42:26
+Id          : 105
+Message     : A Kerberos Ticket-granting-ticket (TGT) was denied because the device does not meet the access control restrictions.
+              
+              Account Information:
+              	Account Name:		adm-portega
+              	Supplied Realm Name:	
+              	User ID:			S-1-5-21-3693885749-734465137-2191804498-1135
+              
+              Authentication Policy Information:
+              	Silo Name:		Silo-Tier0
+              	Policy Name:		AP-Tier0
+              	TGT Lifetime:		120
+              
+              Device Information:
+              	Device Name:		CLI$
+              
+              Service Information:
+              	Service Name:		krbtgt/TECHSYSTEMS
+              	Service ID:		S-1-5-21-3693885749-734465137-2191804498-0
+              
+              Network Information:
+              	Client Address:		::ffff:192.168.80.50
+              	Client Port:		50081
+              
+              Additional Information:
+              	Ticket Options:		0x878
+              	Result Code:		0xC
+              	Ticket Encryption Type:	0x0
+              	Pre-Authentication Type:	0
+              
+              Certificate Information:
+              	Certificate Issuer Name:		
+              	Certificate Serial Number:		
+              	Certificate Thumbprint:		
+              
+              Certificate information is only provided if a certificate was used for pre-authentication.
+              
+              Pre-authentication types, ticket options, encryption types and result codes are defined in RFC 4120.
+
+
+
+

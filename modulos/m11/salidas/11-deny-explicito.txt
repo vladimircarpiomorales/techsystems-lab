@@ -1,0 +1,8 @@
+PS C:\> $acl = Get-Acl E:\Compartido\Contabilidad
+$acl.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule("TECHSYSTEMS\lromero","Write","ContainerInherit,ObjectInherit","None","Deny")))
+Set-Acl E:\Compartido\Contabilidad $acl; icacls E:\Compartido\Contabilidad | Select-String "lromero|Contabilidad-RW"
+
+E:\Compartido\Contabilidad TECHSYSTEMS\lromero:(OI)(CI)(DENY)(WD,AD,WEA,WA)
+                           TECHSYSTEMS\DL-Contabilidad-RW:(OI)(CI)(M)
+
+

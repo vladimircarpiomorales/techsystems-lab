@@ -1,0 +1,11 @@
+PS C:\> Get-LapsADPassword -Identity CLI -AsPlainText -IncludeHistory | Format-Table Account,Password,PasswordUpdateTime,Source -AutoSize
+
+Account Password                       PasswordUpdateTime                    Source
+------- --------                       ------------------                    ------
+TSAdmin EnlistedDropkickDazzlingKosher 09/12/2026 11:12:05        EncryptedPassword
+TSAdmin CoconutEmailObstacleVoter      09/12/2026 11:10:18 EncryptedPasswordHistory
+TSAdmin StokeJailbirdLibrarySeminar    09/12/2026 11:09:10 EncryptedPasswordHistory
+                                       09/12/2026 11:07:20 EncryptedPasswordHistory
+
+
+

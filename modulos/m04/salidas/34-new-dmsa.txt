@@ -1,0 +1,11 @@
+PS C:\> New-ADServiceAccount -Name dmsa-informes -DNSHostName dmsa-informes.techsystems.internal -CreateDelegatedServiceAccount -KerberosEncryptionType AES256 -Path "OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal" -Credential $c
+Get-ADServiceAccount dmsa-informes -Properties ObjectClass,msDS-DelegatedMSAState | Format-List Name,SamAccountName,ObjectClass,msDS-DelegatedMSAState
+
+
+Name                   : dmsa-informes
+SamAccountName         : dmsa-informes$
+ObjectClass            : msDS-DelegatedManagedServiceAccount
+msDS-DelegatedMSAState : 0
+
+
+

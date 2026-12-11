@@ -1,0 +1,35 @@
+PS C:\> $cert = New-SelfSignedCertificate -DnsName srv1.techsystems.internal,srv1 -CertStoreLocation Cert:\LocalMachine\My -FriendlyName "WinRM SRV1"
+$cert | Format-List Subject,DnsNameList,NotAfter,Thumbprint
+New-Item -Path WSMan:\localhost\Listener -Transport HTTPS -Address * -CertificateThumbPrint $cert.Thumbprint -Force | Out-Null
+New-NetFirewallRule -Name WinRM-HTTPS-In -DisplayName "Windows Remote Management (HTTPS-In)" -Direction Inbound -Protocol TCP -LocalPort 5986 -Action Allow -Profile Domain | Out-Null
+winrm enumerate winrm/config/listener
+Export-Certificate -Cert $cert -FilePath C:\Users\Public\srv1-winrm.cer | Out-Null
+
+
+Subject     : CN=srv1.techsystems.internal
+DnsNameList : {srv1.techsystems.internal, srv1}
+NotAfter    : 08/12/2027 17:26:13
+Thumbprint  : F77ECC2B1FADC63B0DCB85550BE2917E3235CF1A
+
+
+
+Listener
+    Address = *
+    Transport = HTTP
+    Port = 5985
+    Hostname
+    Enabled = true
+    URLPrefix = wsman
+    CertificateThumbprint
+    ListeningOn = 127.0.0.1, 192.168.80.21, ::1, fe80::b6e7:5245:941c:e183%6
+
+Listener
+    Address = *
+    Transport = HTTPS
+    Port = 5986
+    Hostname
+    Enabled = true
+    URLPrefix = wsman
+    CertificateThumbprint = F77ECC2B1FADC63B0DCB85550BE2917E3235CF1A
+    ListeningOn = 127.0.0.1, 192.168.80.21, ::1, fe80::b6e7:5245:941c:e183%6
+

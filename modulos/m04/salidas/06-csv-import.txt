@@ -1,0 +1,25 @@
+PS C:\> @"
+Nombre,Apellido,Usuario,Sede,Departamento
+Marta,Gil,mgil,Madrid,Contabilidad
+Pablo,Ortega,portega,Madrid,Soporte
+Irene,Navarro,inavarro,Valencia,Contabilidad
+Sergio,Ferrer,sferrer,Valencia,Comercial
+Ana,Ruiz,aruiz,Valencia,Soporte
+"@ | Set-Content C:\altas.csv -Encoding UTF8
+Import-Csv C:\altas.csv | ForEach-Object {
+  New-ADUser -Name "$($_.Nombre) $($_.Apellido)" -GivenName $_.Nombre -Surname $_.Apellido -SamAccountName $_.Usuario `
+    -UserPrincipalName "$($_.Usuario)@techsystems.internal" -Department $_.Departamento -Office $_.Sede `
+    -Path "OU=Usuarios,OU=$($_.Sede),OU=TechSystems,DC=techsystems,DC=internal" -AccountPassword $p -Enabled $true -Credential $c
+}
+Get-ADUser -Filter * -SearchBase "OU=TechSystems,DC=techsystems,DC=internal" -Properties Department,Office | Sort-Object Office,Name | Format-Table Name,SamAccountName,Department,Office -AutoSize
+
+Name          SamAccountName Department   Office  
+----          -------------- ----------   ------  
+Lucía Romero  lromero        Contabilidad Madrid  
+Marta Gil     mgil           Contabilidad Madrid  
+Pablo Ortega  portega        Soporte      Madrid  
+Ana Ruiz      aruiz          Soporte      Valencia
+Irene Navarro inavarro       Contabilidad Valencia
+Sergio Ferrer sferrer        Comercial    Valencia
+
+

@@ -1,0 +1,13 @@
+PS C:\> "--- pwdLastSet de CLI$ antes:"; (Get-ADComputer CLI -Properties PasswordLastSet).PasswordLastSet
+Set-ADAccountPassword -Identity "CN=CLI,OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Reset -NewPassword (ConvertTo-SecureString ("X" + [guid]::NewGuid()) -AsPlainText -Force)
+"--- después (contraseña cambiada en AD, no en el equipo):"; (Get-ADComputer CLI -Properties PasswordLastSet).PasswordLastSet
+repadmin /syncall DC1 /AdeP | Select -Last 1
+--- pwdLastSet de CLI$ antes:
+
+martes, 8 de diciembre de 2026 11:44:37
+--- después (contraseña cambiada en AD, no en el equipo):
+miércoles, 9 de diciembre de 2026 15:58:33
+
+
+
+

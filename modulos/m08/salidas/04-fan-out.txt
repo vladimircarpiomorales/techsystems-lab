@@ -1,0 +1,13 @@
+PS C:\> Invoke-Command -ComputerName DC2,SRV1,SRV2,CLI -ScriptBlock {
+  [PSCustomObject]@{ Equipo = $env:COMPUTERNAME; SO = (Get-CimInstance Win32_OperatingSystem).Caption; Arranque = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime }
+} | Sort-Object Equipo | Format-Table Equipo,SO,Arranque,PSComputerName -AutoSize
+
+Equipo SO                                                  Arranque            PSComputerName
+------ --                                                  --------            --------------
+CLI    Microsoft Windows 11 Enterprise Evaluation          08/12/2026 17:06:19 CLI           
+DC2    Microsoft Windows Server 2025 Datacenter Evaluation 08/12/2026 17:04:56 DC2           
+SRV1   Microsoft Windows Server 2025 Datacenter Evaluation 08/12/2026 17:05:04 SRV1          
+SRV2   Microsoft Windows Server 2025 Datacenter Evaluation 08/12/2026 17:05:43 SRV2          
+
+
+

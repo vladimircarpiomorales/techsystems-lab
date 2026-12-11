@@ -1,0 +1,8 @@
+PS C:\> Get-ADUser Administrator -Server datacorp.internal -Credential $d | Format-List DistinguishedName,SID
+
+
+DistinguishedName : CN=Administrator,CN=Users,DC=datacorp,DC=internal
+SID               : S-1-5-21-1352200383-2148172715-4248501972-500
+
+
+

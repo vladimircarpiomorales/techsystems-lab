@@ -1,0 +1,52 @@
+PS C:\> wecutil ds TS-Avisos 2>$null
+$x = @"
+<Subscription xmlns="http://schemas.microsoft.com/2006/03/windows/events/subscription">
+  <SubscriptionId>TS-Avisos</SubscriptionId>
+  <SubscriptionType>CollectorInitiated</SubscriptionType>
+  <Description>Errores y avisos de CLI y DC2</Description>
+  <Enabled>true</Enabled>
+  <Uri>http://schemas.microsoft.com/wbem/wsman/1/windows/EventLog</Uri>
+  <ConfigurationMode>MinLatency</ConfigurationMode>
+  <Query><![CDATA[<QueryList><Query Id="0"><Select Path="Application">*[System[(Level=1 or Level=2 or Level=3)]]</Select><Select Path="System">*[System[(Level=1 or Level=2)]]</Select></Query></QueryList>]]></Query>
+  <ReadExistingEvents>false</ReadExistingEvents>
+  <TransportName>http</TransportName>
+  <ContentFormat>RenderedText</ContentFormat>
+  <Locale Language="en-US"/>
+  <LogFile>ForwardedEvents</LogFile>
+  <EventSources>
+    <EventSource Enabled="true"><Address>CLI.techsystems.internal</Address></EventSource>
+    <EventSource Enabled="true"><Address>DC2.techsystems.internal</Address></EventSource>
+  </EventSources>
+</Subscription>
+"@
+$x | Set-Content C:\Users\Public\ts-avisos.xml
+wecutil cs C:\Users\Public\ts-avisos.xml
+Start-Sleep 30
+wecutil gs TS-Avisos | Select-String "SubscriptionId|ConfigurationMode|DeliveryMode|MaxLatencyTime|HeartbeatInterval|Credentials"
+"--- estado:"; wecutil gr TS-Avisos
+﻿﻿
+ConfigurationMode: MinLatency
+DeliveryMode: Push
+DeliveryMaxLatencyTime: 30000
+HeartbeatInterval: 3600000
+CredentialsType: Default
+--- estado:
+﻿
+Subscription: TS-Avisos
+	RunTimeStatus: Active
+	LastError: 0
+	EventSources:
+		CLI.techsystems.internal
+			RunTimeStatus: Trying
+			LastError: 80338126
+			ErrorMessage: <f:WSManFault xmlns:f="http://schemas.microsoft.com/wbem/wsman/1/wsmanfault" Code="2150859046" Machine="SRV1.techsystems.internal"><f:Message>WinRM cannot complete the operation. Verify that the specified computer name is valid, that the computer is accessible over the network, and that a firewall exception for the WinRM service is enabled and allows access from this computer. By default, the WinRM firewall exception for public profiles limits access to remote computers within the same local subnet. </f:Message></f:WSManFault>
+			ErrorTime: 2026-12-09T15:32:41.995
+			NextRetryTime: 2026-12-09T15:37:41.995
+		DC2.techsystems.internal
+			RunTimeStatus: Trying
+			LastError: 80338126
+			ErrorMessage: <f:WSManFault xmlns:f="http://schemas.microsoft.com/wbem/wsman/1/wsmanfault" Code="2150859046" Machine="SRV1.techsystems.internal"><f:Message>WinRM cannot complete the operation. Verify that the specified computer name is valid, that the computer is accessible over the network, and that a firewall exception for the WinRM service is enabled and allows access from this computer. By default, the WinRM firewall exception for public profiles limits access to remote computers within the same local subnet. </f:Message></f:WSManFault>
+			ErrorTime: 2026-12-09T15:32:42.029
+			NextRetryTime: 2026-12-09T15:37:42.029
+
+

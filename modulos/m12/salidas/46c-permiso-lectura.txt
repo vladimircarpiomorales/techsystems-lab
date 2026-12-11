@@ -1,0 +1,17 @@
+PS C:\> Set-LapsADReadPasswordPermission -Identity "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -AllowedPrincipals "TECHSYSTEMS\GG-Soporte" | Format-List
+Find-LapsADExtendedRights -Identity "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Format-List ObjectDN,ExtendedRightHolders
+
+
+Name              : Equipos
+DistinguishedName : OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+
+
+
+
+
+ObjectDN             : OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+ExtendedRightHolders : {NT AUTHORITY\SYSTEM, TECHSYSTEMS\Domain Admins, TECHSYSTEMS\GG-Soporte, TECHSYSTEMS\Enterprise Admins...}
+
+
+
+

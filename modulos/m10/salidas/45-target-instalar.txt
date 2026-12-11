@@ -1,0 +1,16 @@
+PS C:\> Install-WindowsFeature FS-iSCSITarget-Server -IncludeManagementTools | Format-Table Success,RestartNeeded,FeatureResult -AutoSize
+$d = Get-Disk | Where-Object SerialNumber -eq DC2-ISCSI
+$d | Set-Disk -IsOffline $false; $d | Initialize-Disk -PartitionStyle GPT
+$d | New-Partition -UseMaximumSize -DriveLetter I | Format-Volume -FileSystem NTFS -NewFileSystemLabel iSCSI | Format-Table DriveLetter,FileSystemLabel,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+
+Success RestartNeeded FeatureResult        
+------- ------------- -------------        
+   True            No {iSCSI Target Server}
+
+
+
+DriveLetter FileSystemLabel    GB
+----------- ---------------    --
+          I iSCSI           39,98
+
+

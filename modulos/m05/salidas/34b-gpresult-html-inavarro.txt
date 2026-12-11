@@ -1,0 +1,6 @@
+PS C:\> gpresult /user TECHSYSTEMS\inavarro /h C:\inavarro.html /f
+PS C:\> # Parte «User Details → Denied GPOs» del informe (texto del HTML sin etiquetas)
+Denied GPOs
+  Local Group Policy [LocalGPO]          Link Location: Local                 Reason Denied: Empty
+  TS-Dominio-Salvapantallas [{AFE8D0D1-6043-4116-966A-67100E08D34C}]
+                                         Link Location: techsystems.internal  Reason Denied: Blocked SOM

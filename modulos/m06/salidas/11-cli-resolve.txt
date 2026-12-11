@@ -1,0 +1,32 @@
+PS C:\> Resolve-DnsName www.techsystems.internal | Format-Table Name,Type,TTL,Section,NameHost,IPAddress -AutoSize
+Resolve-DnsName techsystems.internal -Type MX | Format-Table Name,Type,NameExchange,Preference -AutoSize
+Resolve-DnsName _intranet._tcp.techsystems.internal -Type SRV | Format-Table Name,Type,NameTarget,Port,Priority,Weight -AutoSize
+Resolve-DnsName 192.168.80.21 | Format-Table Name,Type,NameHost -AutoSize
+
+Name                           Type  TTL Section NameHost                      IPAddress    
+----                           ----  --- ------- --------                      ---------    
+www.techsystems.internal      CNAME 3600  Answer intranet.techsystems.internal              
+intranet.techsystems.internal     A 3600  Answer                               192.168.80.21
+
+
+
+Name                        Type NameExchange                Preference
+----                        ---- ------------                ----------
+techsystems.internal          MX correo.techsystems.internal         10
+correo.techsystems.internal    A                                       
+
+
+
+Name                                Type NameTarget                    Port Priority Weight
+----                                ---- ----------                    ---- -------- ------
+_intranet._tcp.techsystems.internal  SRV intranet.techsystems.internal  443        0    100
+intranet.techsystems.internal          A                                                   
+
+
+
+Name                       Type NameHost                     
+----                       ---- --------                     
+21.80.168.192.in-addr.arpa  PTR SRV1.techsystems.internal    
+21.80.168.192.in-addr.arpa  PTR intranet.techsystems.internal
+
+

@@ -1,0 +1,13 @@
+PS C:\> New-Item -ItemType Directory E:\Compartido\Contabilidad | Out-Null
+$acl = Get-Acl E:\Compartido\Contabilidad; $acl.SetAccessRuleProtection($true, $false)
+foreach ($r in @(@("BUILTIN\Administrators","FullControl"),@("NT AUTHORITY\SYSTEM","FullControl"),@("TECHSYSTEMS\DL-Contabilidad-RW","Modify"),@("TECHSYSTEMS\DL-Contabilidad-RO","ReadAndExecute"))) {
+  $acl.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule($r[0],$r[1],"ContainerInherit,ObjectInherit","None","Allow"))) }
+Set-Acl E:\Compartido\Contabilidad $acl
+"Balance 2026" | Set-Content E:\Compartido\Contabilidad\balance.txt
+icacls E:\Compartido\Contabilidad
+E:\Compartido\Contabilidad NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                           BUILTIN\Administrators:(OI)(CI)(F)
+                           TECHSYSTEMS\DL-Contabilidad-RW:(OI)(CI)(M)
+                           TECHSYSTEMS\DL-Contabilidad-RO:(OI)(CI)(RX)
+
+Successfully processed 1 files; Failed processing 0 files

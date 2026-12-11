@@ -1,0 +1,14 @@
+PS C:\> New-SmbShare -Name Contabilidad -Path E:\Compartido\Contabilidad | Format-Table Name,Path,Description -AutoSize
+Get-SmbShareAccess Contabilidad | Format-Table Name,AccountName,AccessControlType,AccessRight -AutoSize
+
+Name         Path                       Description
+----         ----                       -----------
+Contabilidad E:\Compartido\Contabilidad            
+
+
+
+Name         AccountName AccessControlType AccessRight
+----         ----------- ----------------- -----------
+Contabilidad Everyone                Allow        Read
+
+

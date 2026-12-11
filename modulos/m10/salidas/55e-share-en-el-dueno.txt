@@ -1,0 +1,21 @@
+PS C:\> $o = (Get-ClusterGroup FS-CLU1).OwnerNode.Name; "Dueño de FS-CLU1: $o"
+Invoke-Command $o {
+  $v = Get-Volume -FileSystemLabel Archivos; if (-not $v.DriveLetter) { $v | Get-Partition | Set-Partition -NewDriveLetter F }
+  New-Item -ItemType Directory F:\Proyectos -Force | Out-Null
+  New-SmbShare -Name Proyectos -Path F:\Proyectos -ScopeName FS-CLU1 -FullAccess "TECHSYSTEMS\Domain Admins" -ChangeAccess "TECHSYSTEMS\Domain Users" | Format-Table Name,ScopeName,Path -AutoSize }
+Get-SmbShare -CimSession $o -ScopeName FS-CLU1 | Format-Table Name,ScopeName,Path,ContinuouslyAvailable -AutoSize
+Dueño de FS-CLU1: SRV2
+
+Name      ScopeName Path        
+----      --------- ----        
+Proyectos FS-CLU1   F:\Proyectos
+
+
+
+Name      ScopeName Path         ContinuouslyAvailable
+----      --------- ----         ---------------------
+F$        FS-CLU1   F:\                          False
+Proyectos FS-CLU1   F:\Proyectos                  True
+
+
+

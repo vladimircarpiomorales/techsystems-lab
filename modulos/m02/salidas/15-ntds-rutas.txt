@@ -1,0 +1,15 @@
+PS C:\> Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\NTDS\Parameters | Format-List "DSA Database file","Database log files path","DSA Working Directory"; Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters | Format-List SysVol
+
+
+DSA Database file       : C:\WINDOWS\NTDS\ntds.dit
+Database log files path : C:\WINDOWS\NTDS
+DSA Working Directory   : C:\WINDOWS\NTDS
+
+
+
+
+
+SysVol : C:\WINDOWS\SYSVOL\sysvol
+
+
+

@@ -1,0 +1,12 @@
+PS C:\> Set-ADUser sferrer -Title "Comercial senior" -Credential $c
+Disable-ADAccount sferrer -Credential $c
+Search-ADAccount -AccountDisabled -UsersOnly | Format-Table Name,SamAccountName,Enabled -AutoSize
+
+Name          SamAccountName Enabled
+----          -------------- -------
+Guest         Guest            False
+krbtgt        krbtgt           False
+krbtgt_11220  krbtgt_11220     False
+Sergio Ferrer sferrer          False
+
+

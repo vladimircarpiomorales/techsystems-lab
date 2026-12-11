@@ -1,0 +1,25 @@
+PS C:\> Set-SRPartnership -NewSourceComputerName SRV2 -SourceRGName RG-SRV2 -DestinationComputerName SRV1 -DestinationRGName RG-SRV1 -Confirm:$false
+do { Start-Sleep 10; $r = (Get-SRGroup -ComputerName SRV1 -Name RG-SRV1).Replicas } until ($r.ReplicationStatus -eq "ContinuouslyReplicating")
+Get-SRPartnership | Format-List SourceComputerName,DestinationComputerName
+$r | Format-List DataVolume,ReplicationStatus,NumOfBytesRemaining
+Get-Content G:\pedidos.txt
+"Pedido 1002 - escrito en SRV2" | Add-Content G:\pedidos.txt
+Write-VolumeCache -DriveLetter G; "caché de G: volcada a disco"
+
+
+SourceComputerName      : SRV2
+DestinationComputerName : SRV1
+
+
+
+
+
+DataVolume          : G:\
+ReplicationStatus   : ContinuouslyReplicating
+NumOfBytesRemaining : 0
+
+
+
+Pedido 1001 - TechSystems
+caché de G: volcada a disco
+

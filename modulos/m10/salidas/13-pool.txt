@@ -1,0 +1,26 @@
+PS C:\> $discos = Get-PhysicalDisk -CanPool $true | Where-Object SerialNumber -like "SRV1-D*"
+New-StoragePool -FriendlyName Pool1 -StorageSubSystemFriendlyName "Windows Storage*" -PhysicalDisks $discos | Format-Table FriendlyName,OperationalStatus,HealthStatus,IsPrimordial,@{n="GB";e={[math]::Round($_.Size/1GB,2)}},@{n="UsadoGB";e={[math]::Round($_.AllocatedSize/1GB,2)}} -AutoSize
+Get-StoragePool | Format-Table FriendlyName,IsPrimordial,OperationalStatus -AutoSize
+Get-StoragePool Pool1 | Get-PhysicalDisk | Sort-Object SerialNumber | Format-Table SerialNumber,Usage,MediaType,@{n="UsadoMB";e={$_.AllocatedSize/1MB}} -AutoSize
+
+FriendlyName OperationalStatus HealthStatus IsPrimordial    GB UsadoGB
+------------ ----------------- ------------ ------------    -- -------
+Pool1        OK                Healthy             False 61,93       1
+
+
+
+FriendlyName IsPrimordial OperationalStatus
+------------ ------------ -----------------
+Pool1               False OK               
+Primordial           True OK               
+
+
+
+SerialNumber Usage       MediaType   UsadoMB
+------------ -----       ---------   -------
+SRV1-D1      Auto-Select Unspecified     785
+SRV1-D2      Auto-Select Unspecified     785
+SRV1-D3      Auto-Select Unspecified     785
+SRV1-D4      Auto-Select Unspecified     785
+
+

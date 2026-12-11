@@ -1,0 +1,9 @@
+PS C:\> $cs = "C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies\PolicyDefinitions"
+Copy-Item C:\Windows\PolicyDefinitions $cs -Recurse
+"ADMX locales:  " + (Get-ChildItem C:\Windows\PolicyDefinitions -Filter *.admx).Count
+"ADMX central:  " + (Get-ChildItem $cs -Filter *.admx).Count
+"Idiomas (ADML): " + ((Get-ChildItem $cs -Directory).Name -join ", ")
+ADMX locales:  222
+ADMX central:  222
+Idiomas (ADML): en-US
+

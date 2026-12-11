@@ -1,0 +1,12 @@
+PS C:\> "--- límite de corrección en un miembro:"; w32tm /query /configuration | Select-String "MaxPosPhaseCorrection|MaxNegPhaseCorrection"
+Stop-Service w32time; Set-Date (Get-Date).AddDays(3) | Out-Null; "--- CLI adelantada 3 días: " + (Get-Date -f g)
+Start-Service w32time; w32tm /resync | Out-Null; Start-Sleep 5; "--- tras arrancar w32time y /resync: " + (Get-Date -f g)
+--- límite de corrección en un miembro:
+
+MaxNegPhaseCorrection: 4294967295 (Local)
+MaxPosPhaseCorrection: 4294967295 (Local)
+--- CLI adelantada 3 días: 12/12/2026 15:49
+--- tras arrancar w32time y /resync: 09/12/2026 15:50
+
+
+

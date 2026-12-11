@@ -1,0 +1,23 @@
+PS C:\> Get-NetIPsecMainModeSA | Format-List LocalEndpoint,RemoteEndpoint,@{n="Autenticacion";e={$_.LocalFirstId.AuthenticationMethod}},@{n="Yo";e={$_.LocalFirstId.Identity}},@{n="El";e={$_.RemoteFirstId.Identity}},CipherAlgorithm,HashAlgorithm,KeyModule
+Get-NetIPsecQuickModeSA | Format-Table Direction,EncapsulationMode,FirstTransformType,FirstIntegrityAlgorithm,FirstCipherAlgorithm,RemotePort,TransportLayerFilterName -AutoSize
+
+
+LocalEndpoint   : 192.168.80.50
+RemoteEndpoint  : 192.168.80.21
+Autenticacion   : Kerberos
+Yo              : host/CLI.techsystems.internal
+El              : host/SRV1.techsystems.internal
+CipherAlgorithm : AES128
+HashAlgorithm   : SHA1
+KeyModule       : AuthIP
+
+
+
+
+Direction EncapsulationMode FirstTransformType FirstIntegrityAlgorithm FirstCipherAlgorithm RemotePort TransportLayerFilterName
+--------- ----------------- ------------------ ----------------------- -------------------- ---------- ------------------------
+  Inbound         Transport            EspAuth                    SHA1                 None         80 TS-IPsec-Intranet       
+ Outbound         Transport            EspAuth                    SHA1                 None         80 TS-IPsec-Intranet       
+
+
+

@@ -1,0 +1,19 @@
+PS C:\> New-VirtualDisk -StoragePoolFriendlyName Pool1 -FriendlyName Nominas -ResiliencySettingName Mirror -Size 4GB | Get-Disk | Initialize-Disk -PartitionStyle GPT -PassThru | New-Partition -UseMaximumSize -DriveLetter B | Format-Volume -FileSystem NTFS -NewFileSystemLabel Nominas | Out-Null
+"Nóminas de diciembre" | Set-Content B:\nominas.txt
+$pw = ConvertTo-SecureString "Bitlocker.2026" -AsPlainText -Force
+Enable-BitLocker B: -PasswordProtector -Password $pw -EncryptionMethod XtsAes256 -UsedSpaceOnly | Out-Null
+Add-BitLockerKeyProtector B: -RecoveryPasswordProtector | Out-Null
+Get-BitLockerVolume B: | Format-List MountPoint,VolumeType,EncryptionMethod,VolumeStatus,EncryptionPercentage,ProtectionStatus,LockStatus,KeyProtector
+
+
+MountPoint           : B:
+VolumeType           : Data
+EncryptionMethod     : XtsAes256
+VolumeStatus         : FullyEncrypted
+EncryptionPercentage : 100
+ProtectionStatus     : On
+LockStatus           : Unlocked
+KeyProtector         : {Password, RecoveryPassword}
+
+
+

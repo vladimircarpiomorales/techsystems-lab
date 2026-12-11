@@ -1,0 +1,19 @@
+PS C:\> $o = (Get-ClusterGroup FS-CLU1).OwnerNode.Name
+Invoke-Command $o { Get-WinEvent -FilterHashtable @{LogName="System"; ProviderName="Microsoft-Windows-FailoverClustering"; Id=1194} -MaxEvents 1 | Format-List TimeCreated,Id,Message }
+
+
+TimeCreated : 08/12/2026 23:28:37
+Id          : 1194
+Message     : Cluster network name resource 'FS-CLU1' failed to create its associated computer object in domain 'techsystems.internal' during: Resource online.
+              
+              The text for the associated error code is: Cannot complete this function.
+              
+              
+              Please work with your domain administrator to ensure that:
+              - The cluster identity 'CLU1$' has Create Computer Objects permissions. By default all computer objects are created in the same container as the cluster identity 'CLU1$'.
+              - The quota for computer objects has not been reached.
+              - If there is an existing computer object, verify the Cluster Identity 'CLU1$' has 'Full Control' permission to that computer object using the Active Directory Users and Computers tool.
+
+
+
+

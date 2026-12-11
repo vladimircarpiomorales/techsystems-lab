@@ -1,0 +1,11 @@
+PS C:\> "--- C:\Windows\ntbtlog.txt:"; $l = Get-Content C:\Windows\ntbtlog.txt; "{0} líneas" -f $l.Count; $l | Select -First 4; "..."; $l | Select-String "Did not load" | Select -First 5
+bcdedit /deletevalue "{current}" bootlog
+--- C:\Windows\ntbtlog.txt:
+165 líneas
+12  9 2026 16:47:26.500
+BOOTLOG_LOADED \SystemRoot\system32\ntoskrnl.exe
+BOOTLOG_LOADED \SystemRoot\system32\hal.dll
+BOOTLOG_LOADED \SystemRoot\system32\kd.dll
+...
+The operation completed successfully.
+

@@ -1,0 +1,28 @@
+PS C:\> $b = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("`$t=(Get-Date).AddSeconds(60); while((Get-Date) -lt `$t){ [math]::Sqrt(7) | Out-Null }"))
+$q = Start-Process powershell.exe -ArgumentList "-NoProfile -EncodedCommand $b" -WindowStyle Hidden -PassThru; Start-Sleep 5
+"--- % Processor Time total y procesos (100 = un núcleo entero):"
+Get-Counter "\Processor(_Total)\% Processor Time","\Process(*)\% Processor Time" -SampleInterval 5 | % CounterSamples | ? { $_.InstanceName -notin "idle" } | Sort CookedValue -Desc | Select -First 6 | Format-Table Path,@{n="CPU %";e={[math]::Round($_.CookedValue,1)}} -AutoSize | Out-String -Width 200
+"--- y su PID para pararlo:"; Get-Counter "\Process(powershell*)\ID Process" | % CounterSamples | Format-Table InstanceName,CookedValue -AutoSize
+Stop-Process -Id $q.Id; "Parado el PID $($q.Id)"
+--- % Processor Time total y procesos (100 = un núcleo entero):
+
+Path                                          CPU %
+----                                          -----
+\\srv1\process(_total)\% processor time       194,7
+\\srv1\process(powershell#1)\% processor time    97
+\\srv1\processor(_total)\% processor time      57,1
+\\srv1\process(system)\% processor time         2,5
+\\srv1\process(svchost#26)\% processor time     2,5
+\\srv1\process(healthpih)\% processor time      1,2
+
+
+
+--- y su PID para pararlo:
+
+InstanceName CookedValue
+------------ -----------
+powershell          2116
+powershell          3572
+
+
+Parado el PID 2116

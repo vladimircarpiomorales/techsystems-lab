@@ -1,0 +1,10 @@
+PS C:\> Set-DhcpServerv4OptionValue -ComputerName srv2.techsystems.internal -DnsServer 192.168.80.10,192.168.80.11 -DnsDomain techsystems.internal
+Get-DhcpServerv4OptionValue -ComputerName srv2.techsystems.internal | Format-Table OptionId,Name,Value -AutoSize
+
+OptionId Name            Value                         
+-------- ----            -----                         
+      15 DNS Domain Name {techsystems.internal}        
+       6 DNS Servers     {192.168.80.10, 192.168.80.11}
+
+
+

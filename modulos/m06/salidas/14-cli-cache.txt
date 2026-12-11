@@ -1,0 +1,24 @@
+PS C:\> Clear-DnsClientCache; Resolve-DnsName www.techsystems.internal | Out-Null
+Get-DnsClientCache | Where-Object Entry -like "*techsystems*" | Format-Table Entry,RecordName,RecordType,Status,TimeToLive,Data -AutoSize
+(ipconfig /displaydns | Out-String) -split "\n\s*\n" | Where-Object { $_ -match "Record Name . . . . . : (www|intranet).techsystems.internal" }
+
+Entry                    RecordName RecordType Status TimeToLive Data                         
+-----                    ---------- ---------- ------ ---------- ----                         
+www.techsystems.internal                            0       3600 intranet.techsystems.internal
+www.techsystems.internal                            0       3600 192.168.80.21                
+
+
+    www.techsystems.internal
+    ----------------------------------------
+    Record Name . . . . . : www.techsystems.internal
+    Record Type . . . . . : 5
+    Time To Live  . . . . : 3600
+    Data Length . . . . . : 8
+    Section . . . . . . . : Answer
+    CNAME Record  . . . . : intranet.techsystems.internal
+    Record Name . . . . . : intranet.techsystems.internal
+    Record Type . . . . . : 1
+    Time To Live  . . . . : 3600
+    Data Length . . . . . : 4
+    Section . . . . . . . : Answer
+    A (Host) Record . . . : 192.168.80.21

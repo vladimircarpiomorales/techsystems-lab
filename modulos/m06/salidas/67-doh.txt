@@ -1,0 +1,41 @@
+PS C:\> Get-Command -Module DnsServer | Where-Object Name -match "Https|Encrypt|Doh" | Format-Table Name -AutoSize
+Get-Command -Module DnsClient | Where-Object Name -match "Doh" | Format-Table Name -AutoSize
+Get-DnsServerEncryptionProtocol 2>&1 | Out-String -Width 150
+Get-DnsClientDohServerAddress | Select-Object -First 5 | Format-Table ServerAddress,DohTemplate,AutoUpgrade -AutoSize
+
+Name                           
+----                           
+Get-DnsServerEncryptionProtocol
+Set-DnsServerEncryptionProtocol
+
+
+
+Name                            
+----                            
+Add-DnsClientDohServerAddress   
+Get-DnsClientDohServerAddress   
+Remove-DnsClientDohServerAddress
+Set-DnsClientDohServerAddress   
+
+
+Get-DnsServerEncryptionProtocol : The term 'Get-DnsServerEncryptionProtocol' is not recognized as the name of a cmdlet, function, script file, or 
+operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:3 char:1
++ Get-DnsServerEncryptionProtocol 2>&1 | Out-String -Width 150
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PS_DnsServerEncryptionProtocol:root/Microsoft/...ryptionProtocol) [Get-    
+DnsServerEncryptionProtocol], CimException
+    + FullyQualifiedErrorId : MI RESULT 6,Get-DnsServerEncryptionProtocol
+ 
+
+
+ServerAddress   DohTemplate                          AutoUpgrade
+-------------   -----------                          -----------
+149.112.112.112 https://dns.quad9.net/dns-query            False
+9.9.9.9         https://dns.quad9.net/dns-query            False
+8.8.8.8         https://dns.google/dns-query               False
+8.8.4.4         https://dns.google/dns-query               False
+1.1.1.1         https://cloudflare-dns.com/dns-query       False
+
+
+

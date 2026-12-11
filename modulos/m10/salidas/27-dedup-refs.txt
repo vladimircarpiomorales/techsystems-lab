@@ -1,0 +1,35 @@
+PS C:\> "--- dedup clásico en ReFS (M:):"; Enable-DedupVolume M: -UsageType Default | Format-Table Volume,Enabled -AutoSize
+Disable-DedupVolume M: | Out-Null
+"--- ReFS dedup de 2025:"; Get-Command Enable-ReFSDedup -ErrorAction SilentlyContinue | Format-Table Name,Source -AutoSize
+if (Get-Command Enable-ReFSDedup -ErrorAction SilentlyContinue) { Enable-ReFSDedup -Volume M: -Type Dedup; Get-ReFSDedupStatus -Volume M: | Format-List }
+--- dedup clásico en ReFS (M:):
+
+Volume Enabled
+------ -------
+M:        True
+
+
+--- ReFS dedup de 2025:
+
+Name             Source                      
+----             ------                      
+Enable-ReFSDedup Microsoft.ReFsDedup.Commands
+
+
+
+
+Volume           : M:
+Enabled          : True
+Type             : Dedup
+Status           : --
+Used             : 1,33 GiB
+Deduped          : 0 B
+ScannedOnLastRun : 0 B
+DedupedOnLastRun : 0 B
+FullRun          : False
+LastRunTime      : N/A
+LastRunDuration  : N/A
+NextRunTime      : N/A
+
+
+

@@ -1,0 +1,8 @@
+PS C:\> dsacls "OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal" /G "TECHSYSTEMS\CLU1`$:CC;computer" | Select-Object -Last 1
+dsacls "OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal" | Select-String "CLU1"
+The command completed successfully
+
+Allow TECHSYSTEMS\CLU1$               SPECIAL ACCESS for computer
+
+
+

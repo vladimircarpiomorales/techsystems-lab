@@ -1,0 +1,11 @@
+PS C:\> $h = New-Object PSCredential("TECHSYSTEMS\portega",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+Set-ADAccountPassword inavarro -Reset -NewPassword (ConvertTo-SecureString "Otr4.Clave" -AsPlainText -Force) -Credential $h
+Set-ADAccountPassword : Access is denied
+At line:2 char:1
++ Set-ADAccountPassword inavarro -Reset -NewPassword (ConvertTo-SecureS ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (inavarro:ADAccount) [Set-ADAccountPassword], UnauthorizedAccessExcept 
+   ion
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:System.UnauthorizedAccessException,Microsoft.ActiveDirectory.Manag 
+   ement.Commands.SetADAccountPassword
+ 

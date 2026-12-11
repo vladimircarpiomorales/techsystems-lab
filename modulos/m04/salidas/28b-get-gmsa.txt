@@ -1,0 +1,14 @@
+PS C:\> Get-ADServiceAccount gmsa-web -Properties DNSHostName,PrincipalsAllowedToRetrieveManagedPassword,ManagedPasswordIntervalInDays,msDS-SupportedEncryptionTypes | Format-List Name,SamAccountName,ObjectClass,DNSHostName,PrincipalsAllowedToRetrieveManagedPassword,ManagedPasswordIntervalInDays,msDS-SupportedEncryptionTypes
+
+
+Name                                       : gmsa-web
+SamAccountName                             : gmsa-web$
+ObjectClass                                : msDS-GroupManagedServiceAccount
+DNSHostName                                : gmsa-web.techsystems.internal
+PrincipalsAllowedToRetrieveManagedPassword : {CN=SRV1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal, 
+                                             CN=SRV2,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal}
+ManagedPasswordIntervalInDays              : {30}
+msDS-SupportedEncryptionTypes              : 28
+
+
+

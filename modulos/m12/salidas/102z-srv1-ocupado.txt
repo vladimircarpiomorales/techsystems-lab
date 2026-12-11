@@ -1,0 +1,11 @@
+PS C:\> Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer -Default
+$b = Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer
+"Ajustes: $(($b | Measure-Object).Count)"; $b | Group-Object { $_.Compliance.Status } | Format-Table Count,Name -AutoSize
+Get-OSConfigDriftControl | Format-List
+Cannot complete the operation because the system is busy. Wait a moment and try again.
+At C:\Program Files\WindowsPowerShell\Modules\Microsoft.OSConfig\1.4.16\Microsoft.OSConfig.psm1:4302 char:13
++             throw [UnavailableEnvironmentException]::new($Strings.Err ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (:) [], UnavailableEnvironmentException
+    + FullyQualifiedErrorId : Cannot complete the operation because the system is busy. Wait a moment and try again.
+ 

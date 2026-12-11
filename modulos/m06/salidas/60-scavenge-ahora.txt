@@ -1,0 +1,23 @@
+PS C:\> Start-DnsServerScavenging -Force -Verbose 4>&1
+Start-Sleep 10
+Get-WinEvent -FilterHashtable @{LogName="DNS Server";StartTime=(Get-Date).AddMinutes(-1)} -EA SilentlyContinue | Format-List TimeCreated,Id,Message
+@(Get-DnsServerResourceRecord -ZoneName techsystems.internal | Where-Object HostName -like "*Default-First-Site-Name*").Count
+Removing aged records on target DC1 server.
+
+
+TimeCreated : 08/12/2026 13:43:42
+Id          : 2502
+Message     : The DNS server has completed a scavenging cycle but no nodes were visited. Possible causes of this condition include: 
+               
+                1) No zones are configured for scavenging by this server. 
+                2) A scavenging cycle was performed within the last 30 minutes. 
+                3) An error occurred during scavenging. 
+               
+              The next scavenging cycle is scheduled to run in 168 hours. 
+               
+              The event data will contain the error code if there was an error during the scavenging cycle.
+
+
+
+5
+

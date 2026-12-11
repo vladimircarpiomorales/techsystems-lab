@@ -1,0 +1,12 @@
+PS C:\> Set-DnsServerPrimaryZone -Name techsystems.internal -SecureSecondaries TransferToSecureServers -SecondaryServers 192.168.80.21 -Notify NotifyServers -NotifyServers 192.168.80.21 -PassThru | Format-List ZoneName,SecureSecondaries,SecondaryServers,Notify,NotifyServers
+
+
+ZoneName          : techsystems.internal
+SecureSecondaries : TransferToSecureServers
+SecondaryServers  : 192.168.80.21
+Notify            : NotifyServers
+NotifyServers     : 192.168.80.21
+
+
+
+

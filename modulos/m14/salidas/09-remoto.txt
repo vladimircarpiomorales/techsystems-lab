@@ -1,0 +1,12 @@
+PS C:\> Get-Counter -ComputerName SRV1,SRV2 "\Processor(_Total)\% Processor Time","\Memory\Available MBytes" -MaxSamples 1 | % CounterSamples | Format-Table Path,@{n="Valor";e={[math]::Round($_.CookedValue,1)}} -AutoSize | Out-String -Width 200
+
+Path                                      Valor
+----                                      -----
+\\srv1\processor(_total)\% processor time   7,2
+\\srv2\processor(_total)\% processor time   4,2
+\\srv1\memory\available mbytes             2454
+\\srv2\memory\available mbytes            10109
+
+
+
+

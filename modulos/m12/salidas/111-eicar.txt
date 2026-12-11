@@ -1,0 +1,36 @@
+PS C:\> $e = "X5O!P%@AP[4\PZX54(P^)7CC)7}" + "`$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!`$H+H*"   # partido en dos: el fichero del guion no es una «muestra»
+Set-Content C:\Lab\eicar.txt $e -NoNewline -ErrorAction Continue
+"--- nada más escribirlo: $(Test-Path C:\Lab\eicar.txt)"; Start-Sleep 30
+"--- 30 s después: $(Test-Path C:\Lab\eicar.txt)"
+Get-MpThreatDetection | Select-Object -First 1 | Format-List InitialDetectionTime,ThreatID,ActionSuccess,Resources,ProcessName
+Get-MpThreat | Select-Object -First 1 | Format-List ThreatName,SeverityID,IsActive
+Get-WinEvent -LogName "Microsoft-Windows-Windows Defender/Operational" -MaxEvents 10 | Where-Object Id -in 1116,1117 | Select-Object -First 2 | Format-Table TimeCreated,Id,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -AutoSize -Wrap
+--- nada más escribirlo: True
+--- 30 s después: False
+
+
+InitialDetectionTime : 09/12/2026 12:19:00
+ThreatID             : 2147519003
+ActionSuccess        : True
+Resources            : {file:_C:\Lab\eicar.txt}
+ProcessName          : C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+
+
+
+
+
+ThreatName : Virus:DOS/EICAR_Test_File
+SeverityID : 5
+IsActive   : False
+
+
+
+
+TimeCreated           Id Mensaje                                                                                       
+-----------           -- -------                                                                                       
+09/12/2026 12:19:48 1117 Microsoft Defender Antivirus has detected malware or potentially unwanted software using      
+                         Defender security intelligence and applied the remediation action defined in the security     
+                         settings.                                                                                     
+09/12/2026 12:19:48 1116 Microsoft Defender Antivirus has detected malware or other potentially unwanted software.     
+
+

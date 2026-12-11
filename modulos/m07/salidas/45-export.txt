@@ -1,0 +1,19 @@
+PS C:\> Export-DhcpServer -File C:\Copias\dhcp-dc1.xml -Leases -Force
+Get-Item C:\Copias\dhcp-dc1.xml | Format-Table Name,Length -AutoSize
+Select-String -Path C:\Copias\dhcp-dc1.xml -Pattern "<ScopeId>|<IPAddress>|<ClientId>|<Mode>|<PartnerServer>|<LeaseDuration>" | ForEach-Object Line
+
+Name         Length
+----         ------
+dhcp-dc1.xml  34935
+
+
+        <ScopeId>192.168.80.0</ScopeId>
+        <LeaseDuration>1.00:00:00</LeaseDuration>
+            <IPAddress>192.168.80.50</IPAddress>
+            <ClientId>52-54-00-5a-cb-80</ClientId>
+            <IPAddress>192.168.80.50</IPAddress>
+            <ScopeId>192.168.80.0</ScopeId>
+            <ClientId>52-54-00-5a-cb-80</ClientId>
+        <ScopeId>192.168.90.0</ScopeId>
+        <LeaseDuration>08:00:00</LeaseDuration>
+

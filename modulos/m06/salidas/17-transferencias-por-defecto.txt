@@ -1,0 +1,12 @@
+PS C:\> Get-DnsServerZone techsystems.internal | Format-List ZoneName,SecureSecondaries,SecondaryServers,Notify,NotifyServers
+
+
+ZoneName          : techsystems.internal
+SecureSecondaries : NoTransfer
+SecondaryServers  : 
+Notify            : NotifyServers
+NotifyServers     : 
+
+
+
+

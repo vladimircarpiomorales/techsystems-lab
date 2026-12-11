@@ -1,0 +1,20 @@
+PS C:\> Add-DhcpServerv4Superscope -SuperscopeName "TechSystems" -ScopeId 192.168.80.0,192.168.90.0
+Get-DhcpServerv4Superscope | Format-Table SuperscopeName,ScopeId -AutoSize
+Remove-DhcpServerv4Superscope -SuperscopeName "TechSystems" -Confirm:$false
+Get-DhcpServerv4Superscope
+
+SuperscopeName ScopeId                     
+-------------- -------                     
+TechSystems    {192.168.80.0, 192.168.90.0}
+
+
+
+
+PSComputerName : DC1
+RunspaceId     : cfa1d3e4-7597-4c9c-9b73-06db5b0a8718
+ScopeId        : {192.168.80.0, 192.168.90.0}
+SuperscopeName : 
+
+
+
+

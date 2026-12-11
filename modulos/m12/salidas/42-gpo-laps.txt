@@ -1,0 +1,17 @@
+PS C:\> $g = New-GPO -Name "TS-LAPS" -Comment "Windows LAPS: contraseña del Administrator local en AD, cifrada"
+$k = "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS"
+@{BackupDirectory=2; PasswordComplexity=4; PasswordLength=20; PasswordAgeDays=30; ADPasswordEncryptionEnabled=1; ADEncryptedPasswordHistorySize=3}.GetEnumerator() | ForEach-Object { Set-GPRegistryValue -Guid $g.Id -Key $k -ValueName $_.Key -Type DWord -Value $_.Value | Out-Null }
+"OU=Servidores,OU=TechSystems","OU=Equipos,OU=Madrid,OU=TechSystems" | ForEach-Object { New-GPLink -Guid $g.Id -Target "$_,DC=techsystems,DC=internal" | Out-Null }
+Get-GPRegistryValue -Guid $g.Id -Key $k | Sort-Object ValueName | Format-Table ValueName,Type,Value -AutoSize
+
+ValueName                       Type Value
+---------                       ---- -----
+ADEncryptedPasswordHistorySize DWord     3
+ADPasswordEncryptionEnabled    DWord     1
+BackupDirectory                DWord     2
+PasswordAgeDays                DWord    30
+PasswordComplexity             DWord     4
+PasswordLength                 DWord    20
+
+
+

@@ -1,0 +1,32 @@
+PS C:\> Move-ClusterVirtualMachineRole -Name VMHA01 -Node SRV2 -MigrationType Live | Format-Table Name,OwnerNode,State -AutoSize
+Get-VM -ComputerName SRV2 VMHA01 | Format-Table ComputerName,Name,State,Uptime -AutoSize
+Move-ClusterGroup FS-CLU1 -Node SRV2 | Format-Table Name,OwnerNode,State -AutoSize
+Get-ClusterGroup | Format-Table Name,OwnerNode,State -AutoSize
+
+Name   OwnerNode  State
+----   ---------  -----
+VMHA01 SRV2      Online
+
+
+
+ComputerName Name     State Uptime          
+------------ ----     ----- ------          
+SRV2         VMHA01 Running 00:00:01.0970000
+
+
+
+Name    OwnerNode  State
+----    ---------  -----
+FS-CLU1 SRV2      Online
+
+
+
+Name              OwnerNode   State
+----              ---------   -----
+Available Storage SRV1      Offline
+Cluster Group     SRV1       Online
+FS-CLU1           SRV2       Online
+VMHA01            SRV2       Online
+
+
+

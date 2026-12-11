@@ -1,0 +1,23 @@
+PS C:\> Add-DnsServerConditionalForwarderZone -Name datacorp.internal -MasterServers 192.168.80.21 -ReplicationScope Forest; Get-DnsServerZone datacorp.internal | Format-List ZoneName,ZoneType,MasterServers,ReplicationScope; Resolve-DnsName _ldap._tcp.dc._msdcs.datacorp.internal -Type SRV
+
+
+ZoneName         : datacorp.internal
+ZoneType         : Forwarder
+MasterServers    : 192.168.80.21
+ReplicationScope : Forest
+
+
+
+
+Name                                     Type   TTL   Section    NameTarget                     Priority Weight Port
+----                                     ----   ---   -------    ----------                     -------- ------ ----
+_ldap._tcp.dc._msdcs.datacorp.internal   SRV    600   Answer     srv1.datacorp.internal         0        100    389 
+
+Name       : srv1.datacorp.internal
+QueryType  : A
+TTL        : 3600
+Section    : Additional
+IP4Address : 192.168.80.21
+
+
+

@@ -1,0 +1,3 @@
+PS C:\> Unlock-ADAccount portega; (Get-ADUser portega -Properties LockedOut).LockedOut
+False
+

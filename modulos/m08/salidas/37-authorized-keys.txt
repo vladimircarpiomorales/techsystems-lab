@@ -1,0 +1,9 @@
+PS C:\> Set-Content C:\ProgramData\ssh\administrators_authorized_keys -Value 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFFL6MxEl9J7w/annUhIASIUTqBWVv8xx5I44BJbLVLp az802-lab' -Encoding ascii
+icacls.exe C:\ProgramData\ssh\administrators_authorized_keys /inheritance:r /grant 'Administrators:F' /grant 'SYSTEM:F'
+icacls.exe C:\ProgramData\ssh\administrators_authorized_keys
+processed file: C:\ProgramData\ssh\administrators_authorized_keys
+Successfully processed 1 files; Failed processing 0 files
+C:\ProgramData\ssh\administrators_authorized_keys NT AUTHORITY\SYSTEM:(F)
+                                                  BUILTIN\Administrators:(F)
+
+Successfully processed 1 files; Failed processing 0 files

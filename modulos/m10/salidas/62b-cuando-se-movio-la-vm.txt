@@ -1,0 +1,62 @@
+PS C:\> Get-ClusterNode | Format-Table Name,State -AutoSize
+Get-Cluster | Format-List Name,ResiliencyLevel,ResiliencyDefaultPeriod,QuarantineThreshold,QuarantineDuration
+Get-WinEvent -FilterHashtable @{LogName="Microsoft-Windows-FailoverClustering/Operational"; StartTime=(Get-Date).AddMinutes(-25)} | Where-Object { $_.Message -match "VMHA01|FS-CLU1" -and $_.Id -in 1201,1641,1153,1204 } | Sort-Object TimeCreated | Format-Table TimeCreated,Id,@{n="Mensaje";e={$_.Message.Substring(0,[math]::Min(110,$_.Message.Length))}} -AutoSize -Wrap
+Get-WinEvent -FilterHashtable @{LogName="System"; ProviderName="Microsoft-Windows-FailoverClustering"; StartTime=(Get-Date).AddMinutes(-25)} | Where-Object Id -in 1135,1673,1681,1682,1069,1205 | Sort-Object TimeCreated | Format-Table TimeCreated,Id,@{n="Mensaje";e={$_.Message.Substring(0,[math]::Min(110,$_.Message.Length))}} -AutoSize -Wrap
+
+Name State
+---- -----
+SRV1    Up
+SRV2    Up
+
+
+
+
+Name                    : CLU1
+ResiliencyLevel         : AlwaysIsolate
+ResiliencyDefaultPeriod : 240
+QuarantineThreshold     : 3
+QuarantineDuration      : 7200
+
+
+
+
+TimeCreated           Id Mensaje                                                                                                       
+-----------           -- -------                                                                                                       
+08/12/2026 23:27:10 1201 The Cluster service successfully brought the clustered role 'FS-CLU1' online.                                 
+08/12/2026 23:27:12 1204 The Cluster service successfully brought the clustered role 'FS-CLU1' offline.                                
+08/12/2026 23:27:17 1153 The Cluster service is attempting to fail over the clustered role 'FS-CLU1' from node 'SRV1' to node 'SRV2'.  
+08/12/2026 23:27:17 1204 The Cluster service successfully brought the clustered role 'FS-CLU1' offline.                                
+08/12/2026 23:27:17 1641 Clustered role 'FS-CLU1' is moving from cluster node 'SRV1' to cluster node 'SRV2'. Move reason string: 'Failo
+08/12/2026 23:28:24 1201 The Cluster service successfully brought the clustered role 'FS-CLU1' online.                                 
+08/12/2026 23:28:26 1204 The Cluster service successfully brought the clustered role 'FS-CLU1' offline.                                
+08/12/2026 23:28:31 1153 The Cluster service is attempting to fail over the clustered role 'FS-CLU1' from node 'SRV1' to node 'SRV2'.  
+08/12/2026 23:28:32 1204 The Cluster service successfully brought the clustered role 'FS-CLU1' offline.                                
+08/12/2026 23:28:32 1641 Clustered role 'FS-CLU1' is moving from cluster node 'SRV1' to cluster node 'SRV2'. Move reason string: 'Failo
+08/12/2026 23:31:07 1201 The Cluster service successfully brought the clustered role 'VMHA01' online.                                  
+08/12/2026 23:31:07 1204 The Cluster service successfully brought the clustered role 'VMHA01' offline.                                 
+08/12/2026 23:31:09 1204 The Cluster service successfully brought the clustered role 'VMHA01' offline.                                 
+08/12/2026 23:31:09 1201 The Cluster service successfully brought the clustered role 'VMHA01' online.                                  
+08/12/2026 23:31:23 1204 The Cluster service successfully brought the clustered role 'VMHA01' offline.                                 
+08/12/2026 23:31:23 1641 Clustered role 'VMHA01' is moving from cluster node 'SRV1' to cluster node 'SRV2'. Move reason string: 'RPC AP
+08/12/2026 23:31:44 1641 Clustered role 'FS-CLU1' is moving from cluster node 'SRV1' to cluster node 'SRV1'.                           
+08/12/2026 23:31:48 1201 The Cluster service successfully brought the clustered role 'FS-CLU1' online.                                 
+08/12/2026 23:35:44 1641 Clustered role 'VMHA01' is moving from cluster node 'SRV1' to cluster node 'SRV1'.                            
+08/12/2026 23:35:45 1201 The Cluster service successfully brought the clustered role 'VMHA01' online.                                  
+
+
+
+TimeCreated           Id Mensaje                                                                                                       
+-----------           -- -------                                                                                                       
+08/12/2026 23:27:16 1069 Cluster resource 'FS-CLU1' of type 'Network Name' in clustered role 'FS-CLU1' failed. The error code was '0x3e
+08/12/2026 23:27:17 1069 Cluster resource 'FS-CLU1' of type 'Network Name' in clustered role 'FS-CLU1' failed. The error code was '0x3e
+08/12/2026 23:27:17 1205 The Cluster service failed to bring clustered role 'FS-CLU1' completely online or offline. One or more resourc
+08/12/2026 23:28:31 1069 Cluster resource 'FS-CLU1' of type 'Network Name' in clustered role 'FS-CLU1' failed. The error code was '0x3e
+08/12/2026 23:28:31 1069 Cluster resource 'FS-CLU1' of type 'Network Name' in clustered role 'FS-CLU1' failed. The error code was '0x3e
+08/12/2026 23:28:31 1205 The Cluster service failed to bring clustered role 'FS-CLU1' completely online or offline. One or more resourc
+08/12/2026 23:31:44 1135 Cluster node 'SRV2' was removed from the active failover cluster membership. The Cluster service on this node 
+08/12/2026 23:31:44 1681 Virtual machines on node 'SRV2' have entered an unmonitored state. The virtual machines health will be monitor
+08/12/2026 23:31:44 1673 Cluster node 'SRV2' has entered the isolated state.                                                           
+08/12/2026 23:35:44 1682 Virtual machine 'VMHA01' which was unmonitored on the isolated node 'SRV1' has been failed over to another nod
+
+
+

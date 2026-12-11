@@ -1,0 +1,16 @@
+PS C:\> $m = Get-ProcessMitigation -System
+[pscustomobject]@{DEP=$m.Dep.Enable; ASLR_ForceRelocate=$m.Aslr.ForceRelocateImages; ASLR_BottomUp=$m.Aslr.BottomUp; ASLR_HighEntropy=$m.Aslr.HighEntropy; CFG=$m.Cfg.Enable; SEHOP=$m.SEHOP.Enable; HeapTerminate=$m.Heap.TerminateOnError} | Format-List
+"--- programas con ajustes propios: $((Get-ProcessMitigation | Measure-Object).Count)"
+
+
+DEP                : NOTSET
+ASLR_ForceRelocate : NOTSET
+ASLR_BottomUp      : NOTSET
+ASLR_HighEntropy   : NOTSET
+CFG                : NOTSET
+SEHOP              : NOTSET
+HeapTerminate      : NOTSET
+
+
+
+--- programas con ajustes propios: 18

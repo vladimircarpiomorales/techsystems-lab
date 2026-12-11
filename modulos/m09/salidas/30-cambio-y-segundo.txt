@@ -1,0 +1,25 @@
+PS C:\> Invoke-Command -VMName WEB01 -Credential $g { Set-Content C:\cambio.txt "hecho después del checkpoint"; New-LocalUser temporal -NoPassword | Out-Null; Get-LocalUser temporal | Format-Table Name,Enabled -AutoSize }
+Checkpoint-VM WEB01 -SnapshotName "despues-de-cambio"
+Get-VMSnapshot WEB01 | Format-Table Name,ParentSnapshotName,SnapshotType -AutoSize
+Get-ChildItem C:\Hyper-V\Discos\WEB01* | Format-Table Name,@{n="MB";e={[int]($_.Length/1MB)}} -AutoSize
+
+Name     Enabled
+----     -------
+temporal    True
+
+
+
+Name              ParentSnapshotName SnapshotType
+----              ------------------ ------------
+antes-de-cambio                          Standard
+despues-de-cambio antes-de-cambio        Standard
+
+
+
+Name                                               MB
+----                                               --
+WEB01.vhdx                                       9182
+WEB01_65105DB1-BCF6-41D6-BF43-E75CB80ADF00.avhdx 1155
+WEB01_8A81BE42-A32C-47CC-A7A3-A1A536B6504C.avhdx  260
+
+

@@ -1,0 +1,8 @@
+PS C:\> dsacls "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" /I:S /G "TECHSYSTEMS\GG-Soporte:CA;Reset Password;user" "TECHSYSTEMS\GG-Soporte:RPWP;pwdLastSet;user" "TECHSYSTEMS\GG-Soporte:RPWP;lockoutTime;user" | Select-String -Pattern "GG-Soporte|successfully"
+
+Allow TECHSYSTEMS\GG-Soporte          Reset Password
+Allow TECHSYSTEMS\GG-Soporte          SPECIAL ACCESS for pwdLastSet
+Allow TECHSYSTEMS\GG-Soporte          SPECIAL ACCESS for lockoutTime
+The command completed successfully
+
+

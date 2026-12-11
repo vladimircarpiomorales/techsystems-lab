@@ -1,0 +1,23 @@
+PS C:\> Get-WinEvent -ListLog Application,System,Security,Setup,ForwardedEvents,"Microsoft-Windows-GroupPolicy/Operational" | Format-Table LogName,@{n="MaxMB";e={$_.MaximumSizeInBytes/1MB}},LogMode,RecordCount,IsEnabled -AutoSize | Out-String -Width 200
+"--- cuántos registros hay (clásicos y de Applications and Services):"; (Get-WinEvent -ListLog *).Count
+wevtutil gl Security | Select-String "retention|autoBackup|maxSize"
+
+LogName                                   MaxMB  LogMode RecordCount IsEnabled
+-------                                   -----  ------- ----------- ---------
+Application                                  32 Circular       12393      True
+System                                       32 Circular       10472      True
+Security                                    192 Circular       24111      True
+Setup                                        32 Circular         216      True
+ForwardedEvents                              20 Circular                 False
+Microsoft-Windows-GroupPolicy/Operational     4 Circular        1672      True
+
+
+
+--- cuántos registros hay (clásicos y de Applications and Services):
+537
+
+  retention: false
+  autoBackup: false
+  maxSize: 201326592
+
+

@@ -1,0 +1,19 @@
+PS C:\> $s = Get-Date; wecutil rs TS-Avisos; Start-Sleep 30
+Get-WinEvent -FilterHashtable @{LogName="Microsoft-Windows-WinRM/Operational"; StartTime=$s} | Sort TimeCreated | ? Id -in 145,138,161,142 | Format-Table @{n="Hora";e={$_.TimeCreated.ToString("HH:mm:ss.fff")}},Id,@{n="Mensaje";e={($_.Message -replace "\s+"," ").Substring(0,[Math]::Min(110,$_.Message.Length))}} -AutoSize | Out-String -Width 200
+"--- ¿llega al 5985 por la red? (como Test-NetConnection)"; (Test-NetConnection CLI.techsystems.internal -Port 5985 -WarningAction SilentlyContinue).TcpTestSucceeded
+﻿
+Hora          Id Mensaje                                                                                                       
+----          -- -------                                                                                                       
+15:32:53.523 145 WSMan operation CollectorPushSubscription started with resourceUri http://schemas.microsoft.com/wbem/wsman/1/w
+15:32:53.544 145 WSMan operation CollectorPushSubscription started with resourceUri http://schemas.microsoft.com/wbem/wsman/1/w
+15:33:14.575 138 The client got a timeout from the network layer (ERROR_WINHTTP_TIMEOUT)                                       
+15:33:14.577 161 WinRM cannot complete the operation. Verify that the specified computer name is valid, that the computer is ac
+15:33:14.577 142 WSMan operation PushSubscribe failed, error code 2150859046                                                   
+15:33:14.591 138 The client got a timeout from the network layer (ERROR_WINHTTP_TIMEOUT)                                       
+15:33:14.592 161 WinRM cannot complete the operation. Verify that the specified computer name is valid, that the computer is ac
+15:33:14.592 142 WSMan operation PushSubscribe failed, error code 2150859046                                                   
+
+
+
+--- ¿llega al 5985 por la red? (como Test-NetConnection)
+True

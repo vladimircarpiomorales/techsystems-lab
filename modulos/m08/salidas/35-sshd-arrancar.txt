@@ -1,0 +1,31 @@
+PS C:\> Set-Service sshd -StartupType Automatic; Start-Service sshd
+Get-Service sshd | Format-Table Name,Status,StartType -AutoSize
+Get-NetTCPConnection -LocalPort 22 -State Listen | Format-Table LocalAddress,LocalPort,State -AutoSize
+Get-NetFirewallRule -Name *OpenSSH* | Format-Table Name,Enabled,Profile -AutoSize
+Get-Content C:\ProgramData\ssh\sshd_config | Select-String -Pattern "^(Match|\s+AuthorizedKeysFile|PasswordAuthentication|#PasswordAuthentication|Subsystem)"
+
+Name  Status StartType
+----  ------ ---------
+sshd Running Automatic
+
+
+
+LocalAddress LocalPort  State
+------------ ---------  -----
+::                  22 Listen
+0.0.0.0             22 Listen
+
+
+
+Name                  Enabled Profile
+----                  ------- -------
+OpenSSH-Server-In-TCP    True Private
+
+
+
+#PasswordAuthentication yes
+Subsystem	sftp	sftp-server.exe
+Match Group administrators
+       AuthorizedKeysFile __PROGRAMDATA__/ssh/administrators_authorized_keys
+
+

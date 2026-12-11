@@ -1,0 +1,12 @@
+PS C:\> nltest /dsgetsite; nltest /dsgetdc:techsystems.internal /site:Valencia
+Valencia
+The command completed successfully
+           DC: \\DC2.techsystems.internal
+      Address: \\192.168.80.11
+     Dom Guid: 472509fa-7369-4b6b-b649-ed3a336f2590
+     Dom Name: techsystems.internal
+  Forest Name: techsystems.internal
+ Dc Site Name: Valencia
+Our Site Name: Valencia
+        Flags: GC DS LDAP KDC TIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST DS_13
+The command completed successfully

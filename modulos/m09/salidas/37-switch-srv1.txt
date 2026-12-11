@@ -1,0 +1,32 @@
+PS C:\> Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias Ethernet | Format-Table InterfaceAlias,IPAddress,PrefixOrigin -AutoSize
+New-VMSwitch -Name Externo -NetAdapterName Ethernet -AllowManagementOS $true | Out-Null
+Start-Sleep 10
+Get-VMSwitch | Format-Table Name,SwitchType,AllowManagementOS -AutoSize
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object InterfaceAlias -notlike Loopback* | Format-Table InterfaceAlias,IPAddress,PrefixOrigin -AutoSize
+Get-DnsClientServerAddress -AddressFamily IPv4 -InterfaceAlias "vEthernet (Externo)" | Format-Table InterfaceAlias,ServerAddresses -AutoSize
+New-Item V:\Hyper-V -ItemType Directory -Force | Out-Null
+Set-VMHost -VirtualMachinePath V:\Hyper-V -VirtualHardDiskPath V:\Hyper-V
+
+InterfaceAlias IPAddress     PrefixOrigin
+-------------- ---------     ------------
+Ethernet       192.168.80.21       Manual
+
+
+
+Name    SwitchType AllowManagementOS
+----    ---------- -----------------
+Externo   External              True
+
+
+
+InterfaceAlias      IPAddress     PrefixOrigin
+--------------      ---------     ------------
+vEthernet (Externo) 192.168.80.21       Manual
+
+
+
+InterfaceAlias      ServerAddresses
+--------------      ---------------
+vEthernet (Externo) {192.168.80.10}
+
+

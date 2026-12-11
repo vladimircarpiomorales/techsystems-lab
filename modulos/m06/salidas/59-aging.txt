@@ -1,0 +1,33 @@
+PS C:\> Set-DnsServerZoneAging -Name techsystems.internal -Aging $true -NoRefreshInterval 7.00:00:00 -RefreshInterval 7.00:00:00 -PassThru | Format-List ZoneName,AgingEnabled,NoRefreshInterval,RefreshInterval,ScavengeServers,AvailForScavengeTime
+Set-DnsServerScavenging -ScavengingState $true -ScavengingInterval 7.00:00:00 -PassThru | Format-List ScavengingState,ScavengingInterval,LastScavengeTime
+Get-DnsServerScavenging | Format-List ScavengingState,ScavengingInterval,NoRefreshInterval,RefreshInterval,LastScavengeTime
+
+
+ZoneName             : techsystems.internal
+AgingEnabled         : True
+NoRefreshInterval    : 7.00:00:00
+RefreshInterval      : 7.00:00:00
+ScavengeServers      : 
+AvailForScavengeTime : 15/12/2026 13:00:00
+
+
+
+
+
+ScavengingState    : True
+ScavengingInterval : 7.00:00:00
+LastScavengeTime   : 
+
+
+
+
+
+ScavengingState    : True
+ScavengingInterval : 7.00:00:00
+NoRefreshInterval  : 7.00:00:00
+RefreshInterval    : 7.00:00:00
+LastScavengeTime   : 
+
+
+
+

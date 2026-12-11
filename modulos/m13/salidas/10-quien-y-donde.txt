@@ -1,0 +1,39 @@
+PS C:\> Search-ADAccount -LockedOut | Format-Table SamAccountName,LockedOut -AutoSize
+Get-ADUser portega -Server DC1 -Properties LockedOut,badPwdCount,lockoutTime,AccountLockoutTime | Format-List LockedOut,badPwdCount,AccountLockoutTime
+Get-WinEvent -FilterHashtable @{LogName="Security";Id=4740} -MaxEvents 1 | Format-List TimeCreated,Id,Message
+
+SamAccountName LockedOut
+-------------- ---------
+portega             True
+
+
+
+
+LockedOut          : True
+badPwdCount        : 3
+AccountLockoutTime : 09/12/2026 13:14:16
+
+
+
+
+
+TimeCreated : 09/12/2026 13:14:16
+Id          : 4740
+Message     : A user account was locked out.
+              
+              Subject:
+              	Security ID:		S-1-5-18
+              	Account Name:		DC1$
+              	Account Domain:		TECHSYSTEMS
+              	Logon ID:		0x3E7
+              
+              Account That Was Locked Out:
+              	Security ID:		S-1-5-21-3693885749-734465137-2191804498-1107
+              	Account Name:		portega
+              
+              Additional Information:
+              	Caller Computer Name:	CLI
+
+
+
+

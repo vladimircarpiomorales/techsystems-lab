@@ -1,0 +1,28 @@
+PS C:\> Get-DnsServerCache | Format-List MaxTTL,MaxNegativeTTL,LockingPercent,EnablePollutionProtection,StoreEmptyAuthenticationResponse
+Show-DnsServerCache | Where-Object HostName -match "debian|microsoft|socios" | Select-Object -First 8 | Format-Table HostName,RecordType,TimeToLive -AutoSize
+Clear-DnsServerCache -Force; "Tras Clear-DnsServerCache: " + (Show-DnsServerCache | Where-Object HostName -match "debian|microsoft").Count + " entradas de debian/microsoft"
+
+
+MaxTTL                           : 1.00:00:00
+MaxNegativeTTL                   : 00:15:00
+LockingPercent                   : 100
+EnablePollutionProtection        : True
+StoreEmptyAuthenticationResponse : True
+
+
+
+
+HostName                      RecordType TimeToLive
+--------                      ---------- ----------
+v10.events.data.microsoft.com CNAME      00:01:54  
+fe2cr.update.microsoft.com    CNAME      00:59:50  
+portal.socios.internal        A          00:59:58  
+www.debian.org                A          00:01:38  
+www.debian.org                A          00:01:38  
+www.debian.org                AAAA       00:00:54  
+www.debian.org                AAAA       00:00:54  
+www.debian.org                AAAA       00:00:54  
+
+
+Tras Clear-DnsServerCache: 0 entradas de debian/microsoft
+

@@ -1,0 +1,26 @@
+PS C:\> net use \\srv1\Contabilidad /user:TECHSYSTEMS\sferrer Pa55w.rd | Out-Null
+"--- sferrer (DL-Contabilidad-RO) lee:"; Get-Content \\srv1\Contabilidad\balance.txt
+"--- sferrer escribe:"; Set-Content \\srv1\Contabilidad\sferrer.txt "hola"
+net use * /delete /y 2>&1 | Out-Null
+net use \\srv1\Contabilidad /user:TECHSYSTEMS\portega Pa55w.rd | Out-Null
+"--- portega (sin grupos) lista:"; Get-ChildItem \\srv1\Contabilidad
+net use * /delete /y 2>&1 | Out-Null
+--- sferrer (DL-Contabilidad-RO) lee:
+Balance 2026
+--- sferrer escribe:
+Set-Content : Access to the path '\\srv1\Contabilidad\sferrer.txt' is denied.
+At line:3 char:25
++ ... sferrer escribe:"; Set-Content \\srv1\Contabilidad\sferrer.txt "hola"
++                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Contabilidad\sferrer.txt:String) [Set-Content], UnauthorizedAc    cessException
+    + FullyQualifiedErrorId : GetContentWriterUnauthorizedAccessError,Microsoft.PowerShell.Commands.SetContentCommand
+ 
+--- portega (sin grupos) lista:
+Get-ChildItem : Access to the path '\\srv1\Contabilidad' is denied.
+At line:6 char:36
++ "--- portega (sin grupos) lista:"; Get-ChildItem \\srv1\Contabilidad
++                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Contabilidad:String) [Get-ChildItem], UnauthorizedAccessExcept    ion
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+

@@ -1,0 +1,16 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+Get-NetIPsecMainModeSA | Remove-NetIPsecMainModeSA -ErrorAction SilentlyContinue
+Test-NetConnection srv1 -Port 5985 -InformationLevel Quiet
+Test-NetConnection dc1 -Port 389 -InformationLevel Quiet
+Get-NetIPsecMainModeSA | Format-Table RemoteEndpoint,@{n="El";e={$_.RemoteFirstId.Identity}},@{n="Autenticacion";e={$_.RemoteFirstId.AuthenticationMethod}} -AutoSize
+Get-NetIPsecQuickModeSA | Format-Table Direction,RemoteEndpoint,RemotePort,FirstTransformType,TransportLayerFilterName -AutoSize
+True
+True
+
+Direction RemoteEndpoint RemotePort FirstTransformType TransportLayerFilterName
+--------- -------------- ---------- ------------------ ------------------------
+  Inbound 192.168.80.21                        EspAuth TS-Aislamiento (Request)
+ Outbound 192.168.80.21                        EspAuth TS-Aislamiento (Request)
+
+
+

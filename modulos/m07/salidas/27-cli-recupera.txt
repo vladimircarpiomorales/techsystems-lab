@@ -1,0 +1,8 @@
+PS C:\> ipconfig /renew | Out-Null
+Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias Ethernet* | Format-Table IPAddress,PrefixOrigin,AddressState -AutoSize
+
+IPAddress     PrefixOrigin AddressState
+---------     ------------ ------------
+192.168.80.50         Dhcp    Preferred
+
+

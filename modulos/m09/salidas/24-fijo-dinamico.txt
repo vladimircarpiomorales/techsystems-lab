@@ -1,0 +1,10 @@
+PS C:\> New-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx -SizeBytes 2GB -Dynamic | Out-Null
+New-VHD C:\Hyper-V\Discos\datos-fijo.vhdx -SizeBytes 2GB -Fixed | Out-Null
+Get-VHD C:\Hyper-V\Discos\datos-*.vhdx | Format-Table Path,VhdType,@{n="SizeMB";e={$_.Size/1MB}},@{n="FileSizeMB";e={[int]($_.FileSize/1MB)}},LogicalSectorSize,PhysicalSectorSize -AutoSize
+
+Path                                  VhdType SizeMB FileSizeMB LogicalSectorSize PhysicalSectorSize
+----                                  ------- ------ ---------- ----------------- ------------------
+C:\Hyper-V\Discos\datos-dinamico.vhdx Dynamic   2048          4               512               4096
+C:\Hyper-V\Discos\datos-fijo.vhdx       Fixed   2048       2052               512               4096
+
+

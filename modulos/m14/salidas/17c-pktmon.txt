@@ -1,0 +1,42 @@
+PS C:\> pktmon filter remove | Out-Null
+pktmon filter add CLI -i 192.168.80.50
+pktmon filter add DC2 -i 192.168.80.11
+pktmon start --capture --comp nics --file-name C:\Users\Public\wec.etl
+wecutil rs TS-Avisos; Start-Sleep 30
+pktmon stop
+pktmon etl2pcap C:\Users\Public\wec.etl -o C:\Users\Public\wec.pcapng
+pktmon filter remove
+Filter added.
+Filter added.
+
+Logger Parameters:
+    Logger name:        PktMon
+    Logging mode:       Circular
+    Log file:           C:\Users\Public\wec.etl
+    Max file size:      512 MB
+    Memory used:        64 MB
+
+Collected Data:
+    Packet counters, packet capture
+
+Capture Type:
+    All packets
+
+Monitored Components:
+    Network adapters
+
+Packet Filters:
+     # Name IP Address    
+     - ---- ----------    
+     1 CLI  192.168.80.50 
+     2 DC2  192.168.80.11 
+﻿Flushing logs...
+Merging metadata...
+Log file: C:\Users\Public\wec.etl (No events lost)
+Processing...
+
+Packets total:       448
+Packet drop count:   0
+Packets formatted:   448
+Formatted file:      C:\Users\Public\wec.pcapng
+Removed all filters.

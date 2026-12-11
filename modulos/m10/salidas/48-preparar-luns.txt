@@ -1,0 +1,19 @@
+PS C:\> Get-Disk | Where-Object BusType -eq iSCSI | Sort-Object Size | ForEach-Object -Begin { $n = "Testigo","Archivos","VMs"; $i = 0 } -Process {
+  $_ | Set-Disk -IsOffline $false; $_ | Initialize-Disk -PartitionStyle GPT
+  $_ | New-Partition -UseMaximumSize | Format-Volume -FileSystem NTFS -NewFileSystemLabel $n[$i] | Out-Null; $i++ }
+Get-Disk | Where-Object BusType -eq iSCSI | Get-Partition | Get-Volume | Format-Table FileSystemLabel,FileSystem,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+Get-IscsiSession | Format-Table TargetNodeAddress,InitiatorNodeAddress,IsConnected,IsPersistent,NumberOfConnections -AutoSize
+
+FileSystemLabel FileSystem    GB
+--------------- ----------    --
+Testigo         NTFS        0,98
+VMs             NTFS       19,98
+Archivos        NTFS        9,98
+
+
+
+TargetNodeAddress                         InitiatorNodeAddress                                IsConnected IsPersistent
+-----------------                         --------------------                                ----------- ------------
+iqn.1991-05.com.microsoft:dc2-clu1-target iqn.1991-05.com.microsoft:srv1.techsystems.internal        True         True
+
+

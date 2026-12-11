@@ -1,0 +1,24 @@
+PS C:\> Get-CimInstance Win32_OSRecoveryConfiguration | Format-List DebugInfoType,DebugFilePath,MiniDumpDirectory,AutoReboot,OverwriteExistingDebugFile
+"--- DebugInfoType: 0 nada, 1 completo, 2 kernel, 3 small (minidump), 7 automático"
+Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\CrashControl | Format-List CrashDumpEnabled,DumpFile,MinidumpDir,AutoReboot
+
+
+DebugInfoType              : 7
+DebugFilePath              : %SystemRoot%\MEMORY.DMP
+MiniDumpDirectory          : %SystemRoot%\Minidump
+AutoReboot                 : True
+OverwriteExistingDebugFile : True
+
+
+
+--- DebugInfoType: 0 nada, 1 completo, 2 kernel, 3 small (minidump), 7 automático
+
+
+CrashDumpEnabled : 7
+DumpFile         : C:\WINDOWS\MEMORY.DMP
+MinidumpDir      : C:\WINDOWS\Minidump
+AutoReboot       : 1
+
+
+
+

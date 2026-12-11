@@ -1,0 +1,15 @@
+PS C:\> Get-ADComputer RODC1 -Properties PrimaryGroupID,msDS-RevealOnDemandGroup,msDS-NeverRevealGroup,ManagedBy | Format-List Name,DistinguishedName,PrimaryGroupID,ManagedBy,msDS-RevealOnDemandGroup,msDS-NeverRevealGroup
+
+
+Name                     : RODC1
+DistinguishedName        : CN=RODC1,OU=Domain Controllers,DC=techsystems,DC=internal
+PrimaryGroupID           : 521
+ManagedBy                : CN=Administrator,CN=Users,DC=techsystems,DC=internal
+msDS-RevealOnDemandGroup : {CN=Allowed RODC Password Replication Group,CN=Users,DC=techsystems,DC=internal}
+msDS-NeverRevealGroup    : {CN=Denied RODC Password Replication Group,CN=Users,DC=techsystems,DC=internal, CN=Account 
+                           Operators,CN=Builtin,DC=techsystems,DC=internal, CN=Server 
+                           Operators,CN=Builtin,DC=techsystems,DC=internal, CN=Backup 
+                           Operators,CN=Builtin,DC=techsystems,DC=internal...}
+
+
+

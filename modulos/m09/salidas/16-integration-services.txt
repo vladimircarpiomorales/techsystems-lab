@@ -1,0 +1,12 @@
+PS C:\> Get-VMIntegrationService -VMName WEB01 | Format-Table Name,Enabled,PrimaryStatusDescription -AutoSize
+
+Name                    Enabled PrimaryStatusDescription
+----                    ------- ------------------------
+Guest Service Interface   False OK                      
+Heartbeat                  True OK                      
+Key-Value Pair Exchange    True OK                      
+Shutdown                   True OK                      
+Time Synchronization       True OK                      
+VSS                        True OK                      
+
+

@@ -1,0 +1,18 @@
+PS C:\> repadmin /showobjmeta DC2 "OU=PruebaReplica,DC=techsystems,DC=internal"
+
+7 entries.
+Loc.USN                           Originating DSA  Org.USN  Org.Time/Date        Ver Attribute
+=======                           =============== ========= =============        === =========
+  16524                                Madrid\DC1     16545 2026-12-08 09:45:10    1 objectClass
+  16524                              Valencia\DC2     16524 2026-12-08 09:45:12    1 ou
+  16524                                Madrid\DC1     16545 2026-12-08 09:45:10    1 instanceType
+  16524                                Madrid\DC1     16545 2026-12-08 09:45:10    1 whenCreated
+  16524                                Madrid\DC1     16545 2026-12-08 09:45:10    1 nTSecurityDescriptor
+  16524                                Madrid\DC1     16545 2026-12-08 09:45:10    1 name
+  16524                                Madrid\DC1     16545 2026-12-08 09:45:10    1 objectCategory
+0 entries.
+Type    Attribute     Last Mod Time                            Originating DSA  Loc.USN Org.USN Ver
+======= ============  =============                           ================= ======= ======= ===
+        Distinguished Name
+        =============================
+

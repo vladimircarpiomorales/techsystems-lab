@@ -1,0 +1,8 @@
+PS C:\> Remove-VMReplication -VMName WEB01
+Get-VM WEB01 | Format-Table Name,State,ReplicationState -AutoSize
+
+Name    State ReplicationState
+----    ----- ----------------
+WEB01 Running         Disabled
+
+

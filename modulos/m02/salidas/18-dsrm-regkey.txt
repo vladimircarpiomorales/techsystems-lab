@@ -1,0 +1,2 @@
+PS C:\> Get-ItemProperty HKLM:\System\CurrentControlSet\Control\Lsa -Name DsrmAdminLogonBehavior -ErrorAction SilentlyContinue; "(sin valor = 0: DSRM solo con el DC arrancado en modo DSRM)"
+(sin valor = 0: DSRM solo con el DC arrancado en modo DSRM)

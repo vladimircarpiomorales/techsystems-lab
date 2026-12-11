@@ -1,0 +1,2 @@
+PS C:\> ipconfig /release | Out-Null; ipconfig /renew | Out-Null; Start-Sleep 20; "renovado"
+renovado

@@ -1,0 +1,30 @@
+PS C:\> "Uptime antes: $((Get-VM APP01).Uptime)"
+$r = Compare-VM -Name APP01 -DestinationHost SRV1.techsystems.internal -IncludeStorage -DestinationStoragePath V:\Hyper-V\APP01
+"Incompatibilidades: " + (($r.Incompatibilities | ForEach-Object MessageId) -join ", ")
+"--- la VM del informe es la de destino (ComputerName SRV1): se conecta su vNIC al switch de SRV1"
+$r.VM.NetworkAdapters | Connect-VMNetworkAdapter -SwitchName Externo
+$r.VM.NetworkAdapters | Format-Table Name,SwitchName,ComputerName -AutoSize
+$r = Compare-VM -CompatibilityReport $r
+"Incompatibilidades tras arreglar el informe: $($r.Incompatibilities.Count)"
+$t = Get-Date
+Move-VM -CompatibilityReport $r
+"Move-VM tardó $([int]((Get-Date)-$t).TotalSeconds) s"
+Get-VM | Format-Table Name,State -AutoSize
+Uptime antes: 00:01:09.9830000
+Incompatibilidades: 
+--- la VM del informe es la de destino (ComputerName SRV1): se conecta su vNIC al switch de SRV1
+
+Name            SwitchName ComputerName
+----            ---------- ------------
+Network Adapter Externo    SRV1        
+
+
+Incompatibilidades tras arreglar el informe: 0
+Move-VM tardó 63 s
+
+Name    State
+----    -----
+WEB01 Running
+
+
+

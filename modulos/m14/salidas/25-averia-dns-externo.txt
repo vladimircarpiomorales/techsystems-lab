@@ -1,0 +1,51 @@
+PS C:\> $i = (Get-NetAdapter | ? Status -eq Up).ifIndex; $antes = (Get-DnsClientServerAddress -InterfaceIndex $i -AddressFamily IPv4).ServerAddresses
+Set-DnsClientServerAddress -InterfaceIndex $i -ServerAddresses 1.1.1.1; Clear-DnsClientCache
+"--- DNS del equipo = 1.1.1.1 (error típico: «para que vaya internet más rápido»)"
+"--- internet:"; (Resolve-DnsName www.microsoft.com -Type A -EA SilentlyContinue | ? Type -eq A | Select -First 1).IPAddress
+"--- el dominio:"; nltest /dsgetdc:techsystems.internal /force
+Resolve-DnsName _ldap._tcp.dc._msdcs.techsystems.internal -Type SRV -EA Continue | Select -First 1
+gpupdate /target:computer /force
+Set-DnsClientServerAddress -InterfaceIndex $i -ServerAddresses $antes; Clear-DnsClientCache
+"--- vuelto a " + ($antes -join ", "); nltest /dsgetdc:techsystems.internal /force | Select-String "DC:|Address:"
+--- DNS del equipo = 1.1.1.1 (error típico: «para que vaya internet más rápido»)
+--- internet:
+2.22.209.211
+--- el dominio:
+nltest : Getting DC name failed: Status = 1355 0x54b ERROR_NO_SUCH_DOMAIN
+At line:5 char:20
++ "--- el dominio:"; nltest /dsgetdc:techsystems.internal /force
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Getting DC name..._NO_SUCH_DOMAIN:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Resolve-DnsName : _ldap._tcp.dc._msdcs.techsystems.internal : DNS name does not exist
+At line:6 char:1
++ Resolve-DnsName _ldap._tcp.dc._msdcs.techsystems.internal -Type SRV - ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (_ldap._tcp.dc._...ystems.internal:String) [Resolve-DnsName], Win32    Exception
+    + FullyQualifiedErrorId : DNS_ERROR_RCODE_NAME_ERROR,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+Updating policy...
+
+
+
+Computer policy could not be updated successfully. The following errors were encountered:
+
+
+
+The processing of Group Policy failed. Windows could not resolve the computer name. This could be caused by one of more of the following: 
+
+a) Name Resolution failure on the current domain controller. 
+
+b) Active Directory Replication Latency (an account created on another domain controller has not replicated to the current domain controller).
+
+
+To diagnose the failure, review the event log or run GPRESULT /H GPReport.html from the command line to access information about Group Policy results.
+
+--- vuelto a 192.168.80.10, 192.168.80.11
+
+           DC: \\DC1.techsystems.internal
+      Address: \\192.168.80.10
+
+
+

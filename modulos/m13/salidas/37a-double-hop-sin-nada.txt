@@ -1,0 +1,10 @@
+PS C:\> Invoke-Command -ComputerName SRV1 { "en SRV1 como $(whoami)"; Get-ChildItem \\DC2\SYSVOL -ErrorAction Stop | Select-Object -ExpandProperty Name } 2>&1 | Out-String
+en SRV1 como techsystems\administrator
+Cannot find path '\\DC2\SYSVOL' because it does not exist.
+    + CategoryInfo          : ObjectNotFound: (\\DC2\SYSVOL:String) [Get-ChildItem], ItemNotFound 
+   Exception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+    + PSComputerName        : SRV1
+ 
+
+

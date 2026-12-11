@@ -1,0 +1,9 @@
+PS C:\> New-NetFirewallRule -DisplayName "TS-Sin-curl" -Direction Outbound -Program "%SystemRoot%\System32\curl.exe" -Action Block | Out-Null
+"--- curl.exe:"; curl.exe -s -m 5 -o NUL -w "%{http_code}\n" http://example.com; "exit $LASTEXITCODE"
+"--- PowerShell (otro programa):"; (Invoke-WebRequest http://example.com -UseBasicParsing -TimeoutSec 5).StatusCode
+Remove-NetFirewallRule -DisplayName "TS-Sin-curl"
+--- curl.exe:
+000
+exit 7
+--- PowerShell (otro programa):
+200

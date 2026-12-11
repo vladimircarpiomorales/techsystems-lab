@@ -1,0 +1,28 @@
+PS C:\> Resolve-DnsName www.tienda.internal -Server 127.0.0.1 -DnssecOk -DnsOnly | Format-List Name,Type,TTL,Section,IPAddress,TypeCovered,Algorithm,Signer,Expires
+Resolve-DnsName noexiste.tienda.internal -Server 127.0.0.1 -DnssecOk -DnsOnly 2>&1 | Select-Object -First 12 | Format-List Name,Type,Section,Algorithm,Signer,TypeCovered
+
+
+Name      : www.tienda.internal
+Type      : A
+TTL       : 3600
+Section   : Answer
+IPAddress : 192.168.80.21
+
+Name        : www.tienda.internal
+Type        : RRSIG
+TTL         : 3600
+Section     : Answer
+TypeCovered : A
+Algorithm   : 8
+Signer      : tienda.internal
+
+
+
+Resolve-DnsName : noexiste.tienda.internal : DNS name does not exist
+At line:2 char:1
++ Resolve-DnsName noexiste.tienda.internal -Server 127.0.0.1 -DnssecOk  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (noexiste.tienda.internal:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : DNS_ERROR_RCODE_NAME_ERROR,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+

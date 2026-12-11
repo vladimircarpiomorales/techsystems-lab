@@ -1,0 +1,13 @@
+PS C:\> "--- -UseSSL sin confiar en el certificado:"
+Invoke-Command -ComputerName srv1.techsystems.internal -UseSSL { hostname }
+"--- saltando las comprobaciones (solo para probar):"
+Invoke-Command -ComputerName srv1.techsystems.internal -UseSSL -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck) { hostname }
+--- -UseSSL sin confiar en el certificado:
+[srv1.techsystems.internal] Connecting to remote server srv1.techsystems.internal failed with the following error message : The server certificate on the destination computer 
+(srv1.techsystems.internal:5986) has the following errors:    
+The SSL certificate is signed by an unknown certificate authority. For more information, see the about_Remote_Troubleshooting Help topic.
+    + CategoryInfo          : OpenError: (srv1.techsystems.internal:String) [], PSRemotingTranspo    rtException
+    + FullyQualifiedErrorId : 12175,PSSessionStateBroken
+--- saltando las comprobaciones (solo para probar):
+SRV1
+

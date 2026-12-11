@@ -1,0 +1,9 @@
+PS C:\> New-ADReplicationSubnet -Name 192.168.80.0/24 -Site Madrid -Location "Madrid, CPD" -Credential $c; New-ADReplicationSubnet -Name 192.168.90.0/24 -Site Valencia -Location "Valencia, oficina" -Credential $c; Get-ADReplicationSubnet -Filter * | Format-Table Name,Site,Location -AutoSize
+
+Name            Site                                                             Location         
+----            ----                                                             --------         
+192.168.80.0/24 CN=Madrid,CN=Sites,CN=Configuration,DC=techsystems,DC=internal   Madrid, CPD      
+192.168.90.0/24 CN=Valencia,CN=Sites,CN=Configuration,DC=techsystems,DC=internal Valencia, oficina
+
+
+

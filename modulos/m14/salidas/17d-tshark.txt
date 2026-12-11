@@ -1,0 +1,5 @@
+lab@host:~$ tshark -r /tmp/wec.pcapng -Y "tcp.flags.syn==1" -T fields -e frame.time_relative -e ip.src -e ip.dst -e tcp.dstport -e tcp.flags.str 2>/dev/null | sort -u -k2,4 | head; echo "--- paquetes al 5985:"; tshark -r /tmp/wec.pcapng -Y "tcp.port==5985" 2>/dev/null | wc -l
+0.017205000	192.168.80.21	192.168.80.11	80	····CE····S·
+0.000000000	192.168.80.21	192.168.80.50	80	····CE····S·
+--- paquetes al 5985:
+0

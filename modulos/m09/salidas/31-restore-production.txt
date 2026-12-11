@@ -1,0 +1,13 @@
+PS C:\> Restore-VMSnapshot -VMName WEB01 -Name "antes-de-cambio" -Confirm:$false
+Get-VM WEB01 | Format-Table Name,State -AutoSize
+Start-VM WEB01; Esperar WEB01
+Invoke-Command -VMName WEB01 -Credential $g { "cambio.txt existe: $(Test-Path C:\cambio.txt)"; "usuario temporal: $([bool](Get-LocalUser temporal -ErrorAction SilentlyContinue))" }
+
+Name  State
+----  -----
+WEB01   Off
+
+
+WEB01 contesta por PowerShell Direct tras 46 s
+cambio.txt existe: False
+usuario temporal: False

@@ -1,0 +1,29 @@
+PS C:\> New-DfsnFolder -Path \\techsystems.internal\Empresa\Contabilidad -TargetPath \\SRV1.techsystems.internal\Contabilidad | Out-Null
+New-DfsnFolder -Path \\techsystems.internal\Empresa\Plantillas -TargetPath \\SRV1.techsystems.internal\Plantillas -TimeToLiveSec 30 | Out-Null
+New-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas -TargetPath \\SRV2.techsystems.internal\Plantillas | Out-Null
+Get-DfsnFolder -Path \\techsystems.internal\Empresa\* | Format-Table Path,State,TimeToLiveSec -AutoSize
+Get-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas | Format-Table Path,TargetPath,State,ReferralPriorityClass -AutoSize
+"--- en el disco de SRV1 la carpeta del namespace es un reparse point:"; Get-ChildItem E:\DFSRoots\Empresa | Format-Table Name,Attributes,LinkType -AutoSize
+
+Path                                        State  TimeToLiveSec
+----                                        -----  -------------
+\\techsystems.internal\Empresa\Contabilidad Online           300
+\\techsystems.internal\Empresa\Plantillas   Online            30
+
+
+
+Path                                      TargetPath                             State  ReferralPriorityClass
+----                                      ----------                             -----  ---------------------
+\\techsystems.internal\Empresa\Plantillas \\SRV1.techsystems.internal\Plantillas Online sitecost-normal      
+\\techsystems.internal\Empresa\Plantillas \\SRV2.techsystems.internal\Plantillas Online sitecost-normal      
+
+
+--- en el disco de SRV1 la carpeta del namespace es un reparse point:
+
+Name                      Attributes LinkType
+----                      ---------- --------
+Contabilidad Directory, ReparsePoint         
+Plantillas   Directory, ReparsePoint         
+
+
+

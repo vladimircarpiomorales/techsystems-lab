@@ -1,0 +1,10 @@
+PS C:\> Add-DnsClientNrptRule -Namespace ".socios.internal" -DnsSecEnable -DnsSecValidationRequired | Out-Null
+Clear-DnsClientCache; Resolve-DnsName portal.socios.internal -DnsOnly 2>&1 | Out-String -Width 150
+Resolve-DnsName : portal.socios.internal : Unsecured DNS packet
+At line:2 char:23
++ ... lientCache; Resolve-DnsName portal.socios.internal -DnsOnly 2>&1 | Ou ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (portal.socios.internal:String) [Resolve-DnsName], Win32Exception
+    + FullyQualifiedErrorId : DNS_ERROR_UNSECURE_PACKET,Microsoft.DnsClient.Commands.ResolveDnsName
+ 
+

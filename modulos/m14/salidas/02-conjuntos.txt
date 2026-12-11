@@ -1,0 +1,28 @@
+PS C:\> Get-Counter -ListSet Processor,Memory,PhysicalDisk,LogicalDisk,"Network Interface",System | Format-Table CounterSetName,CounterSetType,@{n="Contadores";e={$_.Counter.Count}} -AutoSize
+(Get-Counter -ListSet Processor).Paths
+
+CounterSetName    CounterSetType Contadores
+--------------    -------------- ----------
+Processor          MultiInstance         15
+Memory            SingleInstance         36
+PhysicalDisk       MultiInstance         21
+LogicalDisk        MultiInstance         23
+Network Interface SingleInstance         22
+System            SingleInstance         17
+
+
+\Processor(*)\% Processor Time
+\Processor(*)\% User Time
+\Processor(*)\% Privileged Time
+\Processor(*)\Interrupts/sec
+\Processor(*)\% DPC Time
+\Processor(*)\% Interrupt Time
+\Processor(*)\DPCs Queued/sec
+\Processor(*)\DPC Rate
+\Processor(*)\% Idle Time
+\Processor(*)\% C1 Time
+\Processor(*)\% C2 Time
+\Processor(*)\% C3 Time
+\Processor(*)\C1 Transitions/sec
+\Processor(*)\C2 Transitions/sec
+\Processor(*)\C3 Transitions/sec

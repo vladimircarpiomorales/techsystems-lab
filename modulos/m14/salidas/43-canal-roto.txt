@@ -1,0 +1,24 @@
+PS C:\> klist purge -li 0x3e7 | Out-Null
+"--- Test-ComputerSecureChannel:"; Test-ComputerSecureChannel
+"--- nltest /sc_verify:"; nltest /sc_verify:techsystems.internal
+"--- Kerberos de la cuenta de equipo:"; klist get cifs/SRV1.techsystems.internal -li 0x3e7 | Select-String "Error|0x|retrieved" | Select -First 3
+"--- gpupdate:"; gpupdate /target:computer /force | Select-String "could not|successfully|error" | Select -First 3
+--- Test-ComputerSecureChannel:
+True
+--- nltest /sc_verify:
+Flags: 400000b0 HAS_IP  HAS_TIMESERV  Authentication Service: Netlogon
+Trusted DC Name \\DC1.techsystems.internal 
+Trusted DC Connection Status Status = 0 0x0 NERR_Success
+Trust Verification Status = 86 0x56 ERROR_INVALID_PASSWORD
+The command completed successfully
+--- Kerberos de la cuenta de equipo:
+
+Current LogonId is 0:0x3e7
+Error calling API LsaCallAuthenticationPackage (GetTicket substatus): 0x56
+klist failed with 0xc000006a/-1073741718: When trying to update a password, this return status indicates that the value provided as the current password is not correct.
+--- gpupdate:
+Computer policy could not be updated successfully. The following errors were encountered:
+The processing of Group Policy failed. Windows could not resolve the computer name. This could be caused by one of more of the following: 
+
+
+

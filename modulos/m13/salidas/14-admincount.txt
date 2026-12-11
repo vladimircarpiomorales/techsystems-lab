@@ -1,0 +1,33 @@
+PS C:\> Get-ADObject -LDAPFilter "(adminCount=1)" | Format-Table Name,ObjectClass -AutoSize
+"--- adm-portega (en Domain Admins desde hace un rato):"
+Get-ADUser adm-portega -Properties adminCount,nTSecurityDescriptor | Format-List adminCount,@{n="HerenciaCortada";e={$_.nTSecurityDescriptor.AreAccessRulesProtected}}
+
+Name                         ObjectClass
+----                         -----------
+Administrator                user       
+Administrators               group      
+Print Operators              group      
+Backup Operators             group      
+Replicator                   group      
+krbtgt                       user       
+Domain Controllers           group      
+Schema Admins                group      
+Enterprise Admins            group      
+Domain Admins                group      
+Server Operators             group      
+Account Operators            group      
+Read-only Domain Controllers group      
+Key Admins                   group      
+Enterprise Key Admins        group      
+adm-portega                  user       
+
+
+--- adm-portega (en Domain Admins desde hace un rato):
+
+
+adminCount      : 1
+HerenciaCortada : True
+
+
+
+

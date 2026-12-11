@@ -1,0 +1,17 @@
+PS C:\> New-ADFineGrainedPasswordPolicy -Name PSO-Excepcion -Precedence 50 -MinPasswordLength 8 -ComplexityEnabled $true -PasswordHistoryCount 5 -MaxPasswordAge 30.00:00:00 -MinPasswordAge 0 -LockoutThreshold 0 -ReversibleEncryptionEnabled $false
+Add-ADFineGrainedPasswordPolicySubject PSO-Excepcion -Subjects aruiz
+"aruiz (GG-Soporte -> PSO-Soporte 30; directa -> PSO-Excepcion 50):"
+Get-ADUserResultantPasswordPolicy aruiz | Format-List Name,Precedence
+Remove-ADFineGrainedPasswordPolicy PSO-Excepcion -Confirm:$false
+"Sin la directa:"; (Get-ADUserResultantPasswordPolicy aruiz).Name
+aruiz (GG-Soporte -> PSO-Soporte 30; directa -> PSO-Excepcion 50):
+
+
+Name       : PSO-Excepcion
+Precedence : 50
+
+
+
+Sin la directa:
+PSO-Soporte
+

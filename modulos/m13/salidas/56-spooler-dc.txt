@@ -1,0 +1,17 @@
+PS C:\> Invoke-Command DC1,DC2 { Get-Service Spooler | Select-Object @{n="DC";e={$env:COMPUTERNAME}},Status,StartType } | Format-Table DC,Status,StartType -AutoSize
+Invoke-Command DC1,DC2 { Stop-Service Spooler -Force; Set-Service Spooler -StartupType Disabled; Get-Service Spooler | Select-Object @{n="DC";e={$env:COMPUTERNAME}},Status,StartType } | Format-Table DC,Status,StartType -AutoSize
+
+DC  Status  StartType
+--  ------  ---------
+DC1 Running Automatic
+DC2 Running Automatic
+
+
+
+DC  Status  StartType
+--  ------  ---------
+DC1 Stopped Disabled 
+DC2 Stopped Disabled 
+
+
+

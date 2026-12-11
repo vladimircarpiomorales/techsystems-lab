@@ -1,0 +1,19 @@
+PS C:\> Set-ADComputer SRV2 -TrustedForDelegation $true
+Get-ADComputer -Filter {TrustedForDelegation -eq $true -and PrimaryGroupID -ne 516} | Format-Table Name,DistinguishedName -AutoSize
+Get-ADComputer SRV2 -Properties userAccountControl | Format-List Name,userAccountControl
+Set-ADComputer SRV2 -TrustedForDelegation $false; "SRV2: unconstrained quitado"
+
+Name DistinguishedName                                              
+---- -----------------                                              
+SRV2 CN=SRV2,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+
+
+
+
+Name               : SRV2
+userAccountControl : 528384
+
+
+
+SRV2: unconstrained quitado
+

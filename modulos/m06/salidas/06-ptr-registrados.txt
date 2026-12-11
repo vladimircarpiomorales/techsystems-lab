@@ -1,0 +1,11 @@
+PS C:\> Get-DnsServerResourceRecord -ZoneName 80.168.192.in-addr.arpa -RRType Ptr | Format-Table HostName,RecordType,Timestamp,@{n="Apunta a";e={$_.RecordData.PtrDomainName}} -AutoSize
+
+HostName RecordType Timestamp           Apunta a                  
+-------- ---------- ---------           --------                  
+10       PTR        08/12/2026 13:00:00 DC1.techsystems.internal. 
+21       PTR        08/12/2026 13:00:00 SRV1.techsystems.internal.
+22       PTR        08/12/2026 13:00:00 SRV2.techsystems.internal.
+50       PTR        08/12/2026 13:00:00 CLI.techsystems.internal. 
+
+
+

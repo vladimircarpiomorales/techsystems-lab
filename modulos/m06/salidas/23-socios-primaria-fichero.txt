@@ -1,0 +1,37 @@
+PS C:\> Add-DnsServerPrimaryZone -Name socios.internal -ZoneFile socios.internal.dns -DynamicUpdate None -PassThru | Format-List ZoneName,ZoneType,IsDsIntegrated,ZoneFile,DynamicUpdate
+Add-DnsServerResourceRecordA -ZoneName socios.internal -Name portal -IPv4Address 192.168.80.21
+Get-DnsServerZone socios.internal | Format-List SecureSecondaries,SecondaryServers
+Get-Content C:\Windows\System32\dns\socios.internal.dns -EA SilentlyContinue | Select-Object -First 5; "(el fichero se escribe al guardar la zona:)"; dnscmd /zonewriteback socios.internal | Out-Null
+Get-Content C:\Windows\System32\dns\socios.internal.dns | Where-Object { $_ -and $_ -notmatch "^;" }
+
+
+ZoneName       : socios.internal
+ZoneType       : Primary
+IsDsIntegrated : False
+ZoneFile       : socios.internal.dns
+DynamicUpdate  : None
+
+
+
+
+
+SecureSecondaries : TransferToZoneNameServer
+SecondaryServers  : 
+
+
+
+;
+;  Database file socios.internal.dns for Default zone scope in zone socios.internal.
+;      Zone version:  1
+;
+
+(el fichero se escribe al guardar la zona:)
+@                       IN  SOA srv1.techsystems.internal. hostmaster.techsystems.internal. (
+                        		2            ; serial number
+                        		900          ; refresh
+                        		600          ; retry
+                        		86400        ; expire
+                        		3600       ) ; default TTL
+@                       NS	srv1.techsystems.internal.
+portal                  A	192.168.80.21
+

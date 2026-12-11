@@ -1,0 +1,16 @@
+PS C:\> New-SmbServerAlternativePort -TransportType QUIC -Port 5443 -EnableInstances Default -Force | Format-Table -AutoSize
+New-NetFirewallRule -DisplayName "SMB over QUIC UDP 5443 (lab m11)" -Direction Inbound -Protocol UDP -LocalPort 5443 -Action Allow | Out-Null
+Get-NetUDPEndpoint -LocalPort 443,5443 -ErrorAction SilentlyContinue | Format-Table LocalAddress,LocalPort -AutoSize
+
+TransportType Port Instances
+------------- ---- ---------
+QUIC          5443 Default  
+
+
+
+LocalAddress LocalPort
+------------ ---------
+::                5443
+::                 443
+
+

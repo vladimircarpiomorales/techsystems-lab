@@ -1,0 +1,17 @@
+PS C:\> Get-GPO -All | Format-Table DisplayName,GpoStatus,Id -AutoSize
+Get-ChildItem C:\Windows\SYSVOL\sysvol\techsystems.internal\Policies | Format-Table Name,LastWriteTime -AutoSize
+
+DisplayName                                GpoStatus Id                                  
+-----------                                --------- --                                  
+Default Domain Policy             AllSettingsEnabled 31b2f340-016d-11d2-945f-00c04fb984f9
+Default Domain Controllers Policy AllSettingsEnabled 6ac1786c-016f-11d2-945f-00c04fb984f9
+
+
+
+Name                                   LastWriteTime     
+----                                   -------------     
+{31B2F340-016D-11D2-945F-00C04FB984F9} 08/12/2026 8:48:19
+{6AC1786C-016F-11D2-945F-00C04fB984F9} 08/12/2026 8:48:19
+
+
+

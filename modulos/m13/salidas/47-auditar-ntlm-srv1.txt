@@ -1,0 +1,9 @@
+PS C:\> Set-ItemProperty HKLM:\System\CurrentControlSet\Control\Lsa\MSV1_0 -Name AuditReceivingNTLMTraffic -Value 2 -Type DWord
+Get-ItemProperty HKLM:\System\CurrentControlSet\Control\Lsa\MSV1_0 | Format-List AuditReceivingNTLMTraffic,RestrictReceivingNTLMTraffic,NtlmMinServerSec
+
+
+AuditReceivingNTLMTraffic : 2
+NtlmMinServerSec          : 537395200
+
+
+

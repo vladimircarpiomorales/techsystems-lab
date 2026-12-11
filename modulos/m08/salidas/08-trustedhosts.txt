@@ -1,0 +1,22 @@
+PS C:\> Get-Item WSMan:\localhost\Client\TrustedHosts
+Set-Item WSMan:\localhost\Client\TrustedHosts -Value "192.168.80.21" -Force
+Get-Item WSMan:\localhost\Client\TrustedHosts
+"--- por IP sin credenciales:"; Invoke-Command -ComputerName 192.168.80.21 { hostname }
+"--- por IP con -Credential:"; $c = New-Object PSCredential("TECHSYSTEMS\Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+Invoke-Command -ComputerName 192.168.80.21 -Credential $c { hostname; klist | Select-String "Cached Tickets" }
+Clear-Item WSMan:\localhost\Client\TrustedHosts -Force
+
+
+   WSManConfig: Microsoft.WSMan.Management\WSMan::localhost\Client
+
+Type            Name                           SourceOfValue   Value                                                                                                                                    
+----            ----                           -------------   -----                                                                                                                                    
+System.String   TrustedHosts                                                                                                                                                                            
+System.String   TrustedHosts                                   192.168.80.21                                                                                                                            
+--- por IP sin credenciales:
+SRV1
+--- por IP con -Credential:
+SRV1
+
+
+

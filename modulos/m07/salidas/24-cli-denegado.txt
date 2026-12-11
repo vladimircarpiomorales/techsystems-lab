@@ -1,0 +1,13 @@
+PS C:\> ipconfig /release | Out-Null; ipconfig /renew 2>&1 | Select-String -NotMatch "^\s*$"
+Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias Ethernet* | Format-Table IPAddress,PrefixOrigin,AddressState -AutoSize
+
+Windows IP Configuration
+An error occurred while renewing interface Ethernet : unable to contact your DHCP server. Request has timed out.
+
+
+
+IPAddress       PrefixOrigin AddressState
+---------       ------------ ------------
+169.254.143.208    WellKnown    Preferred
+
+

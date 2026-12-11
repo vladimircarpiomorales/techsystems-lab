@@ -1,0 +1,6 @@
+PS C:\> Set-DhcpServerv4Scope -ScopeId 192.168.80.0 -LeaseDuration 1.00:00:00
+"DC1:  " + (Get-DhcpServerv4Scope -ScopeId 192.168.80.0).LeaseDuration
+"SRV2: " + (Get-DhcpServerv4Scope -ScopeId 192.168.80.0 -ComputerName srv2.techsystems.internal 2>&1).LeaseDuration
+DC1:  1.00:00:00
+SRV2: 08:00:00
+

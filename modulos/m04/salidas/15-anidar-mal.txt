@@ -1,0 +1,9 @@
+PS C:\> Add-ADGroupMember GG-Soporte -Members DL-Contabilidad-RO -Credential $c
+Add-ADGroupMember : A global group cannot have a local group as a member
+At line:1 char:265
++ ... ext -Force; Add-ADGroupMember GG-Soporte -Members DL-Contabilidad-RO  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (GG-Soporte:ADGroup) [Add-ADGroupMember], ADException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:8516,Microsoft.ActiveDirectory.Management.Commands.AddADGroupMembe 
+   r
+ 

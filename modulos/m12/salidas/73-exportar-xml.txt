@@ -1,0 +1,28 @@
+PS C:\> Get-ProcessMitigation -RegistryConfigFilePath C:\Lab\exploit-protection.xml
+Get-Content C:\Lab\exploit-protection.xml | Select-String -Context 0,2 "prueba.exe"
+"--- -Remove NO lo devuelve a NOTSET en WS2025 (el bit sigue en IFEO); -Disable lo deja en OFF explícito:"
+Set-ProcessMitigation -Name prueba.exe -Disable DisallowChildProcessCreation
+Get-ProcessMitigation -Name prueba.exe | Select-Object -ExpandProperty ChildProcess | Format-List DisallowChildProcessCreation
+"--- importar el XML (lo que haría la GPO «Use a common set of exploit protection settings»):"
+Set-ProcessMitigation -PolicyFilePath C:\Lab\exploit-protection.xml
+Get-ProcessMitigation -Name prueba.exe | Select-Object -ExpandProperty ChildProcess | Format-List DisallowChildProcessCreation
+
+>   <AppConfig Executable="prueba.exe">
+      <ChildProcess DisallowChildProcessCreation="true" Audit="false" />
+    </AppConfig>
+--- -Remove NO lo devuelve a NOTSET en WS2025 (el bit sigue en IFEO); -Disable lo deja en OFF explícito:
+
+
+
+
+DisallowChildProcessCreation : OFF
+
+
+
+--- importar el XML (lo que haría la GPO «Use a common set of exploit protection settings»):
+
+
+DisallowChildProcessCreation : ON
+
+
+

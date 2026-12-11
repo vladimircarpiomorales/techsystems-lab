@@ -1,0 +1,10 @@
+PS C:\> "El agente QEMU vuelve a lanzar procesos (gspawn-win64-helper.exe en la suplementaria)"; hostname
+El agente QEMU vuelve a lanzar procesos (gspawn-win64-helper.exe en la suplementaria)
+SRV1
+Cannot set property. Property setting is supported only on core types in this language mode.
+At line:1 char:1
++ [Console]::OutputEncoding=[Text.Encoding]::UTF8; $ProgressPreference= ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException
+    + FullyQualifiedErrorId : PropertySetterNotSupportedInConstrainedLanguage
+ 

@@ -1,0 +1,20 @@
+PS C:\> Add-ADGroupMember GG-Contabilidad -Members lromero,mgil,inavarro,jpena -Credential $c
+Add-ADGroupMember GG-Soporte -Members portega,aruiz -Credential $c
+Add-ADGroupMember DL-Contabilidad-RW -Members GG-Contabilidad -Credential $c
+Get-ADGroupMember DL-Contabilidad-RW | Format-Table Name,objectClass -AutoSize
+Get-ADGroupMember DL-Contabilidad-RW -Recursive | Format-Table Name,SamAccountName -AutoSize
+
+Name            objectClass
+----            -----------
+GG-Contabilidad group      
+
+
+
+Name          SamAccountName
+----          --------------
+Jorge Peña    jpena         
+Irene Navarro inavarro      
+Marta Gil     mgil          
+Lucía Romero  lromero       
+
+

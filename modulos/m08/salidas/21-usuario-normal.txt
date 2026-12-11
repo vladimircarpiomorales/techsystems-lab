@@ -1,0 +1,5 @@
+PS C:\> Invoke-Command -ComputerName SRV2 -Credential $h { hostname }
+[SRV2] Connecting to remote server SRV2 failed with the following error message : Access is denied. For more 
+information, see the about_Remote_Troubleshooting Help topic.
+    + CategoryInfo          : OpenError: (SRV2:String) [], PSRemotingTransportException
+    + FullyQualifiedErrorId : AccessDenied,PSSessionStateBroken

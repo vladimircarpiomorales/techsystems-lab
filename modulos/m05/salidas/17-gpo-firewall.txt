@@ -1,0 +1,21 @@
+PS C:\> New-GPO -Name "TS-Equipos-Firewall" -Comment "Reglas para administrar los equipos en remoto (Invoke-GPUpdate)" | Out-Null
+$s = "techsystems.internal\TS-Equipos-Firewall"
+$grupos = "Remote Scheduled Tasks Management","Windows Management Instrumentation (WMI)"
+foreach ($grupo in $grupos) {
+  Copy-NetFirewallRule -DisplayGroup $grupo -Direction Inbound -NewPolicyStore $s
+  Set-NetFirewallRule -PolicyStore $s -DisplayGroup $grupo -Enabled True
+  Set-NetFirewallRule -PolicyStore $s -DisplayGroup $grupo -Profile Domain
+}
+Get-NetFirewallRule -PolicyStore $s | Format-Table DisplayName,Enabled,Profile,Direction -AutoSize
+New-GPLink -Name "TS-Equipos-Firewall" -Target "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Out-Null
+
+DisplayName                                   Enabled Profile Direction
+-----------                                   ------- ------- ---------
+Remote Scheduled Tasks Management (RPC-EPMAP)    True  Domain   Inbound
+Remote Scheduled Tasks Management (RPC)          True  Domain   Inbound
+Windows Management Instrumentation (ASync-In)    True  Domain   Inbound
+Windows Management Instrumentation (DCOM-In)     True  Domain   Inbound
+Windows Management Instrumentation (WMI-In)      True  Domain   Inbound
+
+
+

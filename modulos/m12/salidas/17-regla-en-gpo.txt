@@ -1,0 +1,22 @@
+PS C:\> $s = Open-NetGPO -PolicyStore 'techsystems.internal\TS-Equipos-Firewall' -DomainController DC1
+New-NetFirewallRule -GPOSession $s -DisplayName 'TS-GPO-Ping' -Direction Inbound -Protocol ICMPv4 -IcmpType 8 -Profile Domain -RemoteAddress 192.168.80.0/24 -Action Allow | Format-List DisplayName,Enabled,Profile
+Set-NetFirewallProfile -GPOSession $s -Profile Domain -AllowLocalFirewallRules NotConfigured
+Get-NetFirewallProfile -GPOSession $s -Profile Domain | Format-List Name,AllowLocalFirewallRules,LogBlocked
+Save-NetGPO -GPOSession $s
+
+
+DisplayName : TS-GPO-Ping
+Enabled     : True
+Profile     : Domain
+
+
+
+
+
+Name                    : Domain
+AllowLocalFirewallRules : NotConfigured
+LogBlocked              : True
+
+
+
+

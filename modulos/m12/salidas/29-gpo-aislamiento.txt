@@ -1,0 +1,22 @@
+PS C:\> $g = New-GPO -Name "TS-Aislamiento-Dominio" -Comment "Domain isolation: IPsec en modo Request entre miembros, DCs exentos"
+$s = "techsystems.internal\TS-Aislamiento-Dominio"
+New-NetIPsecRule -PolicyStore $s -DisplayName "TS-Aislamiento (Request)" -InboundSecurity Request -OutboundSecurity Request -Profile Domain | Out-Null
+New-NetIPsecRule -PolicyStore $s -DisplayName "TS-Exentos-DC" -RemoteAddress 192.168.80.10,192.168.80.11 -InboundSecurity None -OutboundSecurity None -Profile Domain | Out-Null
+Get-NetIPsecRule -PolicyStore $s | Format-Table DisplayName,InboundSecurity,OutboundSecurity,@{n="Remoto";e={($_ | Get-NetFirewallAddressFilter).RemoteAddress}} -AutoSize
+"OU=Servidores,OU=TechSystems","OU=Equipos,OU=Madrid,OU=TechSystems" | ForEach-Object { New-GPLink -Guid $g.Id -Target "$_,DC=techsystems,DC=internal" | Out-Null }
+(Get-GPInheritance "OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal").GpoLinks | Format-Table DisplayName,Order -AutoSize
+
+DisplayName              InboundSecurity OutboundSecurity Remoto                        
+-----------              --------------- ---------------- ------                        
+TS-Aislamiento (Request)         Request          Request Any                           
+TS-Exentos-DC                       None             None {192.168.80.10, 192.168.80.11}
+
+
+
+DisplayName             Order
+-----------             -----
+TS-Servidores-BitLocker     1
+TS-Aislamiento-Dominio      2
+
+
+

@@ -1,0 +1,28 @@
+PS C:\> $s = New-PSSession -VMName WEB01 -Credential $g
+$s | Format-Table Id,Name,ComputerName,ComputerType,State -AutoSize
+Copy-Item C:\Windows\System32\drivers\etc\hosts -Destination C:\Users\Public\hosts-srv2.txt -ToSession $s
+Invoke-Command -Session $s { Get-Item C:\Users\Public\hosts-srv2.txt | Format-Table Name,Length -AutoSize }
+Remove-PSSession $s
+"--- en cambio por la red (WinRM) a la IP de WEB01, que no está en el dominio:"
+Invoke-Command -ComputerName 192.168.80.115 -Credential $g { hostname }
+
+Id Name   ComputerName   ComputerType  State
+-- ----   ------------   ------------  -----
+ 1 WinRM1 WEB01        VirtualMachine Opened
+
+
+
+Name           Length
+----           ------
+hosts-srv2.txt    824
+
+
+--- en cambio por la red (WinRM) a la IP de WEB01, que no está en el dominio:
+[192.168.80.115] Connecting to remote server 192.168.80.115 failed with the following error message : The WinRM client 
+cannot process the request. Default authentication may be used with an IP address under the following conditions: the 
+transport is HTTPS or the destination is in the TrustedHosts list, and explicit credentials are provided. Use 
+winrm.cmd to configure TrustedHosts. Note that computers in the TrustedHosts list might not be authenticated. For more 
+information on how to set TrustedHosts run the following command: winrm help config. For more information, see the 
+about_Remote_Troubleshooting Help topic.
+    + CategoryInfo          : OpenError: (192.168.80.115:String) [], PSRemotingTransportException
+    + FullyQualifiedErrorId : CannotUseIPAddress,PSSessionStateBroken

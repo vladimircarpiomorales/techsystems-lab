@@ -37,7 +37,7 @@ su seguridad y, al final, se extiende a Azure.
 | Módulo | Qué se monta y se prueba | Estado |
 |---|---|---|
 | [m01](modulos/m01/) Base y lab | Instalación desatendida, sysprep, linked clones, PowerShell en las VMs por el agente QEMU | ✅ |
-| [m02](modulos/m02/) Domain controllers | Bosque nuevo, segundo DC, replicación, roles FSMO (transferir y *seize*), cuenta de RODC preparada (*staged*) y su PRP | ✅ |
+| [m02](modulos/m02/) Domain controllers | Bosque nuevo, segundo DC, replicación, roles FSMO (transferir y devolver), cuenta de RODC preparada (*staged*) y su PRP | ✅ |
 | [m03](modulos/m03/) Sites y bosques | Sites Madrid/Valencia, site links, `repadmin`, forest trust con un segundo bosque | ✅ |
 | [m04](modulos/m04/) Usuarios y grupos | OUs, AGDLP, gMSA, dMSA (nuevo en 2025), delegación con `dsacls` | ✅ |
 | [m05](modulos/m05/) Group Policy | 45 pasos: herencia, block/enforce, filtros WMI y de seguridad, preferences, loopback | ✅ |

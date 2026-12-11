@@ -1,0 +1,18 @@
+PS C:\> (Get-DnsServerRootHint).Count
+Get-DnsServerRootHint | Select-Object -First 3 | ForEach-Object { "{0}  {1}" -f $_.NameServer.RecordData.NameServer, (($_.IPAddress.RecordData | ForEach-Object { "$($_.IPv4Address)$($_.IPv6Address)" }) -join ", ") }
+Get-DnsServerRecursion | Format-List Enable,Timeout,AdditionalTimeout,RetryInterval,SecureResponse
+13
+h.root-servers.net.  2001:500:1::53
+f.root-servers.net.  2001:500:2f::f
+c.root-servers.net.  2001:500:2::c
+
+
+Enable            : True
+Timeout           : 8
+AdditionalTimeout : 4
+RetryInterval     : 3
+SecureResponse    : True
+
+
+
+

@@ -1,0 +1,9 @@
+PS C:\> Get-WinEvent -FilterHashtable @{LogName="Security"; Id=4624; StartTime=(Get-Date).AddMinutes(-3)} | ? { $_.Properties[5].Value -eq "portega" } | Select -First 2 | Format-Table @{n="Hora";e={$_.TimeCreated.ToString("T")}},@{n="Usuario";e={$_.Properties[5].Value}},@{n="LogonType";e={$_.Properties[8].Value}},@{n="Paquete";e={$_.Properties[10].Value}},@{n="Origen";e={$_.Properties[18].Value}} -AutoSize
+Start-Service w32time; w32tm /resync /force | Out-Null; Start-Sleep 5; "--- SRV1 corregido: " + (Get-Date -f T)
+
+Hora     Usuario LogonType Paquete  Origen       
+----     ------- --------- -------  ------       
+15:58:59 portega         3 Kerberos 192.168.80.50
+
+
+--- SRV1 corregido: 15:47:10

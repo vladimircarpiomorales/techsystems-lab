@@ -1,0 +1,7 @@
+PS C:\> Install-WindowsFeature RSAT-AD-PowerShell
+
+Success Restart Needed Exit Code      Feature Result                               
+------- -------------- ---------      --------------                               
+True    No             Success        {Remote Server Administration Tools, Activ...
+
+

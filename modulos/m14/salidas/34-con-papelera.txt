@@ -1,0 +1,43 @@
+PS C:\> Remove-ADUser tprueba -Confirm:$false 2>$null
+$ou = "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal"
+New-ADUser -Name "Tomas Prueba" -SamAccountName tprueba -Path $ou -Title "Tecnico de pruebas" -Department Soporte -OfficePhone "910000001" -Description "Usuario para borrar" -AccountPassword (ConvertTo-SecureString "Pa55w.rd.2026" -AsPlainText -Force) -Enabled $true
+Add-ADGroupMember GG-Soporte -Members tprueba
+Remove-ADUser tprueba -Confirm:$false
+$d = Get-ADObject -LDAPFilter "(sAMAccountName=tprueba)" -IncludeDeletedObjects -Properties * | Sort whenChanged | Select -Last 1
+"--- borrado (deleted object, aún con todo):"; $d | Format-List Name,isDeleted,isRecycled,lastKnownParent,title,department,msDS-LastKnownRDN
+$d | Restore-ADObject
+"--- restaurado:"; Get-ADUser tprueba -Properties Title,Department,OfficePhone,Description,MemberOf,Enabled | Format-List DistinguishedName,Enabled,Title,Department,OfficePhone,MemberOf
+Remove-ADUser : Cannot find an object with identity: 'tprueba' under: 'DC=techsystems,DC=internal'.
+At line:1 char:45
++ ... 'SilentlyContinue'; & { Remove-ADUser tprueba -Confirm:$false 2>$null
++                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (tprueba:ADUser) [Remove-ADUser], ADIdentityNotFoun    dException
+    + FullyQualifiedErrorId : ActiveDirectoryCmdlet:Microsoft.ActiveDirectory.Management.ADIdenti    tyNotFoundException,Microsoft.ActiveDirectory.Management.Commands.RemoveADUser
+ 
+--- borrado (deleted object, aún con todo):
+
+
+Name              : Tomas Prueba
+                    DEL:61810663-dce8-40ae-b9d9-42baad961f07
+isDeleted         : True
+isRecycled        : 
+lastKnownParent   : OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+title             : Tecnico de pruebas
+department        : Soporte
+msDS-LastKnownRDN : Tomas Prueba
+
+
+
+--- restaurado:
+
+
+DistinguishedName : CN=Tomas Prueba,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+Enabled           : True
+Title             : Tecnico de pruebas
+Department        : Soporte
+OfficePhone       : 910000001
+MemberOf          : {CN=GG-Soporte,OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal}
+
+
+
+

@@ -1,0 +1,45 @@
+PS C:\> Resolve-DnsName srv2.techsystems.internal | Format-Table Name,Type,IPAddress,Section -AutoSize
+"--- preguntando a un servidor concreto (sin caché ni hosts):"; Resolve-DnsName srv2.techsystems.internal -Server 192.168.80.11 -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+"--- nombre corto: lo completa el sufijo"; Resolve-DnsName srv2 | Format-Table Name,IPAddress -AutoSize
+"--- caché del cliente:"; Get-DnsClientCache | ? Entry -like "*techsystems*" | Select -First 6 | Format-Table Entry,Type,Data,TimeToLive -AutoSize
+Get-DnsClientGlobalSetting | Format-List SuffixSearchList,UseDevolution
+
+Name                      Type IPAddress     Section
+----                      ---- ---------     -------
+srv2.techsystems.internal    A 192.168.80.22  Answer
+
+
+--- preguntando a un servidor concreto (sin caché ni hosts):
+
+Name                      Type IPAddress    
+----                      ---- ---------    
+srv2.techsystems.internal    A 192.168.80.22
+
+
+--- nombre corto: lo completa el sufijo
+
+Name                      IPAddress    
+----                      ---------    
+srv2.techsystems.internal 192.168.80.22
+
+
+--- caché del cliente:
+
+Entry                     Type Data          TimeToLive
+-----                     ---- ----          ----------
+srv2.techsystems.internal   28 ::                     4
+srv2.techsystems.internal    1 192.168.80.22       1199
+DC1.techsystems.internal     1 192.168.80.10       3591
+SRV1.techsystems.internal    1 192.168.80.21        445
+SRV1.techsystems.internal    1 192.168.80.21        322
+SRV1.techsystems.internal    1 192.168.80.21        445
+
+
+
+
+SuffixSearchList : {techsystems.internal}
+UseDevolution    : True
+
+
+
+

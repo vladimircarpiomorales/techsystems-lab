@@ -1,0 +1,28 @@
+PS C:\> Set-VMReplicationServer -ReplicationEnabled $true -AllowedAuthenticationType Kerberos -KerberosAuthenticationPort 80 -ReplicationAllowedFromAnyServer $true -DefaultStorageLocation V:\Replica
+Get-VMReplicationServer | Format-List RepEnabled,AllowedAuthenticationType,KerbAuthPort,AllowedPrimaryServers,DefaultStorageLocation
+Get-NetFirewallRule -DisplayName "Hyper-V Replica*" | Format-Table DisplayName,Enabled,Profile -AutoSize
+Enable-NetFirewallRule -DisplayName "Hyper-V Replica HTTP Listener (TCP-In)"
+Get-NetFirewallRule -DisplayName "Hyper-V Replica HTTP*" | Format-Table DisplayName,Enabled -AutoSize
+
+
+RepEnabled                : True
+AllowedAuthenticationType : Kerberos
+KerbAuthPort              : 80
+DefaultStorageLocation    : V:\Replica
+
+
+
+
+DisplayName                             Enabled Profile
+-----------                             ------- -------
+Hyper-V Replica HTTPS Listener (TCP-In)   False     Any
+Hyper-V Replica HTTP Listener (TCP-In)    False     Any
+
+
+
+DisplayName                             Enabled
+-----------                             -------
+Hyper-V Replica HTTPS Listener (TCP-In)   False
+Hyper-V Replica HTTP Listener (TCP-In)     True
+
+

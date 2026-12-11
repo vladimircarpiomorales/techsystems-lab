@@ -1,0 +1,22 @@
+PS C:\> foreach ($n in "WEB01","APP01") {
+  New-VM -Name $n -Generation 2 -MemoryStartupBytes 1GB -VHDPath C:\Hyper-V\Discos\$n.vhdx -SwitchName SET | Out-Null
+  Set-VMProcessor $n -Count 2
+  Set-VMMemory $n -DynamicMemoryEnabled $true -MinimumBytes 512MB -StartupBytes 1GB -MaximumBytes 2GB -Buffer 20
+}
+Get-VM | Format-Table Name,State,Generation,Version,ProcessorCount,DynamicMemoryEnabled,MemoryStartup -AutoSize
+Get-VMFirmware WEB01 | Format-List SecureBoot,SecureBootTemplate,BootOrder
+
+Name  State Generation Version ProcessorCount DynamicMemoryEnabled MemoryStartup
+----  ----- ---------- ------- -------------- -------------------- -------------
+APP01   Off          2 12.0                 2                 True    1073741824
+WEB01   Off          2 12.0                 2                 True    1073741824
+
+
+
+
+SecureBoot         : On
+SecureBootTemplate : MicrosoftWindows
+BootOrder          : {Drive, Network}
+
+
+

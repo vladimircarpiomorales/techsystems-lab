@@ -1,0 +1,2 @@
+PS C:\> dcdiag /test:dns /q
+exit=0

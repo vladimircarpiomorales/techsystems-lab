@@ -1,0 +1,39 @@
+PS C:\> Remove-Item C:\PerfLogs\TS-Base*,C:\PerfLogs\ts-base.csv -EA SilentlyContinue; logman start TS-Base
+$b = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes("`$t=(Get-Date).AddSeconds(60); while((Get-Date) -lt `$t){ [math]::Sqrt(7) | Out-Null }"))
+$q = Start-Process powershell.exe -ArgumentList "-NoProfile -EncodedCommand $b" -WindowStyle Hidden -PassThru; Start-Sleep 5
+Start-Sleep 30; logman stop TS-Base; Stop-Process -Id $q.Id -EA SilentlyContinue
+$blg = Get-ChildItem C:\PerfLogs -Filter *.blg -Recurse | Sort LastWriteTime | Select -Last 1
+$blg | Format-Table FullName,Length -AutoSize | Out-String -Width 200
+relog $blg.FullName -f csv -o C:\PerfLogs\ts-base.csv -y | Select -Last 3
+"--- columnas:"; (Import-Csv C:\PerfLogs\ts-base.csv)[0].psobject.Properties.Name
+Import-Csv C:\PerfLogs\ts-base.csv | Select -Skip 1 | % { $v=@($_.psobject.Properties.Value); [pscustomobject]@{Hora=$v[0].Substring(11,8); "Mem MB"=$v[1]; "Red B/s"=[int]$v[2]; "Disco s"=[math]::Round([double]$v[3],4); "CPU %"=[math]::Round([double]$v[4],1)} } | Format-Table -AutoSize
+The command completed successfully.
+The command completed successfully.
+
+FullName                       Length
+--------                       ------
+C:\PerfLogs\TS-Base_000002.blg 131072
+
+
+
+
+
+
+--- columnas:
+(PDH-CSV 4.0) (Romance Standard Time)(-60)
+\\SRV1\Memory\Available MBytes
+\\SRV1\Network Interface(Red Hat VirtIO Ethernet Adapter)\Bytes Total/sec
+\\SRV1\PhysicalDisk(_Total)\Avg. Disk sec/Transfer
+\\SRV1\Processor(_Total)\% Processor Time
+
+Hora     Mem MB Red B/s Disco s CPU %
+----     ------ ------- ------- -----
+15:19:25 2231     33610  0,0006  49,1
+15:19:30 2235      8280  0,0023    56
+15:19:35 2233     42656  0,0016  56,5
+15:19:40 2242      7128  0,0012  57,7
+15:19:45 2243     50901  0,0014  55,9
+15:19:50 2243    135432  0,0019  56,8
+15:19:55 2244     14096  0,0003  56,4
+
+

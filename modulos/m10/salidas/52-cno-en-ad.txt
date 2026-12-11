@@ -1,0 +1,18 @@
+PS C:\> Get-ADComputer CLU1 -Properties Description,whenCreated | Format-List Name,DistinguishedName,Description,whenCreated
+Resolve-DnsName clu1.techsystems.internal -Type A | Format-Table Name,IPAddress -AutoSize
+
+
+Name              : CLU1
+DistinguishedName : CN=CLU1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+Description       : Failover cluster virtual network name account
+whenCreated       : 08/12/2026 23:23:53
+
+
+
+
+Name                      IPAddress    
+----                      ---------    
+clu1.techsystems.internal 192.168.80.30
+
+
+

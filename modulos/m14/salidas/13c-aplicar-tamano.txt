@@ -1,0 +1,10 @@
+PS C:\> Start-Sleep 60; "60 s después: " + (Get-WinEvent -ListLog Application).MaximumSizeInBytes/1MB + " MB"
+gpupdate /target:computer /force | Out-Null; Start-Sleep 5; "tras gpupdate: " + (Get-WinEvent -ListLog Application).MaximumSizeInBytes/1MB + " MB"
+wevtutil gl Application | Select-String maxSize
+60 s después: 32 MB
+tras gpupdate: 32 MB
+
+  maxSize: 33554432
+
+PS C:\> Restart-Service EventLog -Force; Start-Sleep 5; "tras reiniciar el servicio EventLog: " + (Get-WinEvent -ListLog Application).MaximumSizeInBytes/1MB + " MB"
+tras reiniciar el servicio EventLog: 64 MB

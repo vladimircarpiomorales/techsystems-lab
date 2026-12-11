@@ -1,0 +1,11 @@
+PS C:\> Set-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas -TargetPath \\SRV1.techsystems.internal\Plantillas -State Online | Out-Null
+Set-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas -TargetPath \\SRV2.techsystems.internal\Plantillas -ReferralPriorityClass GlobalHigh | Out-Null
+Get-DfsnFolderTarget -Path \\techsystems.internal\Empresa\Plantillas | Format-Table TargetPath,State,ReferralPriorityClass,ReferralPriorityRank -AutoSize
+
+TargetPath                             State  ReferralPriorityClass ReferralPriorityRank
+----------                             -----  --------------------- --------------------
+\\SRV1.techsystems.internal\Plantillas Online sitecost-normal                          0
+\\SRV2.techsystems.internal\Plantillas Online global-high                              0
+
+
+

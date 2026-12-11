@@ -1,0 +1,31 @@
+PS C:\> Get-CimInstance Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | Format-List VirtualizationBasedSecurityStatus,@{n="Disponible";e={$_.AvailableSecurityProperties -join ","}},@{n="Configurado";e={$_.SecurityServicesConfigured -join ","}},@{n="EnMarcha";e={$_.SecurityServicesRunning -join ","}}
+Get-Process LsaIso -ErrorAction SilentlyContinue | Format-Table Name,Id,StartTime -AutoSize
+"--- LsaCfgFlags (sin valor = activado por defecto):"; Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\Lsa -Name LsaCfgFlags -ErrorAction SilentlyContinue | Format-List LsaCfgFlags
+Get-WinEvent -FilterHashtable @{LogName="System"; ProviderName="Microsoft-Windows-Wininit"} -MaxEvents 5 | Where-Object Id -in 13,14,15,16,17 | Select-Object -First 2 | Format-Table TimeCreated,Id,Message -AutoSize -Wrap
+
+
+VirtualizationBasedSecurityStatus : 2
+Disponible                        : 1,2,4,5
+Configurado                       : 0
+EnMarcha                          : 1
+
+
+
+
+Name     Id StartTime          
+----     -- ---------          
+LsaIso 1076 09/12/2026 10:39:52
+
+
+--- LsaCfgFlags (sin valor = activado por defecto):
+
+TimeCreated         Id Message                                                                                         
+-----------         -- -------                                                                                         
+09/12/2026 10:39:52 13 Credential Guard was started and will protect LSA credentials.                                  
+09/12/2026 10:39:52 14 Credential Guard configuration:                                                                 
+                                                                                                                       
+                       Registry Configuration: 0x2                                                                     
+                       Test Configuration: 0                                                                           
+                       Auto Enablement: 1                                                                              
+
+

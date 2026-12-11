@@ -1,0 +1,21 @@
+PS C:\> New-ADUser svc-web -Path "OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal" -AccountPassword (ConvertTo-SecureString "Svc.Web.TechSystems.2026" -AsPlainText -Force) -Enabled $true -ServicePrincipalNames "HTTP/web.techsystems.internal"
+Get-ADUser svc-web -Properties servicePrincipalName,msDS-SupportedEncryptionTypes,KerberosEncryptionType | Format-List servicePrincipalName,msDS-SupportedEncryptionTypes,KerberosEncryptionType
+"--- cuentas de usuario con SPN (candidatas a Kerberoasting):"
+Get-ADUser -LDAPFilter "(servicePrincipalName=*)" -Properties servicePrincipalName | Format-Table SamAccountName,servicePrincipalName -AutoSize
+
+
+servicePrincipalName          : {HTTP/web.techsystems.internal}
+msDS-SupportedEncryptionTypes : 
+KerberosEncryptionType        : {}
+
+
+
+--- cuentas de usuario con SPN (candidatas a Kerberoasting):
+
+SamAccountName servicePrincipalName           
+-------------- --------------------           
+krbtgt         {kadmin/changepw}              
+svc-web        {HTTP/web.techsystems.internal}
+
+
+

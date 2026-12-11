@@ -1,0 +1,21 @@
+PS C:\> Get-CimInstance Win32_Processor | Select-Object -First 1 Name,NumberOfLogicalProcessors,VirtualizationFirmwareEnabled,VMMonitorModeExtensions,SecondLevelAddressTranslationExtensions | Format-List
+"HypervisorPresent: " + (Get-CimInstance Win32_ComputerSystem).HypervisorPresent
+Get-CimInstance -Namespace root\Microsoft\Windows\DeviceGuard Win32_DeviceGuard | Format-List VirtualizationBasedSecurityStatus,SecurityServicesRunning
+
+
+Name                                    : 12th Gen Intel(R) Core(TM) i7-12800H
+NumberOfLogicalProcessors               : 1
+VirtualizationFirmwareEnabled           : False
+VMMonitorModeExtensions                 : False
+SecondLevelAddressTranslationExtensions : False
+
+
+
+HypervisorPresent: True
+
+
+VirtualizationBasedSecurityStatus : 2
+SecurityServicesRunning           : {1}
+
+
+

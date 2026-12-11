@@ -1,0 +1,36 @@
+PS C:\> New-VHD C:\Hyper-V\Discos\compartido.vhds -SizeBytes 5GB -Dynamic | Out-Null
+Get-VHD C:\Hyper-V\Discos\compartido.vhds | Format-Table Path,VhdFormat,VhdType,@{n="SizeGB";e={$_.Size/1GB}} -AutoSize
+Get-ChildItem C:\Hyper-V\Discos\compartido* | Format-Table Name,Length -AutoSize
+"--- un .vhdx normal en dos VMs a la vez:"
+New-VHD C:\Hyper-V\Discos\normal.vhdx -SizeBytes 1GB -Dynamic | Out-Null
+Add-VMHardDiskDrive WEB01 -ControllerType SCSI -Path C:\Hyper-V\Discos\normal.vhdx
+Add-VMHardDiskDrive APP01 -ControllerType SCSI -Path C:\Hyper-V\Discos\normal.vhdx
+Remove-VMHardDiskDrive (Get-VMHardDiskDrive WEB01 | Where-Object Path -like *normal*)
+Remove-Item C:\Hyper-V\Discos\normal.vhdx,C:\Hyper-V\Discos\compartido*
+
+Path                              VhdFormat VhdType SizeGB
+----                              --------- ------- ------
+C:\Hyper-V\Discos\compartido.vhds    VHDSet Dynamic      5
+
+
+
+Name                                                   Length
+----                                                   ------
+compartido.vhds                                        266240
+compartido_40842fe9-ff93-4557-99f5-283550a77ac8.avhdx 4194304
+
+
+--- un .vhdx normal en dos VMs a la vez:
+Add-VMHardDiskDrive : Failed to add device 'Virtual Hard Disk'.
+Attachment 'C:\Hyper-V\Discos\normal.vhdx (Lun 1)' failed to open because of error: 'The process cannot access the 
+file because it is being used by another process.'.
+'APP01' failed to add device 'Virtual Hard Disk'. (Virtual machine ID 769494D1-1F96-4161-82ED-E828C63286C0)
+'APP01': Attachment 'C:\Hyper-V\Discos\normal.vhdx (Lun 1)' failed to open because of error: 'The process cannot 
+access the file because it is being used by another process.' (0x80070020). (Virtual machine ID 
+769494D1-1F96-4161-82ED-E828C63286C0)
+At line:7 char:1
++ Add-VMHardDiskDrive APP01 -ControllerType SCSI -Path C:\Hyper-V\Disco ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Add-VMHardDiskDrive], VirtualizationException
+    + FullyQualifiedErrorId : OperationFailed,Microsoft.HyperV.PowerShell.Commands.AddVMHardDiskDrive
+ 

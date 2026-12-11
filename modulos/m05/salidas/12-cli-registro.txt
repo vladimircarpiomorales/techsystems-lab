@@ -1,0 +1,14 @@
+PS C:\> Get-ItemProperty "HKLM:\SOFTWARE\Policies\Microsoft\Windows\Personalization" | Format-List NoLockScreen
+Get-ItemProperty "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" | Format-List DontDisplayLastUserName
+
+
+NoLockScreen : 1
+
+
+
+
+
+DontDisplayLastUserName : 1
+
+
+

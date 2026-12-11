@@ -1,0 +1,13 @@
+PS C:\> New-GPO -Name "TS-Dominio-Salvapantallas" -Comment "Salvapantallas a los 15 min en todo el dominio" | Out-Null
+Set-GPRegistryValue -Name "TS-Dominio-Salvapantallas" -Key "HKCU\Software\Policies\Microsoft\Windows\Control Panel\Desktop" -ValueName ScreenSaveTimeOut -Type String -Value "900" | Out-Null
+New-GPLink -Name "TS-Dominio-Salvapantallas" -Target "DC=techsystems,DC=internal" | Out-Null
+(Get-GPInheritance "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").InheritedGpoLinks | Format-Table Order,DisplayName,Target,Enforced -AutoSize
+
+Order DisplayName               Target                                                          Enforced
+----- -----------               ------                                                          --------
+    1 TS-Usuarios-Escritorio    OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal    False
+    1 Default Domain Policy     DC=techsystems,DC=internal                                         False
+    2 TS-Dominio-Salvapantallas DC=techsystems,DC=internal                                         False
+
+
+

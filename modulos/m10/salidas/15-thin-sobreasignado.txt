@@ -1,0 +1,29 @@
+PS C:\> Get-StoragePool Pool1 | Format-List FriendlyName,@{n="TamañoGB";e={[math]::Round($_.Size/1GB,2)}},@{n="AsignadoGB";e={[math]::Round($_.AllocatedSize/1GB,2)}},@{n="ProvisionadoGB";e={[math]::Round(($_ | Get-VirtualDisk | Measure-Object Size -Sum).Sum/1GB,2)}},ThinProvisioningAlertThresholds
+Get-Volume S,M,Q | Sort-Object DriveLetter | Format-Table DriveLetter,FileSystemLabel,FileSystem,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+"Contrato TechSystems 2026" | Set-Content S:\contrato.txt,M:\contrato.txt,Q:\contrato.txt; Get-Item S:\contrato.txt,M:\contrato.txt,Q:\contrato.txt | Format-Table FullName,Length -AutoSize
+
+
+FriendlyName                    : Pool1
+TamañoGB                        : 61,93
+AsignadoGB                      : 36
+ProvisionadoGB                  : 116
+ThinProvisioningAlertThresholds : {70}
+
+
+
+
+DriveLetter FileSystemLabel FileSystem    GB
+----------- --------------- ----------    --
+          M Espejo          ReFS        7,94
+          Q Paridad         NTFS        7,98
+          S Rapido          NTFS       99,98
+
+
+
+FullName        Length
+--------        ------
+S:\contrato.txt     27
+M:\contrato.txt     27
+Q:\contrato.txt     27
+
+

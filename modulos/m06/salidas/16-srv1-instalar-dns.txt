@@ -1,0 +1,20 @@
+PS C:\> Install-WindowsFeature DNS -IncludeManagementTools | Format-List Success,RestartNeeded,ExitCode,FeatureResult
+Get-DnsServerZone | Format-Table ZoneName,ZoneType,IsAutoCreated -AutoSize
+
+
+Success       : True
+RestartNeeded : No
+ExitCode      : Success
+FeatureResult : {DNS Server, DNS Server Tools}
+
+
+
+
+ZoneName         ZoneType IsAutoCreated
+--------         -------- -------------
+0.in-addr.arpa   Primary           True
+127.in-addr.arpa Primary           True
+255.in-addr.arpa Primary           True
+
+
+

@@ -1,0 +1,16 @@
+PS C:\> Add-LocalGroupMember -Group "Event Log Readers" -Member "TECHSYSTEMS\SRV1$"
+Get-LocalGroupMember "Event Log Readers"
+Get-Service WinRM | Format-Table Name,Status,StartType -AutoSize
+
+ObjectClass Name              PrincipalSource
+----------- ----              ---------------
+User        TECHSYSTEMS\SRV1$ ActiveDirectory
+
+
+
+Name   Status StartType
+----   ------ ---------
+WinRM Running Automatic
+
+
+

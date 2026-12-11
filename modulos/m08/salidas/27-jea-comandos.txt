@@ -1,0 +1,18 @@
+PS C:\> Invoke-Command -ComputerName SRV1 -ConfigurationName TSSoporte -Credential $h { Get-Command } | Format-Table Name,CommandType -AutoSize
+
+Name             CommandType
+----             -----------
+Clear-Host       Function   
+Exit-PSSession   Function   
+Get-Command      Function   
+Get-FormatData   Function   
+Get-Help         Function   
+Get-NetIPAddress Function   
+Get-SmbShare     Function   
+Measure-Object   Function   
+Out-Default      Function   
+Restart-Service  Function   
+Select-Object    Function   
+Get-Service      Cmdlet     
+
+

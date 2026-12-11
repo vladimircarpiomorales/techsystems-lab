@@ -1,0 +1,9 @@
+PS C:\> Clear-DnsClientCache; Resolve-DnsName www.tienda.internal -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+Get-DnsClientNrptPolicy; "Reglas NRPT efectivas: " + @(Get-DnsClientNrptPolicy).Count
+
+Name                Type IPAddress    
+----                ---- ---------    
+www.tienda.internal    A 192.168.80.21
+
+
+Reglas NRPT efectivas: 0

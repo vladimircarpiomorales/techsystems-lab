@@ -1,0 +1,40 @@
+PS C:\> Add-DnsClientNrptRule -Namespace ".tienda.internal" -DnsSecEnable -DnsSecValidationRequired -Comment "DNSSEC tienda" -PassThru | Format-List Namespace,DnsSecEnabled,DnsSecValidationRequired
+Get-DnsClientNrptPolicy | Format-List Namespace,DnsSecValidationRequired,QueryPolicy
+Clear-DnsClientCache; Resolve-DnsName www.tienda.internal -DnsOnly 2>&1 | Out-String -Width 150
+
+
+Namespace                : {.tienda.internal}
+DnsSecEnabled            : True
+DnsSecValidationRequired : True
+
+
+
+
+
+Namespace                : .tienda.internal
+DnsSecValidationRequired : True
+QueryPolicy              : 
+
+
+
+
+Name                                           Type   TTL   Section    IPAddress                                
+----                                           ----   ---   -------    ---------                                
+www.tienda.internal                            A      3600  Answer     192.168.80.21                            
+
+Name        : www.tienda.internal
+QueryType   : RRSIG
+TTL         : 3600
+Section     : Answer
+TypeCovered : A
+Algorithm   : 8
+LabelCount  : 3
+OriginalTtl : 3600
+Expiration  : 18/12/2026 12:39:42
+Signed      : 08/12/2026 11:39:42
+Signer      : tienda.internal
+Signature   : {64, 133, 8, 245...}
+
+
+
+

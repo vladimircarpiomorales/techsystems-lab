@@ -1,0 +1,14 @@
+lab@host:~$ for v in srv1 srv2; do for f in $(virsh -c qemu:///system domblklist az802-$v | awk "/-d[0-9].qcow2/ {print \$2}"); do
+  t=$(virsh -c qemu:///system domblklist az802-$v | awk -v f=$f "\$2==f {print \$1}"); n=$(basename $f .qcow2); ser=$(echo ${n#az802-} | tr a-z A-Z)
+  virsh -c qemu:///system detach-disk az802-$v $t --live --config >/dev/null
+  printf "<disk type=\"file\" device=\"disk\"><driver name=\"qemu\" type=\"qcow2\"/><source file=\"%s\"/><target dev=\"%s\" bus=\"scsi\" rotation_rate=\"1\"/><serial>%s</serial></disk>" $f $t $ser > /tmp/d.xml
+  virsh -c qemu:///system attach-device az802-$v /tmp/d.xml --live --config >/dev/null && echo "$v $t $ser -> rotation_rate=1 (SSD)"
+done; done
+srv1 sdb SRV1-D1 -> rotation_rate=1 (SSD)
+srv1 sdc SRV1-D2 -> rotation_rate=1 (SSD)
+srv1 sdd SRV1-D3 -> rotation_rate=1 (SSD)
+srv1 sde SRV1-D5 -> rotation_rate=1 (SSD)
+srv2 sdd SRV2-D1 -> rotation_rate=1 (SSD)
+srv2 sde SRV2-D2 -> rotation_rate=1 (SSD)
+srv2 sdf SRV2-D3 -> rotation_rate=1 (SSD)
+srv2 sdg SRV2-D4 -> rotation_rate=1 (SSD)

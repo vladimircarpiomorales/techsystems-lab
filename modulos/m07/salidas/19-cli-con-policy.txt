@@ -1,0 +1,10 @@
+PS C:\> ipconfig /release | Out-Null; ipconfig /renew | Out-Null
+ipconfig /all | Select-String "Connection-specific|Primary Dns|IPv4|Lease"
+
+   Primary Dns Suffix  . . . . . . . : techsystems.internal
+   Connection-specific DNS Suffix  . : portatiles.techsystems.internal
+   IPv4 Address. . . . . . . . . . . : 192.168.80.50(Preferred) 
+   Lease Obtained. . . . . . . . . . : martes, 8 de diciembre de 2026 15:19:38
+   Lease Expires . . . . . . . . . . : martes, 8 de diciembre de 2026 17:19:37
+
+

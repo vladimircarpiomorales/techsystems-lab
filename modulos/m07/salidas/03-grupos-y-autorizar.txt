@@ -1,0 +1,33 @@
+PS C:\> netsh dhcp add securitygroups
+Restart-Service DHCPServer
+Get-LocalGroup -Name "DHCP*"
+Add-DhcpServerInDC -DnsName dc1.techsystems.internal -IPAddress 192.168.80.10 -PassThru
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2
+
+Command completed successfully.
+
+
+PSComputerName  : DC1
+RunspaceId      : ee704df8-fdd7-4111-a9bb-12ab0c7dae5b
+Description     : Members who have view-only access to the DHCP service
+Name            : DHCP Users
+SID             : S-1-5-21-3693885749-734465137-2191804498-1125
+PrincipalSource : ActiveDirectory
+ObjectClass     : Group
+
+PSComputerName  : DC1
+RunspaceId      : ee704df8-fdd7-4111-a9bb-12ab0c7dae5b
+Description     : Members who have administrative access to the DHCP Service
+Name            : DHCP Administrators
+SID             : S-1-5-21-3693885749-734465137-2191804498-1126
+PrincipalSource : ActiveDirectory
+ObjectClass     : Group
+
+PSComputerName : DC1
+RunspaceId     : ee704df8-fdd7-4111-a9bb-12ab0c7dae5b
+DnsName        : dc1.techsystems.internal
+IPAddress      : 192.168.80.10
+
+
+
+

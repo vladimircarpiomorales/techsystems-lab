@@ -1,0 +1,39 @@
+PS C:\> foreach ($h in "DC1","DC2","SRV1","CLI") { "--- $h"; w32tm /query /computer:$h /source }
+"--- PDC emulator:"; (Get-ADDomain).PDCEmulator
+w32tm /query /status
+w32tm /query /configuration | Select-String "^Type|NtpServer|AnnounceFlags|MaxPosPhaseCorrection|MaxNegPhaseCorrection|VMICTimeProvider"
+"--- un miembro (SRV1):"; w32tm /query /computer:SRV1 /configuration | Select-String "^Type|NtpServer"
+--- DC1
+Local CMOS Clock
+--- DC2
+DC1.techsystems.internal 
+--- SRV1
+DC1.techsystems.internal 
+--- CLI
+The following error occurred: The RPC server is unavailable. (0x800706BA)
+--- PDC emulator:
+DC1.techsystems.internal
+Leap Indicator: 0(no warning)
+Stratum: 1 (primary reference - syncd by radio clock)
+Precision: -23 (119.209ns per tick)
+Root Delay: 0.0000000s
+Root Dispersion: 10.0000000s
+ReferenceId: 0x4C4F434C (source name:  "LOCL")
+Last Successful Sync Time: 09/12/2026 15:47:30
+Source: Local CMOS Clock
+Poll Interval: 6 (64s)
+
+
+AnnounceFlags: 10 (Local)
+MaxNegPhaseCorrection: 172800 (Local)
+MaxPosPhaseCorrection: 172800 (Local)
+Type: NT5DS (Local)
+NtpServer (Local)
+VMICTimeProvider (Local)
+DllName: C:\WINDOWS\System32\vmictimeprovider.dll (Local)
+--- un miembro (SRV1):
+Type: NT5DS (Local)
+NtpServer (Local)
+
+
+

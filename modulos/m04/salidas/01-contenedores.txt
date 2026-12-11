@@ -1,0 +1,19 @@
+PS C:\> Get-ADObject -SearchBase "DC=techsystems,DC=internal" -SearchScope OneLevel -Filter * | Format-Table Name,ObjectClass -AutoSize
+
+Name                      ObjectClass                      
+----                      -----------                      
+Builtin                   builtinDomain                    
+Computers                 container                        
+Domain Controllers        organizationalUnit               
+ForeignSecurityPrincipals container                        
+Infrastructure            infrastructureUpdate             
+Keys                      container                        
+LostAndFound              lostAndFound                     
+Managed Service Accounts  container                        
+NTDS Quotas               msDS-QuotaContainer              
+Program Data              container                        
+System                    container                        
+TPM Devices               msTPM-InformationObjectsContainer
+Users                     container                        
+
+

@@ -1,0 +1,21 @@
+PS C:\> ipconfig /release | Out-Null; ipconfig /renew | Out-Null
+Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias Ethernet* | Format-Table IPAddress,PrefixOrigin,ValidLifetime -AutoSize
+ipconfig /all | Select-String "DHCP|Lease|IPv4|Gateway|DNS Servers"
+
+IPAddress     PrefixOrigin ValidLifetime
+---------     ------------ -------------
+192.168.80.50         Dhcp 07:59:57     
+
+
+
+   DHCP Enabled. . . . . . . . . . . : Yes
+   IPv4 Address. . . . . . . . . . . : 192.168.80.50(Preferred) 
+   Lease Obtained. . . . . . . . . . : martes, 8 de diciembre de 2026 15:17:45
+   Lease Expires . . . . . . . . . . : martes, 8 de diciembre de 2026 23:17:44
+   Default Gateway . . . . . . . . . : 192.168.80.1
+   DHCP Server . . . . . . . . . . . : 192.168.80.10
+   DHCPv6 IAID . . . . . . . . . . . : 106058752
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-AA-11-D7-52-54-00-5A-CB-80
+   DNS Servers . . . . . . . . . . . : 192.168.80.10
+
+

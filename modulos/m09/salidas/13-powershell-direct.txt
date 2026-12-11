@@ -1,0 +1,18 @@
+PS C:\> Invoke-Command -VMName WEB01 -Credential $g { hostname; whoami; (Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias Ethernet*).IPAddress }
+"--- sin red: desconectar la vNIC de WEB01 del switch"
+Disconnect-VMNetworkAdapter -VMName WEB01
+Get-VMNetworkAdapter -VMName WEB01 | Format-Table VMName,SwitchName,Connected,Status -AutoSize
+Invoke-Command -VMName WEB01 -Credential $g { "Sigo contestando sin red: $(hostname)"; Test-NetConnection 192.168.80.10 -WarningAction SilentlyContinue | Select-Object -ExpandProperty PingSucceeded }
+Connect-VMNetworkAdapter -VMName WEB01 -SwitchName SET
+WIN-KBG8MT1QSS4
+win-kbg8mt1qss4\administrator
+192.168.80.115
+--- sin red: desconectar la vNIC de WEB01 del switch
+
+VMName SwitchName Connected Status
+------ ---------- --------- ------
+WEB01                 False {Ok}  
+
+
+Sigo contestando sin red: WIN-KBG8MT1QSS4
+False

@@ -1,0 +1,23 @@
+PS C:\> Set-ProcessMitigation -Name prueba.exe -Enable DisallowChildProcessCreation -Disable AuditChildProcess
+Get-ProcessMitigation -Name prueba.exe | Select-Object -ExpandProperty ChildProcess | Format-List
+C:\Lab\prueba.exe /c whoami; "exit $LASTEXITCODE"; Start-Sleep 2
+Get-WinEvent -LogName Microsoft-Windows-Security-Mitigations/KernelMode -MaxEvents 2 -ErrorAction SilentlyContinue | Format-Table TimeCreated,Id,Message -AutoSize -Wrap
+
+
+OverrideChildProcess         : False
+DisallowChildProcessCreation : ON
+Audit                        : OFF
+
+
+
+exit 1
+
+TimeCreated         Id Message                                                                                         
+-----------         -- -------                                                                                         
+09/12/2026 11:25:25  4 Process '\Device\HarddiskVolume3\Lab\prueba.exe' (PID 9608) was blocked from creating a child   
+                       process 'C:\Windows\System32\whoami.exe' with command line 'whoami'.                            
+09/12/2026 11:25:21  3 Process '\Device\HarddiskVolume3\Lab\prueba.exe' (PID 10048) would have been blocked from       
+                       creating a child process 'C:\Windows\System32\whoami.exe' with command line 'whoami'.           
+
+
+The system cannot find message text for message number 0x233c in the message file for Application.

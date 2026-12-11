@@ -1,0 +1,19 @@
+PS C:\> (Get-SRGroup -Name RG-SRV1).Replicas | Format-List DataVolume,ReplicationStatus,NumOfBytesRemaining
+Get-SRPartnership | Remove-SRPartnership -Confirm:$false
+Get-SRGroup | Remove-SRGroup -Confirm:$false
+Invoke-Command SRV2 { Get-SRGroup | Remove-SRGroup -Confirm:$false }
+"--- grupos que quedan:"; Get-SRGroup; Invoke-Command SRV2 { Get-SRGroup }; "(ninguno)"
+Get-Content G:\pedidos.txt
+
+
+DataVolume          : G:\
+ReplicationStatus   : ContinuouslyReplicating
+NumOfBytesRemaining : 0
+
+
+
+--- grupos que quedan:
+(ninguno)
+Pedido 1001 - TechSystems
+Pedido 1002 - escrito en SRV2
+

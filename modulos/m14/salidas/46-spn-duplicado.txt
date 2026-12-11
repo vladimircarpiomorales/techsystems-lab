@@ -1,0 +1,34 @@
+PS C:\> setspn -Q HTTP/web.techsystems.internal
+"--- setspn -S (comprueba antes de añadir):"; setspn -S HTTP/web.techsystems.internal TECHSYSTEMS\jpena
+"--- setspn -A (en WS2025 también comprueba):"; setspn -A HTTP/web.techsystems.internal TECHSYSTEMS\jpena
+"--- escribiendo el atributo directamente:"; Set-ADUser jpena -ServicePrincipalNames @{Add="HTTP/web.techsystems.internal"}
+"--- buscar duplicados en el bosque:"; setspn -X -F | Select -Last 2
+Checking domain DC=techsystems,DC=internal
+CN=svc-web,OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal
+	HTTP/web.techsystems.internal
+
+Existing SPN found!
+--- setspn -S (comprueba antes de añadir):
+Checking domain DC=techsystems,DC=internal
+CN=svc-web,OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal
+	HTTP/web.techsystems.internal
+
+Duplicate SPN found, aborting operation!
+--- setspn -A (en WS2025 también comprueba):
+Checking domain DC=techsystems,DC=internal
+CN=svc-web,OU=Cuentas de servicio,OU=TechSystems,DC=techsystems,DC=internal
+	HTTP/web.techsystems.internal
+
+Duplicate SPN found, aborting operation!
+--- escribiendo el atributo directamente:
+Set-ADUser : The operation failed because SPN value provided for addition/modification is not unique forest-wide
+At line:4 char:46
++ ... ctamente:"; Set-ADUser jpena -ServicePrincipalNames @{Add="HTTP/web.t ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (jpena:ADUser) [Set-ADUser], ADException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:8647,Microsoft.ActiveDirectory.Management.Com    mands.SetADUser
+ 
+--- buscar duplicados en el bosque:
+found 0 group of duplicate SPNs.
+
+

@@ -1,0 +1,5 @@
+PS C:\> Add-DnsServerResourceRecordA -ZoneName techsystems.internal -Name nuevo -IPv4Address 192.168.80.30
+(Get-DnsServerResourceRecord -ZoneName techsystems.internal -RRType Soa).RecordData.SerialNumber
+Start-Sleep 20
+92
+

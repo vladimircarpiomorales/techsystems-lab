@@ -1,0 +1,9 @@
+PS C:\> Restart-Service LanmanServer -Force; Start-Sleep 5; net share | Select-String "\$"
+
+C$           C:\                             Default share                     
+G$           G:\                             Default share                     
+IPC$                                         Remote IPC                        
+L$           L:\                             Default share                     
+V$           V:\                             Default share                     
+ADMIN$       C:\WINDOWS                      Remote Admin                      
+

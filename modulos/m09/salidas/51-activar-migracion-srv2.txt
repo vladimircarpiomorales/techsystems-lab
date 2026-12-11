@@ -1,0 +1,32 @@
+PS C:\> Get-VMHost | Format-List VirtualMachineMigrationEnabled,VirtualMachineMigrationAuthenticationType,VirtualMachineMigrationPerformanceOption,MaximumVirtualMachineMigrations,UseAnyNetworkForMigration
+Enable-VMMigration
+Add-VMMigrationNetwork 192.168.80.0/24
+Set-VMHost -VirtualMachineMigrationAuthenticationType Kerberos -VirtualMachineMigrationPerformanceOption Compression -UseAnyNetworkForMigration $false
+Get-VMHost | Format-List VirtualMachineMigrationEnabled,VirtualMachineMigrationAuthenticationType,VirtualMachineMigrationPerformanceOption,MaximumVirtualMachineMigrations,UseAnyNetworkForMigration
+Get-VMMigrationNetwork | Format-Table Subnet,Priority -AutoSize
+
+
+VirtualMachineMigrationEnabled            : True
+VirtualMachineMigrationAuthenticationType : Kerberos
+VirtualMachineMigrationPerformanceOption  : Compression
+MaximumVirtualMachineMigrations           : 2
+UseAnyNetworkForMigration                 : False
+
+
+
+
+
+VirtualMachineMigrationEnabled            : True
+VirtualMachineMigrationAuthenticationType : Kerberos
+VirtualMachineMigrationPerformanceOption  : Compression
+MaximumVirtualMachineMigrations           : 2
+UseAnyNetworkForMigration                 : False
+
+
+
+
+Subnet          Priority
+------          --------
+192.168.80.0/24        0
+
+

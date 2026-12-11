@@ -1,0 +1,25 @@
+PS C:\> Set-SmbClientConfiguration -BlockNTLM $true -Force
+"--- por IP (sin SPN: tendría que ser NTLM):"; net use \\192.168.80.21\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd
+"--- por nombre (Kerberos):"; net use \\srv1.techsystems.internal\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd
+net use * /delete /y 2>&1 | Out-Null; Set-SmbClientConfiguration -BlockNTLM $false -Force; Get-SmbClientConfiguration | Format-List BlockNTLM
+--- por IP (sin SPN: tendría que ser NTLM):
+net : System error 1937 has occurred.
+At line:2 char:48
++ ... er NTLM):"; net use \\192.168.80.21\Departamentos /user:TECHSYSTEMS\p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (System error 1937 has occurred.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+Authentication failed because NTLM authentication has been disabled.
+
+--- por nombre (Kerberos):
+The command completed successfully.
+
+
+
+BlockNTLM : False
+
+
+
+

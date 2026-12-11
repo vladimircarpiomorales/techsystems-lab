@@ -1,0 +1,25 @@
+PS C:\> $d = Get-Disk | Where-Object SerialNumber -eq SRV1-ARCHIVOS
+$d | Set-Disk -IsOffline $false; $d | Initialize-Disk -PartitionStyle GPT
+$d | New-Partition -UseMaximumSize -DriveLetter E | Format-Volume -FileSystem NTFS -NewFileSystemLabel Datos | Format-Table DriveLetter,FileSystemLabel,FileSystem,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+Get-StoragePool -IsPrimordial $false | Get-PhysicalDisk | Where-Object SerialNumber -like "*ARCHIVOS" | Measure-Object | Format-List Count
+
+DriveLetter FileSystemLabel FileSystem   GB
+----------- --------------- ----------   --
+          E Datos           NTFS       19,5
+
+
+
+
+Count : 0
+
+
+
+Initialize-Disk : The disk has already been initialized.
+Activity ID: {c203a232-876c-0001-7cb2-03c26c87dd01}
+At line:2 char:39
++ ...  Set-Disk -IsOffline $false; $d | Initialize-Disk -PartitionStyle GPT
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (StorageWMI:ROOT/Microsoft/Windows/Storage/MSFT_Disk) [Initialize-Disk], C 
+   imException
+    + FullyQualifiedErrorId : StorageWMI 41001,Initialize-Disk
+ 

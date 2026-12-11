@@ -1,0 +1,2 @@
+PS C:\> "Nueva plantilla de factura" | Set-Content E:\Compartido\Plantillas\factura.txt; "creada en SRV2 a las {0:T}" -f (Get-Date)
+creada en SRV2 a las 1:37:47

@@ -1,0 +1,12 @@
+PS C:\> $plantilla = Get-ADUser lromero -Properties Department,Office,Title
+New-ADUser -Name "Jorge Peña" -SamAccountName jpena -UserPrincipalName jpena@techsystems.internal -Instance $plantilla -Path "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -AccountPassword $p -Enabled $true -Credential $c
+Get-ADUser jpena -Properties Department,Office,Title | Format-List Name,Department,Office,Title
+
+
+Name       : Jorge Peña
+Department : Contabilidad
+Office     : Madrid
+Title      : Técnica contable
+
+
+

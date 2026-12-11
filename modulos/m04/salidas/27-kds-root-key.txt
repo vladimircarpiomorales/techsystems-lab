@@ -1,0 +1,16 @@
+PS C:\> Add-KdsRootKey -EffectiveTime ((Get-Date).AddHours(-10))
+Get-KdsRootKey | Format-List KeyId,EffectiveTime,CreationTime
+
+Guid                                
+----                                
+1283ed8f-0058-5989-39f6-9e9f52c2a47b
+
+
+
+
+KeyId         : 1283ed8f-0058-5989-39f6-9e9f52c2a47b
+EffectiveTime : 08/12/2026 0:09:03
+CreationTime  : 08/12/2026 10:09:03
+
+
+

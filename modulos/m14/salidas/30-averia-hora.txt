@@ -1,0 +1,48 @@
+PS C:\> Stop-Service w32time
+Set-Date (Get-Date).AddMinutes(12) | Out-Null
+"--- hora de CLI: " + (Get-Date -f T) + "   hora de DC1: " + (w32tm /stripchart /computer:DC1 /samples:1 /dataonly | Select -Last 1)
+klist purge -li 0x3e7 | Out-Null
+"--- pedir un ticket nuevo (cuenta de equipo):"; klist get cifs/SRV1.techsystems.internal -li 0x3e7
+"--- y con un usuario (net use):"; net use \\SRV1\IPC$ /user:TECHSYSTEMS\portega Pa55w.rd; net use * /delete /y | Out-Null
+"--- eventos:"; Get-WinEvent -FilterHashtable @{LogName="System"; ProviderName="Microsoft-Windows-Security-Kerberos"; StartTime=(Get-Date).AddMinutes(-2)} -MaxEvents 2 -EA SilentlyContinue | Format-List Id,Message
+--- hora de CLI: 15:56:52   hora de DC1: 15:56:52, -719.8582398s
+--- pedir un ticket nuevo (cuenta de equipo):
+
+Current LogonId is 0:0x3e7
+A ticket to cifs/SRV1.techsystems.internal has been retrieved successfully.
+
+Cached Tickets: (2)
+
+#0>	Client: cli$ @ TECHSYSTEMS.INTERNAL
+	Server: krbtgt/TECHSYSTEMS.INTERNAL @ TECHSYSTEMS.INTERNAL
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40e10000 -> forwardable renewable initial pre_authent name_canonicalize 
+	Start Time: 12/9/2026 15:44:52 (local)
+	End Time:   12/10/2026 1:44:52 (local)
+	Renew Time: 12/16/2026 15:44:52 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x1 -> PRIMARY 
+	Kdc Called: DC1.techsystems.internal
+
+#1>	Client: cli$ @ TECHSYSTEMS.INTERNAL
+	Server: cifs/SRV1.techsystems.internal @ TECHSYSTEMS.INTERNAL
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a10000 -> forwardable renewable pre_authent name_canonicalize 
+	Start Time: 12/9/2026 15:44:52 (local)
+	End Time:   12/10/2026 1:44:52 (local)
+	Renew Time: 12/16/2026 15:44:52 (local)
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x40 -> FAST 
+	Kdc Called: DC1.techsystems.internal
+--- y con un usuario (net use):
+The command completed successfully.
+
+--- eventos:
+Get-WinEvent : The parameter is incorrect
+At line:7 char:17
++ ...  eventos:"; Get-WinEvent -FilterHashtable @{LogName="System"; Provide ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-WinEvent], EventLogException
+    + FullyQualifiedErrorId : System.Diagnostics.Eventing.Reader.EventLogException,Microsoft.PowerShell.Commands.GetWi    nEventCommand
+ 
+

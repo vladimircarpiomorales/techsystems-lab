@@ -1,0 +1,11 @@
+PS C:\> gpupdate /target:computer /force | Select-Object -Last 2; klist purge -li 0x3e7 | Select-Object -Last 1
+Get-ItemProperty "HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters" -ErrorAction SilentlyContinue | Format-List EnableCbacAndArmor
+
+
+	Ticket(s) purged!
+
+
+EnableCbacAndArmor : 1
+
+
+

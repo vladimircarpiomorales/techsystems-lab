@@ -1,0 +1,34 @@
+PS C:\> "--- TPM:"; Get-Tpm | Format-List TpmPresent,TpmReady
+"--- cifrar C: con TPM:"; Enable-BitLocker C: -TpmProtector
+manage-bde -status C: | Select-String "Conversion|Protection Status|Key Protectors|TPM" | ForEach-Object { $_.Line }
+"--- deshacer (en el lab C: no se cifra):"; Disable-BitLocker C: | Out-Null; Get-BitLockerVolume C: | Format-Table MountPoint,VolumeStatus,ProtectionStatus,KeyProtector -AutoSize
+--- TPM:
+
+
+TpmPresent : True
+TpmReady   : True
+
+
+
+--- cifrar C: con TPM:
+
+
+   ComputerName: SRV1
+
+VolumeType      Mount CapacityGB VolumeStatus           Encryption KeyProtector              AutoUnlock Protection
+                Point                                   Percentage                           Enabled    Status    
+----------      ----- ---------- ------------           ---------- ------------              ---------- ----------
+OperatingSystem C:         58,96 FullyDecrypted         0          {Tpm}                                Off       
+    Conversion Status:    Fully Decrypted
+    Protection Status:    Protection Off
+    Key Protectors:
+        TPM
+--- deshacer (en el lab C: no se cifra):
+
+
+
+MountPoint   VolumeStatus ProtectionStatus KeyProtector
+----------   ------------ ---------------- ------------
+C:         FullyDecrypted              Off {}          
+
+

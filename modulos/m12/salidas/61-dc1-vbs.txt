@@ -1,0 +1,20 @@
+PS C:\> Get-CimInstance Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | Format-List VirtualizationBasedSecurityStatus,@{n="Disponible";e={$_.AvailableSecurityProperties -join ","}},@{n="Configurado";e={$_.SecurityServicesConfigured -join ","}},@{n="EnMarcha";e={$_.SecurityServicesRunning -join ","}}
+Get-Process LsaIso -ErrorAction SilentlyContinue | Measure-Object | Format-List Count
+(Get-CimInstance Win32_ComputerSystem).DomainRole
+
+
+VirtualizationBasedSecurityStatus : 0
+Disponible                        : 2,4,5
+Configurado                       : 0
+EnMarcha                          : 0
+
+
+
+
+
+Count : 0
+
+
+
+5
+

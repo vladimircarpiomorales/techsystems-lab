@@ -1,0 +1,11 @@
+PS C:\> Remove-DnsServerZone datacorp.internal -Force; Get-DnsServerZone | Format-Table ZoneName,ZoneType,IsDsIntegrated -AutoSize
+
+ZoneName                    ZoneType IsDsIntegrated
+--------                    -------- --------------
+_msdcs.techsystems.internal Primary            True
+0.in-addr.arpa              Primary           False
+127.in-addr.arpa            Primary           False
+255.in-addr.arpa            Primary           False
+techsystems.internal        Primary            True
+
+

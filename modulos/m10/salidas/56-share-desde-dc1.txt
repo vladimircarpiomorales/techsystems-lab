@@ -1,0 +1,24 @@
+PS C:\> Resolve-DnsName fs-clu1.techsystems.internal -Type A | Format-Table Name,IPAddress -AutoSize
+"Plan de proyectos 2027" | Set-Content \\FS-CLU1\Proyectos\plan.txt
+Get-ChildItem \\FS-CLU1\Proyectos | Format-Table Name,Length -AutoSize
+Get-SmbConnection -ServerName FS-CLU1 | Format-Table ServerName,ShareName,Dialect -AutoSize
+
+Name                         IPAddress    
+----                         ---------    
+fs-clu1.techsystems.internal 192.168.80.31
+
+
+
+Name     Length
+----     ------
+plan.txt     24
+
+
+
+ServerName ShareName Dialect
+---------- --------- -------
+FS-CLU1    IPC$      3.1.1  
+FS-CLU1    Proyectos 3.1.1  
+
+
+

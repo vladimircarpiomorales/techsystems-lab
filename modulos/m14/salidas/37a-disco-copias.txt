@@ -1,0 +1,14 @@
+PS C:\> Get-Disk | ? PartitionStyle -eq RAW | Initialize-Disk -PartitionStyle GPT -PassThru | New-Partition -DriveLetter B -UseMaximumSize | Format-Volume -FileSystem NTFS -NewFileSystemLabel Copias -Confirm:$false | Format-Table DriveLetter,FileSystemLabel,@{n="GB";e={[int]($_.Size/1GB)}} -AutoSize
+Install-WindowsFeature Windows-Server-Backup | Format-Table Success,RestartNeeded,FeatureResult -AutoSize
+
+DriveLetter FileSystemLabel GB
+----------- --------------- --
+          B Copias          30
+
+
+
+Success RestartNeeded FeatureResult          
+------- ------------- -------------          
+   True            No {Windows Server Backup}
+
+

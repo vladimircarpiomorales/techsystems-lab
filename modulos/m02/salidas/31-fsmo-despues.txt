@@ -1,0 +1,8 @@
+PS C:\> netdom query fsmo
+Schema master               DC1.techsystems.internal
+Domain naming master        DC1.techsystems.internal
+PDC                         DC2.techsystems.internal
+RID pool manager            DC2.techsystems.internal
+Infrastructure master       DC1.techsystems.internal
+The command completed successfully.
+

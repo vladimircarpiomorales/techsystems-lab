@@ -1,0 +1,40 @@
+PS C:\> $x = "C:\Lab\TS-Base.xml"; $g = Get-Content C:\Lab\base-id.txt
+Set-RuleOption -FilePath $x -Option 3 -Delete   # quitar Enabled:Audit Mode
+ConvertFrom-CIPolicy -XmlFilePath $x -BinaryFilePath "C:\Lab\$g.cip" | Out-Null
+CiTool --update-policy "C:\Lab\$g.cip" -json | ConvertFrom-Json | Format-List
+(CiTool -lp -json | ConvertFrom-Json).Policies | Where-Object FriendlyName -like "TS-*" | Format-Table FriendlyName,IsEnforced -AutoSize
+"--- hola.exe:"; C:\Lab\hola.exe; Start-Sleep 2
+Get-WinEvent -LogName Microsoft-Windows-CodeIntegrity/Operational -MaxEvents 20 | Where-Object { $_.Id -eq 3077 -and $_.Message -like "*hola.exe*" } | Select-Object -First 1 | Format-List TimeCreated,Id,Message
+
+
+OperationResult : 0
+
+
+
+
+FriendlyName IsEnforced
+------------ ----------
+TS-Base            True
+
+
+--- hola.exe:
+
+
+TimeCreated : 09/12/2026 11:25:57
+Id          : 3077
+Message     : Code Integrity determined that a process 
+              (\Device\HarddiskVolume3\Windows\System32\WindowsPowerShell\v1.0\powershell.exe) attempted to load 
+              \Device\HarddiskVolume3\Lab\hola.exe that did not meet the Enterprise signing level requirements or 
+              violated code integrity policy (Policy ID:{90567372-3a70-4a48-a57b-98b90a627222}).
+
+
+
+Program 'hola.exe' failed to run: An Application Control policy has blocked this fileAt line:6 char:18
++ "--- hola.exe:"; C:\Lab\hola.exe; Start-Sleep 2
++                  ~~~~~~~~~~~~~~~.
+At line:6 char:18
++ "--- hola.exe:"; C:\Lab\hola.exe; Start-Sleep 2
++                  ~~~~~~~~~~~~~~~
+    + CategoryInfo          : ResourceUnavailable: (:) [], ApplicationFailedException
+    + FullyQualifiedErrorId : NativeCommandFailed
+ 

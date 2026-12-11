@@ -1,0 +1,30 @@
+PS C:\> Get-FsrmQuotaTemplate | Format-Table Name,@{n="MB";e={$_.Size/1MB}},SoftLimit -AutoSize
+$aviso = New-FsrmAction -Type Event -EventType Warning -Body "[Quota Path] al [Quota Threshold]% ([Quota Used MB] MB de [Quota Limit MB] MB)"
+$umbral = New-FsrmQuotaThreshold -Percentage 85 -Action $aviso
+New-FsrmQuotaTemplate -Name "TS 50 MB" -Description "Carpetas de equipo de TechSystems" -Size 50MB -Threshold $umbral | Format-List Name,Size,SoftLimit,@{n="Umbrales";e={$_.Threshold.Percentage}}
+
+Name                                    MB SoftLimit
+----                                    -- ---------
+100 MB Limit                           100     False
+200 MB Limit Reports to User           200     False
+Monitor 200 GB Volume Usage         204800      True
+Monitor 500 MB Share                   500      True
+200 MB Limit with 50 MB Extension      200     False
+250 MB Extended Limit                  250     False
+2 GB Limit                            2048     False
+5 GB Limit                            5120     False
+10 GB Limit                          10240     False
+Monitor 3 TB Volume Usage          3145728      True
+Monitor 5 TB Volume Usage          5242880      True
+Monitor 10 TB Volume Usage        10485760      True
+
+
+
+
+Name      : TS 50 MB
+Size      : 52428800
+SoftLimit : False
+Umbrales  : 85
+
+
+

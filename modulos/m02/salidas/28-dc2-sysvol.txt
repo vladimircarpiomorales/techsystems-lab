@@ -1,0 +1,11 @@
+PS C:\> Get-SmbShare SYSVOL,NETLOGON | Format-Table Name,Path -AutoSize; dfsrmig /getglobalstate
+
+Name     Path                                                 
+----     ----                                                 
+NETLOGON C:\WINDOWS\SYSVOL\sysvol\techsystems.internal\SCRIPTS
+SYSVOL   C:\WINDOWS\SYSVOL\sysvol                             
+
+
+Current DFSR global state: 'Eliminated'
+Succeeded.
+

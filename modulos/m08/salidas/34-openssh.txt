@@ -1,0 +1,23 @@
+PS C:\> Get-WindowsCapability -Online -Name OpenSSH* | Format-Table Name,State -AutoSize
+Get-Service sshd,ssh-agent | Format-Table Name,Status,StartType -AutoSize
+Get-NetFirewallRule -Name *OpenSSH* | Format-Table Name,DisplayName,Enabled,Profile -AutoSize
+
+Name                          State
+----                          -----
+OpenSSH.Client~~~~0.0.1.0 Installed
+OpenSSH.Server~~~~0.0.1.0 Installed
+
+
+
+Name       Status StartType
+----       ------ ---------
+ssh-agent Stopped  Disabled
+sshd      Stopped    Manual
+
+
+
+Name                  DisplayName               Enabled Profile
+----                  -----------               ------- -------
+OpenSSH-Server-In-TCP OpenSSH SSH Server (sshd)    True Private
+
+

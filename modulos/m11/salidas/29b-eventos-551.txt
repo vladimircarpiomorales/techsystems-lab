@@ -1,0 +1,21 @@
+PS C:\> "hora de SRV1: {0:T}" -f (Get-Date)
+Get-WinEvent -FilterHashtable @{LogName="Microsoft-Windows-SMBServer/Security"; Id=551; StartTime=(Get-Date).AddMinutes(-1)} -ErrorAction SilentlyContinue | Format-Table TimeCreated,Id,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -AutoSize
+Get-SmbServerConfiguration | Format-List InvalidAuthenticationDelayTimeInMs
+hora de SRV1: 1:00:01
+
+TimeCreated         Id Mensaje                            
+-----------         -- -------                            
+09/12/2026 0:59:56 551 SMB Session Authentication Failu...
+09/12/2026 0:59:52 551 SMB Session Authentication Failu...
+09/12/2026 0:59:49 551 SMB Session Authentication Failu...
+09/12/2026 0:59:26 551 SMB Session Authentication Failu...
+09/12/2026 0:59:23 551 SMB Session Authentication Failu...
+09/12/2026 0:59:19 551 SMB Session Authentication Failu...
+
+
+
+
+InvalidAuthenticationDelayTimeInMs : 2000
+
+
+

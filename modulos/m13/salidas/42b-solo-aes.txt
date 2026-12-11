@@ -1,0 +1,10 @@
+PS C:\> Set-ADUser svc-web -KerberosEncryptionType AES128,AES256
+Get-ADUser svc-web -Properties msDS-SupportedEncryptionTypes,KerberosEncryptionType | Format-List msDS-SupportedEncryptionTypes,KerberosEncryptionType
+
+
+msDS-SupportedEncryptionTypes : 24
+KerberosEncryptionType        : {AES128, AES256}
+
+
+
+

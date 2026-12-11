@@ -1,0 +1,23 @@
+PS C:\> Get-DhcpServerv4Failover | Format-List Name,Mode,ServerRole,State
+Get-DhcpServerv4ScopeStatistics -ScopeId 192.168.80.0 | Format-List AddressesFree,AddressesInUse,AddressesFreeOnThisServer,AddressesFreeOnPartnerServer,AddressesInUseOnThisServer,AddressesInUseOnPartnerServer
+
+
+Name       : DC1-SRV2
+Mode       : HotStandby
+ServerRole : Standby
+State      : CommunicationInterrupted
+
+
+
+
+
+AddressesFree                 : 90
+AddressesInUse                : 0
+AddressesFreeOnThisServer     : 
+AddressesFreeOnPartnerServer  : 
+AddressesInUseOnThisServer    : 
+AddressesInUseOnPartnerServer : 
+
+
+
+

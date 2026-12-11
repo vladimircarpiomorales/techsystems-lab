@@ -1,0 +1,16 @@
+PS C:\> Set-VMReplication -VMName WEB01 -Reverse
+Get-VMReplication WEB01 | Format-Table VMName,State,Mode,PrimaryServer,ReplicaServer -AutoSize
+Connect-VMNetworkAdapter -VMName WEB01 -SwitchName Externo
+Start-VM WEB01; Esperar WEB01
+Invoke-Command -VMName WEB01 -Credential $g { "$(hostname) arrancada en $((Get-CimInstance Win32_ComputerSystem).Manufacturer)"; Get-Content C:\replicado.txt; (Get-NetIPAddress -AddressFamily IPv4 -InterfaceAlias Ethernet*).IPAddress }
+WEB01 contesta por PowerShell Direct tras 43 s
+WEB01 arrancada en Microsoft Corporation
+escrito en SRV2 a las 19:55:29
+192.168.80.117
+Get-VMReplication : Replication is not enabled for virtual machine with name 'WEB01'.
+At line:2 char:1
++ Get-VMReplication WEB01 | Format-Table VMName,State,Mode,PrimaryServe ...
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-VMReplication], VirtualizationException
+    + FullyQualifiedErrorId : OperationFailed,Microsoft.HyperV.PowerShell.Commands.GetVMReplication
+ 

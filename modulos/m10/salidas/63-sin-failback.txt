@@ -1,0 +1,24 @@
+PS C:\> Get-ClusterGroup | Format-Table Name,OwnerNode,State -AutoSize
+Get-ClusterGroup FS-CLU1 | Format-List Name,AutoFailbackType,FailoverThreshold,FailoverPeriod,FailbackWindowStart,FailbackWindowEnd
+(Get-ClusterOwnerNode -Group FS-CLU1).OwnerNodes.Name
+
+Name              OwnerNode   State
+----              ---------   -----
+Available Storage SRV1      Offline
+Cluster Group     SRV1       Online
+FS-CLU1           SRV1       Online
+VMHA01            SRV1       Online
+
+
+
+
+Name                : FS-CLU1
+AutoFailbackType    : 0
+FailoverThreshold   : 4294967295
+FailoverPeriod      : 6
+FailbackWindowStart : 4294967295
+FailbackWindowEnd   : 4294967295
+
+
+
+

@@ -1,0 +1,10 @@
+PS C:\> Get-ADObject -LDAPFilter "(objectClass=msFVE-RecoveryInformation)" -SearchBase (Get-ADComputer SRV1).DistinguishedName -Properties msFVE-RecoveryPassword,whenCreated | Format-List Name,whenCreated,msFVE-RecoveryPassword
+
+
+Name                   : 2026-12-08T22:22:33+01:00{0B9EB0E0-D021-4F93-B395-BF2B57F949B0}
+whenCreated            : 08/12/2026 22:23:44
+msFVE-RecoveryPassword : 645590-172491-632940-245025-645953-092818-138028-552299
+
+
+
+

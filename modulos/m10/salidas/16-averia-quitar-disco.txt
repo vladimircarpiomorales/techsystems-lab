@@ -1,0 +1,8 @@
+lab@host:~$ virsh -c qemu:///system detach-disk az802-srv1 sde --live --config
+virsh -c qemu:///system domblklist az802-srv1 | grep srv1-d
+Disk detached successfully
+
+ vdb      /var/lib/libvirt/images/az802-srv1-datos.qcow2
+ sdb      /var/lib/libvirt/images/az802-srv1-d1.qcow2
+ sdc      /var/lib/libvirt/images/az802-srv1-d2.qcow2
+ sdd      /var/lib/libvirt/images/az802-srv1-d3.qcow2

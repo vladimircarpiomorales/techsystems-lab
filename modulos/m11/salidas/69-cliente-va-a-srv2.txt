@@ -1,0 +1,16 @@
+PS C:\> Start-Sleep 35; Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue
+net use \\techsystems.internal\Empresa /user:TECHSYSTEMS\lromero Pa55w.rd | Out-Null
+Get-Content \\techsystems.internal\Empresa\Plantillas\quien.txt
+Get-SmbConnection | Format-Table ServerName,ShareName -AutoSize
+net use * /delete /y 2>&1 | Out-Null
+Plantilla servida por SRV2
+
+ServerName                ShareName 
+----------                --------- 
+DC1.techsystems.internal  IPC$      
+SRV1.techsystems.internal Empresa   
+SRV1.techsystems.internal IPC$      
+SRV2.techsystems.internal Plantillas
+
+
+

@@ -1,0 +1,27 @@
+PS C:\> New-ADAuthenticationPolicy AP-Tier0 -Description "Admins T0: TGT de 2 h y solo desde equipos del silo" -UserTGTLifetimeMins 120 -UserAllowedToAuthenticateFrom "O:SYG:SYD:(XA;OICI;CR;;;WD;(@USER.ad://ext/AuthenticationSilo == `"Silo-Tier0`"))" -Enforce
+New-ADAuthenticationPolicySilo Silo-Tier0 -Description "Tier 0: DC1, DC2, SRV1 y sus admins" -UserAuthenticationPolicy AP-Tier0 -Enforce
+foreach ($c in "adm-portega","DC1$","DC2$","SRV1$") {
+  Grant-ADAuthenticationPolicySiloAccess Silo-Tier0 -Account (Get-ADObject -LDAPFilter "(sAMAccountName=$c)")
+  Set-ADAccountAuthenticationPolicySilo (Get-ADObject -LDAPFilter "(sAMAccountName=$c)") -AuthenticationPolicySilo Silo-Tier0 }
+Get-ADAuthenticationPolicy AP-Tier0 | Format-List Name,Enforce,UserTGTLifetimeMins,UserAllowedToAuthenticateFrom
+Get-ADAuthenticationPolicySilo Silo-Tier0 | Format-List Name,Enforce,UserAuthenticationPolicy,Members
+
+
+Name                          : AP-Tier0
+Enforce                       : True
+UserTGTLifetimeMins           : 120
+UserAllowedToAuthenticateFrom : O:SYG:SYD:(XA;OICI;CR;;;WD;(@USER.ad://ext/AuthenticationSilo == "Silo-Tier0"))
+
+
+
+
+
+Name                     : Silo-Tier0
+Enforce                  : True
+UserAuthenticationPolicy : CN=AP-Tier0,CN=AuthN Policies,CN=AuthN Policy Configuration,CN=Services,CN=Configuration,DC=techsystems,DC=internal
+Members                  : {CN=adm-portega,OU=Administracion,OU=TechSystems,DC=techsystems,DC=internal, CN=SRV1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal, CN=DC2,OU=Domain 
+                           Controllers,DC=techsystems,DC=internal, CN=DC1,OU=Domain Controllers,DC=techsystems,DC=internal}
+
+
+
+

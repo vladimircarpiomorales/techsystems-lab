@@ -1,0 +1,27 @@
+PS C:\> Add-VMHardDiskDrive -VMName WEB01 -ControllerType SCSI -Path C:\Hyper-V\Discos\datos-dinamico.vhdx
+Get-VMHardDiskDrive WEB01 | Format-Table ControllerType,ControllerNumber,ControllerLocation,Path -AutoSize
+Invoke-Command -VMName WEB01 -Credential $g {
+  Get-Disk | Where-Object PartitionStyle -eq RAW | Initialize-Disk -PartitionStyle GPT -PassThru | New-Partition -UseMaximumSize -DriveLetter E | Format-Volume -FileSystem NTFS -NewFileSystemLabel Datos -Confirm:$false | Out-Null
+  $b = [byte[]](1..255) * 16000; 1..150 | ForEach-Object { [IO.File]::WriteAllBytes("E:\f$_.bin", $b) }   # 150 x 4 MB
+  Write-VolumeCache E
+  Get-Volume E | Format-Table DriveLetter,FileSystemLabel,SizeRemaining,Size -AutoSize }
+Get-VHD C:\Hyper-V\Discos\datos-dinamico.vhdx | Format-Table @{n="FileSizeMB";e={[int]($_.FileSize/1MB)}},Attached -AutoSize
+
+ControllerType ControllerNumber ControllerLocation Path                                 
+-------------- ---------------- ------------------ ----                                 
+          SCSI                0                  0 C:\Hyper-V\Discos\WEB01.vhdx         
+          SCSI                0                  1 C:\Hyper-V\Discos\datos-dinamico.vhdx
+
+
+
+DriveLetter FileSystemLabel SizeRemaining       Size
+----------- --------------- -------------       ----
+          E Datos              1498513408 2130636800
+
+
+
+FileSizeMB Attached
+---------- --------
+       708     True
+
+

@@ -1,0 +1,14 @@
+PS C:\> New-Item -ItemType Directory C:\SRTest -Force | Out-Null
+Test-SRTopology -SourceComputerName SRV1 -SourceVolumeName G: -SourceLogVolumeName L: -DestinationComputerName SRV2 -DestinationVolumeName G: -DestinationLogVolumeName L: -DurationInMinutes 1 -ResultPath C:\SRTest
+Get-ChildItem C:\SRTest | Format-Table Name,Length -AutoSize
+Validating data and log volumes...
+Measuring Storage Replica recovery and initial synchronization performance...
+Measuring Storage Replica synchronous replication performance...
+Test completed. Result at C:\SRTest\TestSrTopologyReport-2026-12-08-22-44-38.html
+
+Name                                          Length
+----                                          ------
+TestSrTopologyReport-2026-12-08-22-44-38.html 271634
+
+
+

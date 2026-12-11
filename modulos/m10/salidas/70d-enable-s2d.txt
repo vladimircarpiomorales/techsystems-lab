@@ -1,0 +1,43 @@
+PS C:\> Enable-ClusterStorageSpacesDirect -Confirm:$false -WarningAction Continue 3>&1 | Select-Object -Last 3
+Get-StoragePool -IsPrimordial $false | Format-Table FriendlyName,OperationalStatus,HealthStatus,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+Get-ClusterStorageSpacesDirect | Format-List State,CacheState,CacheModeHDD,CacheModeSSD
+Get-StoragePool S2D* | Get-PhysicalDisk | Sort-Object SerialNumber | Format-Table SerialNumber,Usage,MediaType,HealthStatus -AutoSize
+2026/12/08-23:48:15.599 Node SRV1: No disks found to be used for cache
+2026/12/08-23:48:15.611 Node SRV2: No disks found to be used for cache
+
+Node EnableReportName                                                      
+---- ----------------                                                      
+SRV1 C:\WINDOWS\Cluster\Reports\EnableClusterS2D on 2026.12.08-23.48.15.htm
+
+
+
+FriendlyName OperationalStatus HealthStatus     GB
+------------ ----------------- ------------     --
+S2D on CLU1  OK                Healthy      119,99
+
+
+2026/12/08-23:48:21.874 Node SRV1: No disks found to be used for cache
+2026/12/08-23:48:21.884 Node SRV2: No disks found to be used for cache
+
+
+State        : Enabled
+CacheState   : Enabled
+CacheModeHDD : ReadWrite
+CacheModeSSD : WriteOnly
+
+
+
+
+SerialNumber Usage       MediaType HealthStatus
+------------ -----       --------- ------------
+SRV1-D1      Auto-Select SSD       Healthy     
+SRV1-D2      Auto-Select SSD       Healthy     
+SRV1-D3      Auto-Select SSD       Healthy     
+SRV1-D5      Auto-Select SSD       Healthy     
+SRV2-D1      Auto-Select SSD       Healthy     
+SRV2-D2      Auto-Select SSD       Healthy     
+SRV2-D3      Auto-Select SSD       Healthy     
+SRV2-D4      Auto-Select SSD       Healthy     
+
+
+

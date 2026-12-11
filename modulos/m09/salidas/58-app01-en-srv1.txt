@@ -1,0 +1,31 @@
+PS C:\> Invoke-Command -VMName APP01 -Credential $g { "Arranque de Windows dentro de APP01: $((Get-CimInstance Win32_OperatingSystem).LastBootUpTime)" }
+Get-VM APP01 | Format-Table Name,State,Uptime,Status -AutoSize
+Get-VMNetworkAdapter -VMName APP01 | Format-Table VMName,SwitchName,IPAddresses -AutoSize
+Get-VMHardDiskDrive APP01 | Format-Table Path -AutoSize
+Get-VHD (Get-VMHardDiskDrive APP01).Path | Format-List VhdType,ParentPath
+Arranque de Windows dentro de APP01: 12/08/2026 18:53:33
+
+Name    State Uptime           Status            
+----    ----- ------           ------            
+APP01 Running 00:00:30.4150000 Operating normally
+
+
+
+VMName SwitchName IPAddresses                               
+------ ---------- -----------                               
+APP01  Externo    {192.168.80.114, fe80::617d:93e9:d38:d095}
+
+
+
+Path                                          
+----                                          
+V:\Hyper-V\APP01\Virtual Hard Disks\APP01.vhdx
+
+
+
+
+VhdType    : Differencing
+ParentPath : C:\Hyper-V\Base\ws2025-core.vhdx
+
+
+

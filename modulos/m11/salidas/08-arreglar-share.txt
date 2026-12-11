@@ -1,0 +1,9 @@
+PS C:\> Grant-SmbShareAccess Contabilidad -AccountName "Authenticated Users" -AccessRight Full -Force | Out-Null
+Revoke-SmbShareAccess Contabilidad -AccountName Everyone -Force | Out-Null
+Get-SmbShareAccess Contabilidad | Format-Table Name,AccountName,AccessControlType,AccessRight -AutoSize
+
+Name         AccountName                      AccessControlType AccessRight
+----         -----------                      ----------------- -----------
+Contabilidad NT AUTHORITY\Authenticated Users             Allow        Full
+
+

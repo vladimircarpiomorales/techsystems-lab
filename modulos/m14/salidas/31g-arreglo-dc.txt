@@ -1,0 +1,4 @@
+PS C:\> Stop-Service w32time; Set-Date (Get-Date).AddDays(-3) | Out-Null; Start-Service w32time; w32tm /resync | Out-Null; Start-Sleep 5
+"--- DC2: " + (Get-Date -f g); w32tm /stripchart /computer:DC1 /samples:1 /dataonly | Select -Last 1
+--- DC2: 09/12/2026 15:50
+15:50:28, +00.8494316s

@@ -1,0 +1,24 @@
+PS C:\> Get-VMProcessor WEB01 | Format-List VMName,Count,CompatibilityForMigrationEnabled,CompatibilityForMigrationMode,ExposeVirtualizationExtensions
+"--- con la VM encendida:"; Set-VMProcessor WEB01 -CompatibilityForMigrationEnabled $true
+
+
+VMName                           : WEB01
+Count                            : 2
+CompatibilityForMigrationEnabled : False
+CompatibilityForMigrationMode    : CommonClusterFeatureSet
+ExposeVirtualizationExtensions   : False
+
+
+
+--- con la VM encendida:
+Set-VMProcessor : Failed to modify device 'Processor'.
+Cannot change the processor functionality of a virtual machine now.
+'WEB01' failed to modify device 'Processor'. (Virtual machine ID 903AF092-13B6-4845-BCA2-BA89791DCFEC)
+Cannot change the processor functionality of virtual machine 'WEB01' while it is running. (Virtual machine ID 
+903AF092-13B6-4845-BCA2-BA89791DCFEC)
+At line:2 char:29
++ ... ncendida:"; Set-VMProcessor WEB01 -CompatibilityForMigrationEnabled $ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Set-VMProcessor], VirtualizationException
+    + FullyQualifiedErrorId : InvalidState,Microsoft.HyperV.PowerShell.Commands.SetVMProcessor
+ 

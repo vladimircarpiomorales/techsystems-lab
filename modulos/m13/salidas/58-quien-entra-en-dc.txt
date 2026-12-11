@@ -1,0 +1,8 @@
+PS C:\> secedit /export /cfg C:\Users\Public\dc-derechos.inf /areas USER_RIGHTS | Out-Null
+Select-String "SeInteractiveLogonRight|SeRemoteInteractiveLogonRight|SeBackupPrivilege|SeDenyNetworkLogonRight" C:\Users\Public\dc-derechos.inf | ForEach-Object {
+  $n, $v = $_.Line -split " = "; "{0}: {1}" -f $n, ((($v -split ",") | ForEach-Object { $s = $_.TrimStart("*"); try { (New-Object Security.Principal.SecurityIdentifier $s).Translate([Security.Principal.NTAccount]).Value } catch { $s } }) -join ", ") }
+Remove-Item C:\Users\Public\dc-derechos.inf
+SeBackupPrivilege: BUILTIN\Administrators, BUILTIN\Server Operators, BUILTIN\Backup Operators
+SeInteractiveLogonRight: BUILTIN\Administrators, BUILTIN\Account Operators, BUILTIN\Server Operators, BUILTIN\Print Operators, BUILTIN\Backup Operators, NT AUTHORITY\ENTERPRISE DOMAIN CONTROLLERS
+SeRemoteInteractiveLogonRight: BUILTIN\Administrators
+

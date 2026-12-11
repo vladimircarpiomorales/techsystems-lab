@@ -1,0 +1,7 @@
+PS C:\> foreach ($n in "WEB01","APP01") { Invoke-Command -VMName $n -Credential $g { param($nuevo) Rename-Computer -NewName $nuevo -Force -Restart } -ArgumentList $n }
+Start-Sleep 20; Esperar WEB01; Esperar APP01
+Invoke-Command -VMName WEB01,APP01 -Credential $g { $env:COMPUTERNAME } | ForEach-Object { "Nombre dentro de la VM: $_" }
+WEB01 contesta por PowerShell Direct tras 18 s
+APP01 contesta por PowerShell Direct tras 15 s
+Nombre dentro de la VM: WEB01
+Nombre dentro de la VM: APP01

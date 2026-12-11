@@ -1,0 +1,36 @@
+PS C:\> Get-ADObject -SearchBase "CN=Dfs-Configuration,CN=System,DC=techsystems,DC=internal" -Filter * | Format-Table Name,ObjectClass -AutoSize
+Get-DfsnServerConfiguration -ComputerName SRV1 | Format-List ComputerName,LdapTimeoutSec,PreferLogonDC,EnableSiteCostedReferrals,SyncIntervalSec,UseFqdn
+Get-DfsnRoot -Path \\techsystems.internal\Empresa | Format-List Path,Type,State,Flags,TimeToLiveSec,GrantAdminAccess
+
+Name                                      ObjectClass          
+----                                      -----------          
+Dfs-Configuration                         dfsConfiguration     
+Empresa                                   msDFS-NamespaceAnchor
+Empresa                                   msDFS-Namespacev2    
+link-b2ba1a16-df14-4cb0-aba0-d0e158d6e49a msDFS-Linkv2         
+link-36c83608-f7c1-4cce-b807-d82a76178431 msDFS-Linkv2         
+
+
+
+
+ComputerName              : SRV1
+LdapTimeoutSec            : 30
+PreferLogonDC             : 
+EnableSiteCostedReferrals : 
+SyncIntervalSec           : 3600
+UseFqdn                   : 
+
+
+
+
+
+Path             : \\techsystems.internal\Empresa
+Type             : Domain V2
+State            : Online
+Flags            : AccessBased Enumeration
+TimeToLiveSec    : 300
+GrantAdminAccess : {TECHSYSTEMS\Domain Admins, NT AUTHORITY\SYSTEM, TECHSYSTEMS\Enterprise Admins}
+
+
+
+

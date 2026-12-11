@@ -1,0 +1,6 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+Remove-NetIPsecRule -DisplayName "TS-IPsec-Intranet"; Get-NetIPsecQuickModeCryptoSet -DisplayName "TS-ESP-AES256" | Remove-NetIPsecQuickModeCryptoSet
+Get-NetFirewallRule -DisplayName "TS-Intranet-HTTP" -ErrorAction SilentlyContinue | Set-NetFirewallRule -Authentication NotRequired -Encryption NotRequired
+"Reglas IPsec activas: $((Get-NetIPsecRule -PolicyStore ActiveStore -ErrorAction SilentlyContinue | Measure-Object).Count)"
+Reglas IPsec activas: 0
+

@@ -1,0 +1,49 @@
+PS C:\> Set-ClusterQuorum -FileShareWitness \\DC1.techsystems.internal\Testigo-CLU1 | Format-List Cluster,QuorumResource
+Get-ClusterResource "File Share Witness" | Format-Table Name,State,OwnerGroup -AutoSize
+Get-Cluster | Format-List Name,DynamicQuorum,WitnessDynamicWeight
+Get-ClusterNode | Format-Table Name,State,NodeWeight,DynamicWeight -AutoSize
+Get-ClusterResource Testigo | Format-Table Name,OwnerGroup,State -AutoSize
+"--- en DC1:"; Invoke-Command DC1 { Get-ChildItem C:\Testigo-CLU1 -Recurse | Select-Object -First 4 | Format-Table Name -AutoSize }
+
+
+Cluster        : CLU1
+QuorumResource : File Share Witness
+
+
+
+
+Name                State OwnerGroup   
+----                ----- ----------   
+File Share Witness Online Cluster Group
+
+
+
+
+Name                 : CLU1
+DynamicQuorum        : 1
+WitnessDynamicWeight : 1
+
+
+
+
+Name State NodeWeight DynamicWeight
+---- ----- ---------- -------------
+SRV1    Up          1             1
+SRV2    Up          1             1
+
+
+
+Name    OwnerGroup         State
+----    ----------         -----
+Testigo Available Storage Online
+
+
+--- en DC1:
+
+Name                                
+----                                
+25252504-3e34-4177-83db-55170a71ada6
+Witness.log                         
+
+
+

@@ -1,0 +1,32 @@
+PS C:\> foreach ($u in "adm-portega","portega","mgil") { "--- $u"; Get-ADUserResultantPasswordPolicy $u | Format-List Name,Precedence,MinPasswordLength,LockoutThreshold }
+"--- atributos:"; Get-ADUser portega -Properties msDS-ResultantPSO,msDS-PSOApplied | Format-List msDS-ResultantPSO,msDS-PSOApplied
+--- adm-portega
+
+
+Name              : PSO-Admins
+Precedence        : 10
+MinPasswordLength : 15
+LockoutThreshold  : 3
+
+
+
+--- portega
+
+
+Name              : PSO-Soporte
+Precedence        : 30
+MinPasswordLength : 10
+LockoutThreshold  : 3
+
+
+
+--- mgil
+--- atributos:
+
+
+msDS-ResultantPSO : CN=PSO-Soporte,CN=Password Settings Container,CN=System,DC=techsystems,DC=internal
+msDS-PSOApplied   : {}
+
+
+
+

@@ -1,0 +1,15 @@
+PS C:\> foreach ($g in "Enterprise Admins","Schema Admins","Domain Admins","Administrators","Account Operators","Server Operators","Backup Operators","Print Operators","DnsAdmins","Group Policy Creator Owners","Protected Users") {
+  $m = Get-ADGroupMember $g | ForEach-Object SamAccountName
+  "{0,-28} {1,-12} {2}" -f $g, (Get-ADGroup $g).GroupScope, ($m -join ", ") }
+Enterprise Admins            Universal    Administrator
+Schema Admins                Universal    Administrator
+Domain Admins                Global       Administrator, adm-portega
+Administrators               DomainLocal  Domain Admins, Enterprise Admins, Administrator
+Account Operators            DomainLocal  
+Server Operators             DomainLocal  
+Backup Operators             DomainLocal  
+Print Operators              DomainLocal  
+DnsAdmins                    DomainLocal  
+Group Policy Creator Owners  Global       Administrator
+Protected Users              Global       
+

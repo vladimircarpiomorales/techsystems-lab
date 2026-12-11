@@ -1,0 +1,55 @@
+PS C:\> Get-StorageScaleUnit -FriendlyName SRV2* | Disable-StorageMaintenanceMode
+Resume-ClusterNode SRV2 -Failback Immediate | Format-Table Name,State -AutoSize
+Start-Sleep 15; Get-StorageJob | Where-Object JobState -ne Completed | Format-Table Name,JobState,PercentComplete -AutoSize
+do { Start-Sleep 10 } while (Get-StorageJob | Where-Object { $_.JobState -eq "Running" -or $_.JobState -eq "Suspended" })
+Get-VirtualDisk Vol-S2D | Format-Table FriendlyName,OperationalStatus,HealthStatus -AutoSize
+Get-ClusterGroup | Format-Table Name,OwnerNode,State -AutoSize
+Get-StorageSubSystem Cluster* | Get-StorageHealthReport -Count 1 | Select-Object -ExpandProperty ItemValue | Select-Object -ExpandProperty Records | Where-Object Name -in "CapacityPhysicalTotal","CapacityPhysicalUnpooled","CapacityVolumesTotal","CapacityVolumesAvailable","IOPSTotal" | Format-Table Name,Value,Units -AutoSize
+
+Name State
+---- -----
+SRV2    Up
+
+
+
+Name           JobState  PercentComplete
+----           --------  ---------------
+Vol-S2D-Repair Suspended               0
+
+
+
+FriendlyName OperationalStatus HealthStatus
+------------ ----------------- ------------
+Vol-S2D      OK                Healthy     
+
+
+
+Name                                 OwnerNode  State
+----                                 ---------  -----
+Available Storage                    SRV1      Online
+Cluster Group                        SRV1      Online
+fd403a7e-edff-450d-9e7b-88b0bc5048cf SRV2      Online
+FS-CLU1                              SRV1      Online
+SDDC Group                           SRV1      Online
+VMHA01                               SRV2      Online
+
+
+This cmdlet is deprecated and may not be available in the future. Use Get-ClusterPerformanceHistory instead.
+
+Name                            Value Units
+----                            ----- -----
+CapacityPhysicalTotal    137438953472     0
+CapacityPhysicalUnpooled 110595407872     0
+CapacityVolumesAvailable  32811651072     0
+CapacityVolumesTotal      34274799616     0
+IOPSTotal                           0     2
+Select-Object : Property "ItemValue" cannot be found.
+At line:7 char:68
++ ... althReport -Count 1 | Select-Object -ExpandProperty ItemValue | Selec ...
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (@{ExtendedStatu...SComputerName=}:PSObject) [Sele    ct-Object], PSArgumentException
+    + FullyQualifiedErrorId : ExpandPropertyNotFound,Microsoft.PowerShell.Commands.SelectObjectCo    mmand
+ 
+
+
+

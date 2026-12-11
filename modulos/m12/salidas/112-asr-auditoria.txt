@@ -1,0 +1,17 @@
+PS C:\> $lsass = "9e6c4e1f-7d60-472f-ba1a-a39ef669e4b2"   # Block credential stealing from LSASS
+$ver = { $p = Get-MpPreference; $i = [array]::IndexOf($p.AttackSurfaceReductionRules_Ids, $lsass); "Regla LSASS: acción $($p.AttackSurfaceReductionRules_Actions[$i])   (0 Disabled, 1 Block, 2 Audit, 6 Warn)" }
+"--- ASR activas: $((Get-MpPreference).AttackSurfaceReductionRules_Ids.Count)"; & $ver
+"--- Add-MpPreference (preferencia local) a Audit:"
+Add-MpPreference -AttackSurfaceReductionRules_Ids $lsass -AttackSurfaceReductionRules_Actions AuditMode; & $ver
+"--- por OSConfig (la directiva manda sobre la preferencia local):"
+Set-OSConfigDesiredConfiguration -Scenario Defender\Antivirus\WindowsServer\2025 -Setting ASRBlockLSASSCredentialStealing -Value 2; Start-Sleep 5; & $ver
+Set-OSConfigDesiredConfiguration -Scenario Defender\Antivirus\WindowsServer\2025 -Setting ASRBlockLSASSCredentialStealing -Default; Start-Sleep 5; & $ver
+--- ASR activas: 19
+Regla LSASS: acción 1   (0 Disabled, 1 Block, 2 Audit, 6 Warn)
+--- Add-MpPreference (preferencia local) a Audit:
+Regla LSASS: acción 1   (0 Disabled, 1 Block, 2 Audit, 6 Warn)
+--- por OSConfig (la directiva manda sobre la preferencia local):
+Processed 1 out of 1 settings.
+Regla LSASS: acción 2   (0 Disabled, 1 Block, 2 Audit, 6 Warn)
+Processed 1 out of 1 settings.
+Regla LSASS: acción 1   (0 Disabled, 1 Block, 2 Audit, 6 Warn)

@@ -1,0 +1,12 @@
+PS C:\> Get-GPOReport -Name "TS-Usuarios-Escritorio" -ReportType Html -Path C:\GPOBackup\TS-Usuarios-Escritorio.html
+[xml]$x = Get-GPOReport -Name "TS-Usuarios-Escritorio" -ReportType Xml
+$x.GPO.LinksTo | Format-Table SOMName,SOMPath,Enabled,NoOverride -AutoSize
+(Get-Item C:\GPOBackup\TS-Usuarios-Escritorio.html).Length
+
+SOMName  SOMPath                                          Enabled NoOverride
+-------  -------                                          ------- ----------
+Usuarios techsystems.internal/TechSystems/Madrid/Usuarios true    false     
+
+
+157464
+

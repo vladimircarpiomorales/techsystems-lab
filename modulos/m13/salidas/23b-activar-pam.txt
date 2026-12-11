@@ -1,0 +1,12 @@
+PS C:\> Enable-ADOptionalFeature "Privileged Access Management Feature" -Scope ForestOrConfigurationSet -Target techsystems.internal -Confirm:$false
+Get-ADOptionalFeature "Privileged Access Management Feature" | Format-List Name,EnabledScopes
+Enabling 'Privileged Access Management Feature' on 'CN=Partitions,CN=Configuration,DC=techsystems,DC=internal' is an irreversible action! You will not be able to disable 'Privileged Access Management 
+Feature' on 'CN=Partitions,CN=Configuration,DC=techsystems,DC=internal' if you proceed.
+
+
+Name          : Privileged Access Management Feature
+EnabledScopes : {CN=Partitions,CN=Configuration,DC=techsystems,DC=internal}
+
+
+
+

@@ -1,0 +1,23 @@
+PS C:\> Get-VMHost | Format-List EnableEnhancedSessionMode
+Set-VMHost -EnableEnhancedSessionMode $true
+Get-VMHost | Format-List EnableEnhancedSessionMode
+Get-VM WEB01 | Format-List Name,EnhancedSessionTransportType
+
+
+EnableEnhancedSessionMode : False
+
+
+
+
+
+EnableEnhancedSessionMode : True
+
+
+
+
+
+Name                         : WEB01
+EnhancedSessionTransportType : VMBus
+
+
+

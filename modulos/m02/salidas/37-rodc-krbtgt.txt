@@ -1,0 +1,8 @@
+PS C:\> Get-ADUser -Filter {Name -like "krbtgt*"} | Format-Table Name,SamAccountName,Enabled -AutoSize
+
+Name         SamAccountName Enabled
+----         -------------- -------
+krbtgt       krbtgt           False
+krbtgt_11220 krbtgt_11220     False
+
+

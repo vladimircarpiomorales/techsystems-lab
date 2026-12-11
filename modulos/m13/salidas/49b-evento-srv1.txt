@@ -1,0 +1,37 @@
+PS C:\> Get-WinEvent Microsoft-Windows-NTLM/Operational -MaxEvents 1 | Format-List TimeCreated,Id,Message
+
+
+TimeCreated : 09/12/2026 13:46:12
+Id          : 4022
+Message     : A remote client is using NTLM to authenticate to this workstation.
+              
+              Process Information:
+              	Process Name: SYSTEM
+              	Process PID: 0x4
+              
+              Remote Client Information:
+              	Username: portega
+              	Domain: TECHSYSTEMS
+              	Client Machine: CLI
+              	Client IP: 192.168.80.50
+              	Client Network Name: Null
+              
+              NTLM Security:
+              	Negotiated Flags: 0xE2888215
+              	NTLM Version: NTLMv2
+              	Session Key Status: Present
+              	Channel Binding: Supported
+              	Service Binding: SRV1.techsystems.internal
+              	Target Machine: techsystems.internal
+              	Target Domain: cifs/192.168.80.21
+              	MIC Status: Protected
+              	AvlFlags: 0x2
+              	AvlFlags String: MIC Provided
+              
+              Status: 0x0
+              Status Message: STATUS_SUCCESS
+              
+              For more information, see aka.ms/ntlmlogandblock
+
+
+

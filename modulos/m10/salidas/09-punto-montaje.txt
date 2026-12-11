@@ -1,0 +1,26 @@
+PS C:\> $d = Get-Disk | Where-Object SerialNumber -eq SRV1-D4
+$d | Set-Disk -IsOffline $false; $d | Initialize-Disk -PartitionStyle GPT
+$p = $d | New-Partition -UseMaximumSize; $p | Format-Volume -FileSystem NTFS -NewFileSystemLabel Logs | Out-Null
+New-Item -ItemType Directory E:\Logs | Out-Null
+$p | Add-PartitionAccessPath -AccessPath E:\Logs
+Get-Partition -DiskNumber $d.Number -PartitionNumber $p.PartitionNumber | Format-List DriveLetter,AccessPaths
+Get-Item E:\Logs | Format-Table Name,Attributes,LinkType -AutoSize
+"--- espacio libre de E: y de E:\Logs:"; fsutil volume diskfree E: | Select-Object -First 2; fsutil volume diskfree E:\Logs | Select-Object -First 2
+
+
+DriveLetter : 
+AccessPaths : {E:\Logs\, \\?\Volume{8e3653bd-8808-47f3-8d2b-905e95fbc25a}\}
+
+
+
+
+Name              Attributes LinkType
+----              ---------- --------
+Logs Directory, ReparsePoint Junction
+
+
+--- espacio libre de E: y de E:\Logs:
+Total free bytes                : 6.408.404.992 ( 6,0 GB)
+Total bytes                     : 6.442.446.848 ( 6,0 GB)
+Total free bytes                : 17.108.574.208 (15,9 GB)
+Total bytes                     : 17.162.039.296 (16,0 GB)

@@ -1,0 +1,21 @@
+PS C:\> $g = New-GPO -Name "TS-Equipos-Base" -Comment "Equipos de TechSystems: sin pantalla de bloqueo, no mostrar el último usuario"
+Set-GPRegistryValue -Name "TS-Equipos-Base" -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization" -ValueName NoLockScreen -Type DWord -Value 1 | Out-Null
+Set-GPRegistryValue -Name "TS-Equipos-Base" -Key "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -ValueName DontDisplayLastUserName -Type DWord -Value 1 | Out-Null
+Get-GPO "TS-Equipos-Base" | Format-List DisplayName,Id,GpoStatus,Description,ComputerVersion,UserVersion
+Get-GPRegistryValue -Name "TS-Equipos-Base" -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\Personalization" | Format-Table KeyPath,ValueName,Type,Value -AutoSize
+
+
+DisplayName : TS-Equipos-Base
+Id          : 0f6f3266-e59e-4d0a-8b8d-e7d4087b1959
+GpoStatus   : AllSettingsEnabled
+Description : Equipos de TechSystems: sin pantalla de bloqueo, no mostrar el último usuario
+
+
+
+
+KeyPath                                             ValueName     Type Value
+-------                                             ---------     ---- -----
+SOFTWARE\Policies\Microsoft\Windows\Personalization NoLockScreen DWord     1
+
+
+

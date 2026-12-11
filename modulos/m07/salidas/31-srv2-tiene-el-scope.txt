@@ -1,0 +1,36 @@
+PS C:\> Get-DhcpServerv4Scope | Format-Table ScopeId,Name,StartRange,EndRange,State -AutoSize
+Get-DhcpServerv4Reservation -ScopeId 192.168.80.0 | Format-Table IPAddress,ClientId,Name -AutoSize
+Get-DhcpServerv4OptionValue -ScopeId 192.168.80.0 | Format-Table OptionId,Name,Value -AutoSize
+Get-DhcpServerv4OptionValue | Format-Table OptionId,Name,Value -AutoSize
+Get-DhcpServerv4Failover | Format-List Name,PartnerServer,Mode,State,LoadBalancePercent,MaxClientLeadTime
+
+ScopeId      Name             StartRange     EndRange       State 
+-------      ----             ----------     --------       ----- 
+192.168.80.0 Madrid - Puestos 192.168.80.100 192.168.80.199 Active
+
+
+
+IPAddress     ClientId          Name                    
+---------     --------          ----                    
+192.168.80.50 52-54-00-5a-cb-80 CLI.techsystems.internal
+
+
+
+OptionId Name   Value         
+-------- ----   -----         
+      51 Lease  {28800}       
+       3 Router {192.168.80.1}
+
+
+
+
+Name               : DC1-SRV2
+PartnerServer      : DC1
+Mode               : LoadBalance
+State              : Normal
+LoadBalancePercent : 50
+MaxClientLeadTime  : 01:00:00
+
+
+
+

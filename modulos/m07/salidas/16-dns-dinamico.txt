@@ -1,0 +1,36 @@
+PS C:\> Get-DhcpServerv4DnsSetting | Format-List
+Get-DhcpServerDnsCredential 2>&1
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -Name CLI | Format-Table HostName,RecordType,Timestamp,@{n="IP";e={$_.RecordData.IPv4Address}} -AutoSize
+Get-DnsServerResourceRecord -ZoneName 80.168.192.in-addr.arpa -Name 50 | Format-Table HostName,RecordType,Timestamp,@{n="Apunta a";e={$_.RecordData.PtrDomainName}} -AutoSize
+
+
+DynamicUpdates             : OnClientRequest
+DeleteDnsRROnLeaseExpiry   : True
+UpdateDnsRRForOlderClients : False
+DnsSuffix                  : 
+DisableDnsPtrRRUpdate      : False
+NameProtection             : False
+
+
+
+
+
+PSComputerName : DC1
+RunspaceId     : e7ae3c86-91fc-4e94-8314-094fea2a39d2
+DomainName     : 
+UserName       : 
+
+
+
+
+HostName RecordType Timestamp           IP           
+-------- ---------- ---------           --           
+CLI      A          08/12/2026 15:00:00 192.168.80.50
+
+
+Failed to get 50 record in 80.168.192.in-addr.arpa zone on DC1 server.
+    + CategoryInfo          : ObjectNotFound: (50:root/Microsoft/...rResourceRecord) [Get-DnsServerResourceRecord], Ci    mException
+    + FullyQualifiedErrorId : WIN32 9714,Get-DnsServerResourceRecord
+    + PSComputerName        : DC1
+ 
+

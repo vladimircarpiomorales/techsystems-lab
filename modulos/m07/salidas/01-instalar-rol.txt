@@ -1,0 +1,18 @@
+PS C:\> Install-WindowsFeature DHCP -IncludeManagementTools | Format-List Success,RestartNeeded,ExitCode,FeatureResult
+Get-Service DHCPServer | Format-Table Name,Status,StartType -AutoSize
+
+
+Success       : True
+RestartNeeded : No
+ExitCode      : Success
+FeatureResult : {DHCP Server, DHCP Server Tools}
+
+
+
+
+Name        Status StartType
+----        ------ ---------
+DHCPServer Running Automatic
+
+
+

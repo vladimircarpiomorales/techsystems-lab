@@ -1,0 +1,9 @@
+PS C:\> Import-Module ActiveDirectory; (Get-Acl "AD:OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal").Access | Where-Object IdentityReference -like "*GG-Soporte" | Format-Table ActiveDirectoryRights,ObjectType,InheritedObjectType,InheritanceType -AutoSize
+
+      ActiveDirectoryRights ObjectType                           InheritedObjectType                  InheritanceType
+      --------------------- ----------                           -------------------                  ---------------
+ReadProperty, WriteProperty 28630ebf-41d5-11d1-a9c1-0000f80367c1 bf967aba-0de6-11d0-a285-00aa003049e2     Descendents
+ReadProperty, WriteProperty bf967a0a-0de6-11d0-a285-00aa003049e2 bf967aba-0de6-11d0-a285-00aa003049e2     Descendents
+              ExtendedRight 00299570-246d-11d0-a768-00aa006e0529 bf967aba-0de6-11d0-a285-00aa003049e2     Descendents
+
+

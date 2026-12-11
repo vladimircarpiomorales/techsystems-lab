@@ -1,0 +1,39 @@
+PS C:\> Get-ADDefaultDomainPasswordPolicy | Format-List LockoutThreshold
+Get-ADFineGrainedPasswordPolicy -Filter * | Format-Table Name,Precedence,AppliesTo -AutoSize | Out-String -Width 200
+Get-ADAuthenticationPolicySilo -Filter * | Format-Table Name,Enforce -AutoSize
+Get-ADGroupMember "Protected Users" | Format-Table SamAccountName -AutoSize
+Get-GPO -All | Where-Object DisplayName -in "TS-Kerberos-Armado","TS-DC-NTLM" | Format-Table DisplayName,GpoStatus -AutoSize
+
+
+LockoutThreshold : 10
+
+
+
+
+Name        Precedence AppliesTo                                                                    
+----        ---------- ---------                                                                    
+PSO-Admins          10 {CN=GG-Admins-T0,OU=Administracion,OU=TechSystems,DC=techsystems,DC=internal}
+PSO-Soporte         30 {CN=GG-Soporte,OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal}
+
+
+
+
+Name       Enforce
+----       -------
+Silo-Tier0    True
+
+
+
+SamAccountName
+--------------
+adm-portega   
+
+
+
+DisplayName                 GpoStatus
+-----------                 ---------
+TS-DC-NTLM         AllSettingsEnabled
+TS-Kerberos-Armado AllSettingsEnabled
+
+
+

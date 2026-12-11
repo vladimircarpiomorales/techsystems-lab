@@ -1,0 +1,9 @@
+PS C:\> Add-ADFineGrainedPasswordPolicySubject PSO-Soporte -Subjects 'OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal'
+Add-ADFineGrainedPasswordPolicySubject : Cannot find an object with identity: 'OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal' under: 'DC=techsystems,DC=internal'.
+At line:1 char:45
++ ... tinue'; & { Add-ADFineGrainedPasswordPolicySubject PSO-Soporte -Subje ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (OU=Usuarios,OU=...ems,DC=internal:ADPrincipal) [Ad    d-ADFineGrainedPasswordPolicySubject], ADIdentityNotFoundException
+    + FullyQualifiedErrorId : SetADFineGrainedPasswordPolicySubject:ValidateSubjectsAndAddToList,    Microsoft.ActiveDirectory.Management.Commands.AddADFineGrainedPasswordPolicySubject
+ 
+

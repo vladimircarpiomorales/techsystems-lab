@@ -1,0 +1,7 @@
+PS C:\> Get-ADReplicationSite Default-First-Site-Name | Rename-ADObject -NewName Madrid -Credential $c; Get-ADReplicationSite -Filter * | Format-Table Name -AutoSize
+
+Name  
+----  
+Madrid
+
+

@@ -1,0 +1,9 @@
+PS C:\> Get-ADReplicationSite -Filter * | Format-Table Name,DistinguishedName -AutoSize; Get-ADReplicationSubnet -Filter *; nltest /dsgetsite
+
+Name                    DistinguishedName                                                              
+----                    -----------------                                                              
+Default-First-Site-Name CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+
+
+Default-First-Site-Name
+The command completed successfully

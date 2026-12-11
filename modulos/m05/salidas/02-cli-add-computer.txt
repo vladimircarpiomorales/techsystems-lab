@@ -1,0 +1,7 @@
+PS C:\> Add-Computer -DomainName techsystems.internal -OUPath "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Credential $c -Restart -Force -PassThru
+
+HasSucceeded ComputerName             
+------------ ------------             
+True         CLI                      
+
+

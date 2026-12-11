@@ -1,0 +1,7 @@
+PS C:\> Stop-Service DFSR; Get-Service DFSR | Format-Table Name,Status -AutoSize
+
+Name  Status
+----  ------
+DFSR Stopped
+
+

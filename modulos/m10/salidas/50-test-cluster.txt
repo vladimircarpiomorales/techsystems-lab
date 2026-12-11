@@ -1,0 +1,60 @@
+PS C:\> $r = Test-Cluster -Node SRV1,SRV2 -Include "Inventory","Network","Storage","System Configuration" -WarningAction SilentlyContinue
+$r | Format-List Name
+$h = Get-Content $r.FullName -Raw
+$t = ($h -replace "(?s)<script.*?</script>","" -replace "(?s)<style.*?</style>","" -replace "<[^>]+>","|") -replace "\s+"," "
+"--- resultados (Inventory, Network, Storage, System Configuration):"
+[regex]::Matches($t, "\|\|\|([^|]+)\|\|\| \|\|\|\|\| \|\|(Success|Warning|Failed)\|\|") | Where-Object { $_.Groups[2].Value -ne "Success" -or $_.Groups[1].Value -like "Validate*" } | ForEach-Object { "{0,-8} {1}" -f $_.Groups[2].Value, $_.Groups[1].Value }
+"--- detalle de lo que no sale Success:"
+foreach ($n in "Validate Network Communication","Validate Simultaneous Failover") {
+  $k = $t.IndexOf("|||$n||| ||Description:"); $f = $t.IndexOf("Back to Summary", $k)
+  "## $n"; ($t.Substring($k, $f - $k) -replace "\|+"," " -replace "\s+"," ").Trim() -split "(?<=\.) " | Select-Object -Skip 1 | Where-Object { $_ -notmatch "^(Start|Stop):" } | Select-Object -First 14 }
+$t -match "Overall Result\|+ \|([^|]+)" | Out-Null; "--- conclusión:"; $Matches[1]
+
+
+Name : Validation Report 2026.12.08 At 23.18.57.htm
+
+
+
+--- resultados (Inventory, Network, Storage, System Configuration):
+Success  Validate Cluster Network Configuration
+Success  Validate IP Configuration
+Warning  Validate Network Communication
+Success  Validate Switch Enabled Teaming Configurations
+Success  Validate Windows Firewall Configuration
+Success  Validate CSV Network Bindings
+Success  Validate CSV Settings
+Success  Validate Disk Access Latency
+Success  Validate Disk Arbitration
+Success  Validate Disk Failover
+Success  Validate File System
+Success  Validate Microsoft MPIO-based disks
+Success  Validate Multiple Arbitration
+Success  Validate SCSI device Vital Product Data (VPD)
+Success  Validate SCSI-3 Persistent Reservation
+Success  Validate Simultaneous Failover
+Success  Validate Storage Spaces Persistent Reservation
+Success  Validate Active Directory Configuration
+Success  Validate All Drivers Signed
+Success  Validate Memory Dump Settings
+Success  Validate Operating System Edition
+Success  Validate Operating System Installation Option
+Success  Validate Operating System Version
+Success  Validate Required Services
+Success  Validate Same Processor Architecture
+Success  Validate Software Update Levels
+Success  Validate System Drive Variable
+--- detalle de lo que no sale Success:
+## Validate Network Communication
+Analyzing connectivity results ...
+Node SRV2.techsystems.internal is reachable from Node SRV1.techsystems.internal by only one pair of network interfaces.
+It is possible that this network path is a single point of failure for communication within the cluster.
+Please verify that this single path is highly available, or consider adding additional networks to the cluster.
+Following are the connectivity checks made using UDP on port 3343 from network interfaces on node SRV1.techsystems.internal to network interfaces on node SRV2.techsystems.internal Result Source Interface Name Source IP Address Destination Interface Name Destination IP Address Same Cluster Network Packet Loss (%) Success SRV1.techsystems.internal - vEthernet (Externo) 192.168.80.21 SRV2.techsystems.internal - Ethernet 192.168.80.22 True 0 Node SRV1.techsystems.internal is reachable from Node SRV2.techsystems.internal by only one pair of network interfaces.
+It is possible that this network path is a single point of failure for communication within the cluster.
+Please verify that this single path is highly available, or consider adding additional networks to the cluster.
+Following are the connectivity checks made using UDP on port 3343 from network interfaces on node SRV2.techsystems.internal to network interfaces on node SRV1.techsystems.internal Result Source Interface Name Source IP Address Destination Interface Name Destination IP Address Same Cluster Network Packet Loss (%) Success SRV2.techsystems.internal - Ethernet 192.168.80.22 SRV1.techsystems.internal - vEthernet (Externo) 192.168.80.21 True 0 Stop: 08/12/2026 23:23:06.
+## Validate Simultaneous Failover
+Validate Simultaneous Failover Failover testing completed successfully on all disks.
+--- conclusión:
+Testing has completed for the tests you selected. You should review the warnings in the Report. A cluster solution is supported by Microsoft only if you run all cluster validation tests, and all tests succeed (with or without warnings).
+

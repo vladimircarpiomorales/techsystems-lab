@@ -1,0 +1,22 @@
+PS C:\> Install-WindowsFeature FS-Resource-Manager -IncludeManagementTools | Format-Table Success,RestartNeeded,ExitCode -AutoSize
+Get-WindowsFeature FS-Resource-Manager,RSAT-FSRM-Mgmt | Format-Table Name,InstallState -AutoSize
+Get-Service SrmSvc | Format-Table Name,Status,StartType -AutoSize
+
+Success RestartNeeded       ExitCode
+------- -------------       --------
+   True            No NoChangeNeeded
+
+
+
+Name                InstallState
+----                ------------
+FS-Resource-Manager    Installed
+RSAT-FSRM-Mgmt         Installed
+
+
+
+Name    Status StartType
+----    ------ ---------
+SrmSvc Running Automatic
+
+

@@ -1,0 +1,12 @@
+PS C:\> $raiz = "E:\Compartido\Departamentos"; New-Item -ItemType Directory $raiz | Out-Null
+foreach ($d in @(@("Contabilidad","TECHSYSTEMS\GG-Contabilidad"),@("Soporte","TECHSYSTEMS\GG-Soporte"),@("Direccion","TECHSYSTEMS\Domain Admins"))) {
+  $c = New-Item -ItemType Directory "$raiz\$($d[0])"; $acl = Get-Acl $c.FullName; $acl.SetAccessRuleProtection($true, $false)
+  foreach ($q in @("BUILTIN\Administrators","NT AUTHORITY\SYSTEM",$d[1])) { $acl.AddAccessRule((New-Object Security.AccessControl.FileSystemAccessRule($q,"Modify","ContainerInherit,ObjectInherit","None","Allow"))) }
+  Set-Acl $c.FullName $acl }
+New-SmbShare -Name Departamentos -Path $raiz -FullAccess "Authenticated Users" | Format-Table Name,Path,FolderEnumerationMode -AutoSize
+
+Name          Path                        FolderEnumerationMode
+----          ----                        ---------------------
+Departamentos E:\Compartido\Departamentos          Unrestricted
+
+

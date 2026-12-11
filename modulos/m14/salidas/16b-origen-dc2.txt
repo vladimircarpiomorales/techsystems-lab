@@ -1,0 +1,8 @@
+PS C:\> Add-ADGroupMember "Event Log Readers" -Members (Get-ADComputer SRV1)
+Get-ADGroupMember "Event Log Readers" | Format-Table Name,objectClass -AutoSize
+
+Name objectClass
+---- -----------
+SRV1 computer   
+
+

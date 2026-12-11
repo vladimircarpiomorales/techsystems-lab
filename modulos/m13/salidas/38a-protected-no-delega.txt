@@ -1,0 +1,11 @@
+PS C:\> Invoke-Command -ComputerName SRV1 { "en SRV1 como $(whoami)"; Get-ChildItem \\DC2\SYSVOL -ErrorAction Stop | Select-Object -ExpandProperty Name } 2>&1 | Out-String
+en SRV1 como techsystems\adm-portega
+Access is denied
+    + CategoryInfo          : PermissionDenied: (\\DC2\SYSVOL:String) [Get-ChildItem], Unauthoriz 
+   edAccessException
+    + FullyQualifiedErrorId : ItemExistsUnauthorizedAccessError,Microsoft.PowerShell.Commands.Get 
+   ChildItemCommand
+    + PSComputerName        : SRV1
+ 
+
+

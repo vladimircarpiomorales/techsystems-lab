@@ -1,0 +1,20 @@
+PS C:\> Set-SmbClientConfiguration -Smb2DialectMax None -Force; Restart-Service LanmanWorkstation -Force
+Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters | Format-List MaxSmb2Dialect
+net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd
+
+
+MaxSmb2Dialect : 65536
+
+
+
+net : System error 64 has occurred.
+At line:3 char:1
++ net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd } *>& ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (System error 64 has occurred.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+The specified network name is no longer available.
+
+

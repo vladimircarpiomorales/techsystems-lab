@@ -1,0 +1,17 @@
+PS C:\> gpupdate /target:computer /force | Select-String "Computer"
+$rp = (Get-BitLockerVolume B:).KeyProtector | Where-Object KeyProtectorType -eq RecoveryPassword
+Backup-BitLockerKeyProtector -MountPoint B: -KeyProtectorId $rp.KeyProtectorId | Out-Null; "backup hecho"
+$rp | Format-List KeyProtectorId,KeyProtectorType,RecoveryPassword
+
+Computer Policy update has completed successfully.
+backup hecho
+
+
+
+
+KeyProtectorId   : {0B9EB0E0-D021-4F93-B395-BF2B57F949B0}
+KeyProtectorType : RecoveryPassword
+RecoveryPassword : 645590-172491-632940-245025-645953-092818-138028-552299
+
+
+

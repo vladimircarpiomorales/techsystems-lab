@@ -1,0 +1,21 @@
+PS C:\> Start-VM WEB01,APP01
+$t = Get-Date
+while ((Get-VMIntegrationService WEB01,APP01 -Name Heartbeat | Where-Object PrimaryStatusDescription -eq "OK").Count -lt 2 -and ((Get-Date)-$t).TotalMinutes -lt 15) { Start-Sleep 10 }
+"Heartbeat OK de las dos tras $([int]((Get-Date)-$t).TotalSeconds) s"
+Get-VM | Format-Table Name,State,CPUUsage,MemoryAssigned,MemoryDemand,Uptime,Heartbeat -AutoSize
+Get-VMNetworkAdapter -VMName WEB01,APP01 | Format-Table VMName,SwitchName,MacAddress,IPAddresses -AutoSize
+Heartbeat OK de las dos tras 58 s
+
+Name    State CPUUsage MemoryAssigned MemoryDemand Uptime                       Heartbeat
+----    ----- -------- -------------- ------------ ------                       ---------
+APP01 Running       24     1073741824    493879296 00:01:00.0260000 OkApplicationsUnknown
+WEB01 Running       25     1073741824            0 00:00:58.7290000 OkApplicationsUnknown
+
+
+
+VMName SwitchName MacAddress   IPAddresses                                
+------ ---------- ----------   -----------                                
+APP01  SET        00155D501604 {192.168.80.114, fe80::617d:93e9:d38:d095} 
+WEB01  SET        00155D501605 {192.168.80.115, fe80::9c0c:392f:903b:1505}
+
+

@@ -1,0 +1,42 @@
+PS C:\> Set-Content R:\informe.txt "Ventas Q4"; Set-Content E:\informe.txt "Ventas Q4"
+Get-FileIntegrity R:\informe.txt | Format-List
+"--- en NTFS:"; Get-FileIntegrity E:\informe.txt
+Set-FileIntegrity R:\informe.txt -Enable $true; Get-FileIntegrity R:\informe.txt | Format-Table FileName,Enabled,Enforced -AutoSize
+"--- cuotas y EFS:"; fsutil fsinfo volumeinfo R: | Select-String "Quota|Encryption|Compression|Integrity|Block Cloning|Sparse"
+"--- NTFS:"; fsutil fsinfo volumeinfo E: | Select-String "Quota|Encryption|Compression|Integrity|Block Cloning|Sparse"
+
+
+Enabled        : False
+Enforced       : True
+FileName       : R:\informe.txt
+PSComputerName : 
+
+
+
+--- en NTFS:
+
+FileName       Enabled Enforced
+--------       ------- --------
+R:\informe.txt    True     True
+
+
+--- cuotas y EFS:
+
+Supports Sparse files
+Supports Integrity Streams
+Supports Block Cloning
+Supports Sparse VDL
+--- NTFS:
+Supports file-based Compression
+Supports Disk Quotas
+Supports Sparse files
+
+
+Get-FileIntegrity : The specified extrinsic Method does not exist.
+At line:3 char:17
++ "--- en NTFS:"; Get-FileIntegrity E:\informe.txt
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : MetadataError: (MSFT_FileIntegrity:ROOT/Microsoft/...T_FileIntegrity) [Get-FileIntegrity 
+   ], CimException
+    + FullyQualifiedErrorId : MI RESULT 17,Get-FileIntegrity
+ 

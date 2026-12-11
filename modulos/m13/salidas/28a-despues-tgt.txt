@@ -1,0 +1,9 @@
+PS C:\> klist tgt | Select-String "StartTime|EndTime|RenewUntil|KeyType|Session Key"
+
+Session Key        : KeyType 0x12 - AES-256-CTS-HMAC-SHA1-96
+StartTime          : 12/9/2026 13:39:33 (local)
+EndTime            : 12/9/2026 17:39:33 (local)
+RenewUntil         : 12/9/2026 17:39:33 (local)
+
+
+

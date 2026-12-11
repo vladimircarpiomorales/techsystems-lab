@@ -1,0 +1,24 @@
+PS C:\> "--- sin Guest Service Interface:"
+Copy-VMFile WEB01 -SourcePath C:\Windows\win.ini -DestinationPath C:\Temp\win.ini -CreateFullPath -FileSource Host
+Enable-VMIntegrationService -VMName WEB01 -Name "Guest Service Interface"
+Start-Sleep 5
+"--- con Guest Service Interface:"
+Copy-VMFile WEB01 -SourcePath C:\Windows\win.ini -DestinationPath C:\Temp\win.ini -CreateFullPath -FileSource Host
+Invoke-Command -VMName WEB01 -Credential $g { Get-Item C:\Temp\win.ini | Format-Table FullName,Length -AutoSize }
+--- sin Guest Service Interface:
+--- con Guest Service Interface:
+
+FullName        Length
+--------        ------
+C:\Temp\win.ini     92
+
+
+Copy-VMFile : Failed to initiate copying files to the guest.
+'WEB01' failed to initiate copying files to the guest: The device is not ready. (0x80070015). (Virtual machine ID 
+903AF092-13B6-4845-BCA2-BA89791DCFEC)
+At line:2 char:1
++ Copy-VMFile WEB01 -SourcePath C:\Windows\win.ini -DestinationPath C:\ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Copy-VMFile], VirtualizationException
+    + FullyQualifiedErrorId : Unspecified,Microsoft.HyperV.PowerShell.Commands.CopyVMFile
+ 

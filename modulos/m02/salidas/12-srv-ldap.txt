@@ -1,0 +1,8 @@
+PS C:\> Resolve-DnsName -Type SRV _ldap._tcp.dc._msdcs.techsystems.internal | Format-Table Name,Type,Priority,Weight,Port,NameTarget -AutoSize
+
+Name                                      Type Priority Weight Port NameTarget              
+----                                      ---- -------- ------ ---- ----------              
+_ldap._tcp.dc._msdcs.techsystems.internal  SRV        0    100  389 dc1.techsystems.internal
+dc1.techsystems.internal                     A                                              
+
+

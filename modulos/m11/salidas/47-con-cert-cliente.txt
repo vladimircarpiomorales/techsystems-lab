@@ -1,0 +1,19 @@
+PS C:\> Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue; $t = Get-Date
+New-SmbMapping -RemotePath \\srv1.techsystems.internal\Departamentos -TransportType QUIC -UserName TECHSYSTEMS\portega -Password Pa55w.rd | Format-Table Status,RemotePath -AutoSize
+Start-Sleep 2; Get-WinEvent -FilterHashtable @{LogName='Microsoft-Windows-SMBClient/Connectivity'; StartTime=$t} | Where-Object Message -match 'srv1' | Sort-Object TimeCreated,RecordId | Format-Table Id,@{n='Evento';e={($_.Message -split "`n" | Select-String '^[A-Z]|Error:|Server address|Server socket|thumbprint')[0..2] -join ' | '}} -Wrap
+Remove-SmbMapping -RemotePath \\srv1.techsystems.internal\Departamentos -Force
+
+Status RemotePath                               
+------ ----------                               
+    OK \\srv1.techsystems.internal\Departamentos
+
+
+
+   Id Evento                                                                                                                                                                    
+   -- ------                                                                                                                                                                    
+30832 The SMB connection was successfully established. | Server name: srv1.techsystems.internal | Server socket address: 192.168.80.21:443                                      
+30830 The SMB redirector selected the connection initiated with the following parameters: | Server name: srv1.techsystems.internal | Server socket address: 192.168.80.21:443   
+30833 The initial connection to the share was established. | Share name: \srv1.techsystems.internal\Departamentos | Server address: 192.168.80.21:443                           
+
+
+

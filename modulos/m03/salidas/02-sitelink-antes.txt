@@ -1,0 +1,10 @@
+PS C:\> Get-ADReplicationSiteLink -Filter * | Format-List Name,Cost,ReplicationFrequencyInMinutes,SitesIncluded
+
+
+Name                          : DEFAULTIPSITELINK
+Cost                          : 100
+ReplicationFrequencyInMinutes : 180
+SitesIncluded                 : {CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal}
+
+
+

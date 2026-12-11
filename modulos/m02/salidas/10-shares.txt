@@ -1,0 +1,11 @@
+PS C:\> Get-SmbShare | Format-Table Name,Path,Description -AutoSize
+
+Name     Path                                                  Description        
+----     ----                                                  -----------        
+ADMIN$   C:\WINDOWS                                            Remote Admin       
+C$       C:\                                                   Default share      
+IPC$                                                           Remote IPC         
+NETLOGON C:\WINDOWS\SYSVOL\sysvol\techsystems.internal\SCRIPTS Logon server share 
+SYSVOL   C:\WINDOWS\SYSVOL\sysvol                              Logon server share 
+
+

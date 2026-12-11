@@ -1,0 +1,51 @@
+PS C:\> Get-DhcpServerv4Statistics | Format-List
+Get-DhcpServerSetting | Format-List
+Get-DhcpServerAuditLog | Format-List
+
+
+ServerStartTime           : 08/12/2026 15:41:23
+TotalScopes               : 2
+ScopesWithDelayConfigured : 0
+ScopesWithDelayOffers     : 
+TotalAddresses            : 190
+AddressesInUse            : 0
+AddressesAvailable        : 190
+PercentageInUse           : 0
+PercentagePendingOffers   : 0
+PercentageAvailable       : 100
+Discovers                 : 0
+Offers                    : 0
+PendingOffers             : 0
+DelayedOffers             : 0
+Requests                  : 0
+Acks                      : 0
+Naks                      : 0
+Declines                  : 0
+Releases                  : 0
+
+
+
+
+
+IsDomainJoined            : True
+IsAuthorized              : True
+DynamicBootp              : True
+RestoreStatus             : False
+ConflictDetectionAttempts : 0
+NpsUnreachableAction      : Full
+NapEnabled                : False
+ActivatePolicies          : True
+
+
+
+
+
+Path              : C:\WINDOWS\system32\dhcp
+Enable            : True
+MaxMBFileSize     : 70
+DiskCheckInterval : 50
+MinMBDiskSpace    : 20
+
+
+
+

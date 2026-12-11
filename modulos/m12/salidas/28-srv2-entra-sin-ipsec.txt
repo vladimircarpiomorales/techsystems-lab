@@ -1,0 +1,17 @@
+PS C:\> "--- SRV2 no tiene ninguna regla IPsec:"; Get-NetIPsecRule -PolicyStore ActiveStore -ErrorAction SilentlyContinue | Measure-Object | Format-List Count
+(Invoke-WebRequest http://srv1/index.html -UseBasicParsing -TimeoutSec 8).StatusCode
+--- SRV2 no tiene ninguna regla IPsec:
+
+
+Count : 0
+
+
+
+Invoke-WebRequest : The operation has timed out.
+At line:2 char:2
++ (Invoke-WebRequest http://srv1/index.html -UseBasicParsing -TimeoutSe ...
++  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc 
+   eption
+    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand
+ 

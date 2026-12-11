@@ -1,0 +1,10 @@
+PS C:\> Get-ADPrincipalGroupMembership lromero | Format-Table Name,GroupScope -AutoSize
+Get-ADUser lromero -Properties MemberOf | Select-Object -ExpandProperty MemberOf
+
+Name            GroupScope
+----            ----------
+Domain Users        Global
+GG-Contabilidad     Global
+
+
+CN=GG-Contabilidad,OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal

@@ -1,0 +1,32 @@
+PS C:\> Start-Sleep 30; Get-DhcpServerv4Failover | Format-List Name,State,PartnerServer,Mode
+Get-DhcpServerv4Lease -ScopeId 192.168.80.0 | Format-Table IPAddress,ClientId,HostName,AddressState -AutoSize
+Get-WinEvent -LogName "Microsoft-Windows-Dhcp-Server/Operational" -MaxEvents 6 | Format-Table TimeCreated,Id,Message -Wrap
+
+
+Name          : DC1-SRV2
+State         : CommunicationInterrupted
+PartnerServer : DC1
+Mode          : LoadBalance
+
+
+
+
+IPAddress     ClientId          HostName                 AddressState     
+---------     --------          --------                 ------------     
+192.168.80.50 52-54-00-5a-cb-80 CLI.techsystems.internal ActiveReservation
+
+
+
+TimeCreated            Id Message                                                                                                                                                                       
+-----------            -- -------                                                                                                                                                                       
+08/12/2026 15:39:18    73 Scope: [[192.168.80.0]Madrid - Puestos] for IPv4 is Activated by TECHSYSTEMS\Administrator.                                                                                   
+08/12/2026 15:39:18    75 Scope: [[192.168.80.0]Madrid - Puestos] for IPv4 is Updated with Lease Duration: 86400 seconds by TECHSYSTEMS\Administrator. The previous configured Lease Duration was:      
+                          28800 seconds.                                                                                                                                                                
+08/12/2026 15:39:18    74 Scope: [[192.168.80.0]Madrid - Puestos] for IPv4 is DeActivated by TECHSYSTEMS\Administrator.                                                                                 
+08/12/2026 15:39:05    73 Scope: [[192.168.80.0]Madrid - Puestos] for IPv4 is Activated by TECHSYSTEMS\Administrator.                                                                                   
+08/12/2026 15:39:05 20240 A failover relationship has been created between servers DC1 and srv2.techsystems.internal with the following configuration parameters: name: DC1-SRV2, mode: load balance,   
+                          maximum client lead time: 3600 seconds, load balance percentage on this server: 50, auto state switchover interval: 600 seconds.                                              
+08/12/2026 15:39:05    76 Scope: [[192.168.80.0]Madrid - Puestos] for IPv4 is Updated with Option Settings: [3 - Router] by TECHSYSTEMS\Administrator                                                   
+
+
+

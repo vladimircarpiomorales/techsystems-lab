@@ -1,0 +1,43 @@
+PS C:\> Get-DnsServerResponseRateLimiting | Format-List Mode,ResponsesPerSec,ErrorsPerSec,WindowInSec,LeakRate,TruncateRate
+Set-DnsServerResponseRateLimiting -Mode LogOnly -Force -PassThru 2>&1 | Format-List Mode,ResponsesPerSec
+Get-DnsServerSetting -All | Format-List SocketPoolSize,EnableDnsSec,EnableIPv6,ListeningIPAddress,EnableEDnsProbes,MaximumUdpPacketSize,EnableDuplicateQuerySuppression,RoundRobin,LocalNetPriority
+Get-DnsServerGlobalQueryBlockList | Format-List Enable,List
+
+
+Mode            : Disable
+ResponsesPerSec : 5
+ErrorsPerSec    : 5
+WindowInSec     : 5
+LeakRate        : 3
+TruncateRate    : 2
+
+
+
+
+
+Mode            : LogOnly
+ResponsesPerSec : 5
+
+
+
+
+
+SocketPoolSize                  : 2500
+EnableDnsSec                    : True
+EnableIPv6                      : True
+ListeningIPAddress              : {fe80::7d71:12f5:909f:3f7f, 192.168.80.10}
+MaximumUdpPacketSize            : 4000
+EnableDuplicateQuerySuppression : True
+RoundRobin                      : True
+LocalNetPriority                : True
+
+
+
+
+
+Enable : True
+List   : {wpad, isatap}
+
+
+
+

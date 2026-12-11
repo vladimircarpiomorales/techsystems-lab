@@ -1,0 +1,14 @@
+PS C:\> wecutil ss /? | Select-String -Pattern "TRANSPORTPORT" -Context 0,3
+"--- y lo que dice el cliente WinRM:"; winrm get winrm/config/client/DefaultPorts
+
+> /tp:TRANSPORTPORT   (TransportPort)
+  Port number used by transport when connecting to remote event source. If not specified the 
+  port defaults to the standard one used for the given transport name: 80 for http, 443 for 
+  https
+--- y lo que dice el cliente WinRM:
+DefaultPorts
+    HTTP = 5985
+    HTTPS = 5986
+
+
+

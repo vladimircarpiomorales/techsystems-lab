@@ -1,0 +1,7 @@
+PS C:\> Install-WindowsFeature Hyper-V -IncludeManagementTools | Format-Table Success,RestartNeeded,ExitCode -AutoSize
+
+Success RestartNeeded               ExitCode
+------- -------------               --------
+   True           Yes SuccessRestartRequired
+
+

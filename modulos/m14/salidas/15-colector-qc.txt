@@ -1,0 +1,9 @@
+PS C:\> wecutil qc /q
+Get-Service Wecsvc | Format-Table Name,Status,StartType -AutoSize
+﻿Windows Event Collector service was configured successfully.
+
+Name    Status StartType
+----    ------ ---------
+Wecsvc Running Automatic
+
+

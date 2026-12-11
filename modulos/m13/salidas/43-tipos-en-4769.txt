@@ -1,0 +1,17 @@
+PS C:\> $e = Get-WinEvent -FilterHashtable @{LogName="Security";Id=4769} -MaxEvents 500
+"Eventos 4769 mirados: $($e.Count)"
+$e | ForEach-Object { ([xml]$_.ToXml()).Event.EventData.Data | Where-Object Name -eq TicketEncryptionType | ForEach-Object "#text" } | Group-Object | Format-Table Count,Name -AutoSize
+"--- los de svc-web:"
+$e | Where-Object { $_.Message -match "svc-web" } | Select-Object -First 3 | ForEach-Object { $d = ([xml]$_.ToXml()).Event.EventData.Data; "{0}  {1}  tipo {2}" -f $_.TimeCreated, ($d | Where-Object Name -eq ServiceName)."#text", ($d | Where-Object Name -eq TicketEncryptionType)."#text" }
+Eventos 4769 mirados: 500
+
+Count Name
+----- ----
+  499 0x12
+    1 0x17
+
+
+--- los de svc-web:
+09/12/2026 13:45:06  svc-web  tipo 0x12
+09/12/2026 13:44:56  svc-web  tipo 0x17
+

@@ -1,0 +1,15 @@
+PS C:\> Set-FsrmQuota E:\Compartido\Marketing -SoftLimit
+fsutil file createnew E:\Compartido\Marketing\fotos.bin 10485760
+Get-FsrmQuota E:\Compartido\Marketing | Format-List Path,SoftLimit,MatchesTemplate,@{n="UsoMB";e={[math]::Round($_.Usage/1MB,1)}},@{n="LimiteMB";e={$_.Size/1MB}}
+Set-FsrmQuota E:\Compartido\Marketing -SoftLimit:$false; Remove-Item E:\Compartido\Marketing\*.bin
+File E:\Compartido\Marketing\fotos.bin is created
+
+
+Path            : E:\Compartido\Marketing
+SoftLimit       : True
+MatchesTemplate : False
+UsoMB           : 61,8
+LimiteMB        : 50
+
+
+

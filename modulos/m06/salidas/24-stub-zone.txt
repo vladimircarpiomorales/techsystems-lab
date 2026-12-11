@@ -1,0 +1,51 @@
+PS C:\> Add-DnsServerStubZone -Name socios.internal -MasterServers 192.168.80.21 -ReplicationScope Forest -PassThru | Format-List ZoneName,ZoneType,IsDsIntegrated,ReplicationScope,MasterServers
+Start-Sleep 20
+Get-DnsServerZone socios.internal | Format-List ZoneName,ZoneType,LastZoneTransferAttempt,LastSuccessfulZoneTransfer,LastZoneTransferResult
+Start-DnsServerZoneTransfer -Name socios.internal; Start-Sleep 15
+Get-DnsServerZone socios.internal | Format-List ZoneName,ZoneType,LastZoneTransferAttempt,LastSuccessfulZoneTransfer,LastZoneTransferResult
+Get-DnsServerResourceRecord -ZoneName socios.internal | Format-Table HostName,RecordType,@{n="Datos";e={$_.RecordData.NameServer,$_.RecordData.IPv4Address,$_.RecordData.PrimaryServer -ne $null -join ""}} -AutoSize
+Resolve-DnsName portal.socios.internal -Server 127.0.0.1 -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+
+
+ZoneName         : socios.internal
+ZoneType         : Stub
+IsDsIntegrated   : True
+ReplicationScope : Forest
+MasterServers    : 192.168.80.21
+
+
+
+
+
+ZoneName                   : socios.internal
+ZoneType                   : Stub
+LastZoneTransferAttempt    : 08/12/2026 13:27:54
+LastSuccessfulZoneTransfer : 08/12/2026 13:27:54
+LastZoneTransferResult     : 0
+
+
+
+
+
+ZoneName                   : socios.internal
+ZoneType                   : Stub
+LastZoneTransferAttempt    : 08/12/2026 13:27:54
+LastSuccessfulZoneTransfer : 08/12/2026 13:27:54
+LastZoneTransferResult     : 0
+
+
+
+
+HostName RecordType Datos                     
+-------- ---------- -----                     
+@        NS         srv1.techsystems.internal.
+@        SOA        srv1.techsystems.internal.
+
+
+
+Name                   Type IPAddress    
+----                   ---- ---------    
+portal.socios.internal    A 192.168.80.21
+
+
+

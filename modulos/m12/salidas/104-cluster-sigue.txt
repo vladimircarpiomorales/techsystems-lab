@@ -1,0 +1,10 @@
+PS C:\> Get-ClusterNode -Cluster CLU1 | Format-Table Name,State -AutoSize
+Get-SmbConnection | Format-Table ServerName,ShareName,Dialect,Signed,Encrypted -AutoSize
+
+Name State
+---- -----
+SRV1    Up
+SRV2    Up
+
+
+

@@ -1,0 +1,16 @@
+PS C:\> Set-ADComputer DC2 -PrincipalsAllowedToDelegateToAccount (Get-ADComputer SRV1)
+Get-ADComputer DC2 -Properties PrincipalsAllowedToDelegateToAccount | Format-List Name,PrincipalsAllowedToDelegateToAccount
+Invoke-Command -ComputerName SRV1 { klist purge -li 0x3e7 }
+
+
+Name                                 : DC2
+PrincipalsAllowedToDelegateToAccount : {CN=SRV1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal}
+
+
+
+
+Current LogonId is 0:0xc66fc
+Targeted LogonId is 0:0x3e7
+	Deleting all tickets:
+	Ticket(s) purged!
+

@@ -1,0 +1,3 @@
+PS C:\> Remove-VMReplication -VMName WEB01
+Remove-VM WEB01 -Force; Remove-Item "V:\Replica\Hyper-V Replica" -Recurse -Force
+Get-VM; Get-ChildItem V:\Replica

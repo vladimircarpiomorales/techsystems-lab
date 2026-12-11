@@ -1,0 +1,20 @@
+PS C:\> Enable-VMResourceMetering -VMName WEB01,APP01
+Invoke-Command -VMName WEB01 -Credential $g { $f = Get-Date; while (((Get-Date)-$f).TotalSeconds -lt 20) { [math]::Sqrt(12345) | Out-Null }; 1..200 | ForEach-Object { Set-Content C:\Temp\f$_.txt ("x" * 100KB) } }
+Measure-VM -VMName WEB01,APP01 | Format-Table VMName,AvgCPU,AvgRAM,MaxRAM,TotalDisk,AggregatedAverageNormalizedIOPS -AutoSize
+Measure-VM -VMName WEB01 | Select-Object -ExpandProperty NetworkMeteredTrafficReport | Format-Table Direction,RemoteAddress,TotalTraffic -AutoSize
+
+VMName AvgCPU AvgRAM MaxRAM TotalDisk AggregatedAverageNormalizedIOPS
+------ ------ ------ ------ --------- -------------------------------
+APP01      65    962    962     42180                               3
+WEB01    3112   2048   2048     42628                             187
+
+
+
+Direction RemoteAddress TotalTraffic
+--------- ------------- ------------
+  Inbound 0.0.0.0/0                1
+ Outbound ::/0                     0
+  Inbound ::/0                     0
+ Outbound 0.0.0.0/0                1
+
+

@@ -1,0 +1,24 @@
+PS C:\> Start-VMFailover -VMName WEB01 -Confirm:$false
+"--- invertir la replicación (SRV1 pasa a ser el primario):"
+Set-VMReplication -VMName WEB01 -Reverse
+Get-VMReplication WEB01 | Format-Table VMName,State,Mode -AutoSize
+--- invertir la replicación (SRV1 pasa a ser el primario):
+
+VMName                       State    Mode
+------                       -----    ----
+WEB01  FailedOverWaitingCompletion Replica
+
+
+Set-VMReplication : Hyper-V failed to enable reverse replication.
+Hyper-V cannot connect to the Replica server.
+Hyper-V failed to enable reverse replication for 'WEB01': %%12002 (0x00002EE2). (Virtual machine ID 
+903AF092-13B6-4845-BCA2-BA89791DCFEC)
+Hyper-V cannot connect to the specified Replica server 'SRV2.techsystems.internal'. Error: %%12002 (0x00002EE2). 
+Verify that the specified server is enabled as a Replica server, allows inbound connection on port '80', and supports 
+the same authentication scheme.
+At line:3 char:1
++ Set-VMReplication -VMName WEB01 -Reverse
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Set-VMReplication], VirtualizationException
+    + FullyQualifiedErrorId : OperationFailed,Microsoft.HyperV.PowerShell.Commands.SetVMReplication
+ 

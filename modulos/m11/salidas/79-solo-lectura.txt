@@ -1,0 +1,22 @@
+PS C:\> Set-DfsrMembership -GroupName RG-Plantillas -FolderName Plantillas -ComputerName SRV2 -ReadOnly $true -Force | Format-Table ComputerName,ReadOnly -AutoSize
+Update-DfsrConfigurationFromAD -ComputerName SRV2; Start-Sleep 30
+Get-WinEvent -ComputerName SRV2 -FilterHashtable @{LogName="DFS Replication"; StartTime=(Get-Date).AddMinutes(-1)} -ErrorAction SilentlyContinue | Format-Table Id,@{n="Mensaje";e={($_.Message -split "`n")[0]}} -Wrap
+
+ComputerName ReadOnly
+------------ --------
+SRV2             True
+
+
+
+  Id Mensaje                                                                                                                                                                                            
+  -- -------                                                                                                                                                                                            
+4104 The DFS Replication service successfully finished initial replication on the replicated folder at local path E:\Compartido\Plantillas.                                                             
+4102 The DFS Replication service initialized the replicated folder at local path E:\Compartido\Plantillas and is waiting to perform initial replication. The replicated folder will remain in this      
+     state until it has received replicated data, directly or indirectly, from the designated primary member.                                                                                           
+2002 The DFS Replication service successfully initialized replication on volume E:.                                                                                                                     
+4620 The DFS Replication service has detected that Plantillas, which used to be a read-write replicated folder has now been configured to be a read-only replicated folder. The DFS Replication service 
+     will not allow any changes to be made to the contents of this replicated folder. Any updates occurring on other read-write replicated folders will be replicated in and applied to the contents of 
+     this read-only replicated folder.                                                                                                                                                                  
+
+
+

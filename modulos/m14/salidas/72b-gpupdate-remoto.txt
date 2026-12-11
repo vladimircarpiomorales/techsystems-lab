@@ -1,0 +1,24 @@
+PS C:\> "--- Invoke-GPUpdate crea una tarea programada remota; las reglas «Remote Scheduled Tasks Management» vienen desactivadas. Por remoting:"
+Invoke-Command SRV1 { gpupdate /target:computer /force | Select-String "successfully"; Get-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU | Format-List NoAutoUpdate,AUOptions }
+Get-NetFirewallRule -CimSession SRV1 -DisplayGroup "Remote Scheduled Tasks Management" | Format-Table DisplayName,Enabled,Profile -AutoSize | Out-String -Width 200
+--- Invoke-GPUpdate crea una tarea programada remota; las reglas «Remote Scheduled Tasks Management» vienen desactivadas. Por remoting:
+
+
+
+
+
+
+NoAutoUpdate : 0
+AUOptions    : 3
+
+
+
+
+DisplayName                                   Enabled Profile
+-----------                                   ------- -------
+Remote Scheduled Tasks Management (RPC-EPMAP)   False     Any
+Remote Scheduled Tasks Management (RPC)         False     Any
+
+
+
+

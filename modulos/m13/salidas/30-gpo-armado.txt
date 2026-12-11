@@ -1,0 +1,23 @@
+PS C:\> New-GPO TS-Kerberos-Armado -Comment "Claims, compound authentication y Kerberos armoring (FAST)" | Out-Null
+Set-GPRegistryValue -Name TS-Kerberos-Armado -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\KDC\Parameters" -ValueName EnableCbacAndArmor -Type DWord -Value 1 | Out-Null
+Set-GPRegistryValue -Name TS-Kerberos-Armado -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\KDC\Parameters" -ValueName CbacAndArmorLevel -Type DWord -Value 1 | Out-Null
+Set-GPRegistryValue -Name TS-Kerberos-Armado -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters" -ValueName EnableCbacAndArmor -Type DWord -Value 1 | Out-Null
+New-GPLink -Name TS-Kerberos-Armado -Target "OU=Domain Controllers,DC=techsystems,DC=internal" | Out-Null
+New-GPLink -Name TS-Kerberos-Armado -Target "OU=TechSystems,DC=techsystems,DC=internal" | Out-Null
+(Get-GPOReport -Name TS-Kerberos-Armado -ReportType Xml) -match "Links" | Out-Null
+Get-GPRegistryValue -Name TS-Kerberos-Armado -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\KDC\Parameters" | Format-Table ValueName,Value -AutoSize
+Get-GPRegistryValue -Name TS-Kerberos-Armado -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters" | Format-Table ValueName,Value -AutoSize
+
+ValueName          Value
+---------          -----
+EnableCbacAndArmor     1
+CbacAndArmorLevel      1
+
+
+
+ValueName          Value
+---------          -----
+EnableCbacAndArmor     1
+
+
+

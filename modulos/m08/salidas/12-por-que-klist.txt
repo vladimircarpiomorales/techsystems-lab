@@ -1,0 +1,18 @@
+PS C:\> Invoke-Command -ComputerName SRV1 { whoami; klist }
+techsystems\administrator
+
+Current LogonId is 0:0xb3a85
+
+Cached Tickets: (1)
+
+#0>	Client: Administrator @ TECHSYSTEMS.INTERNAL
+	Server: HOST/SRV1 @ TECHSYSTEMS.INTERNAL
+	KerbTicket Encryption Type: AES-256-CTS-HMAC-SHA1-96
+	Ticket Flags 0x40a10000 -> forwardable renewable pre_authent name_canonicalize 
+	Start Time: 12/8/2026 17:10:47 (local)
+	End Time:   12/9/2026 3:10:46 (local)
+	Renew Time: 0
+	Session Key Type: AES-256-CTS-HMAC-SHA1-96
+	Cache Flags: 0x8 -> ASC 
+	Kdc Called: 
+

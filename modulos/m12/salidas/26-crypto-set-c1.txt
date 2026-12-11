@@ -1,0 +1,13 @@
+PS C:\> $p = New-NetIPsecQuickModeCryptoProposal -Encapsulation ESP -ESPHash SHA256 -Encryption AES256
+$c = New-NetIPsecQuickModeCryptoSet -DisplayName "TS-ESP-AES256" -Proposal $p
+Set-NetIPsecRule -DisplayName "TS-IPsec-Intranet" -QuickModeCryptoSet $c.Name
+Get-NetIPsecRule -DisplayName "TS-IPsec-Intranet" | Format-List DisplayName,QuickModeCryptoSet
+Get-NetIPsecQuickModeSA | Remove-NetIPsecQuickModeSA -ErrorAction SilentlyContinue; Get-NetIPsecMainModeSA | Remove-NetIPsecMainModeSA -ErrorAction SilentlyContinue
+
+
+DisplayName        : TS-IPsec-Intranet
+QuickModeCryptoSet : {3d4ecb31-3e40-4739-b7d5-fb5cb4394c1d}
+
+
+
+

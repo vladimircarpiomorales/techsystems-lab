@@ -1,0 +1,6 @@
+PS C:\> $ou = "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal"
+New-ADUser -Name "Tomas Prueba" -SamAccountName tprueba -Path $ou -Title "Tecnico de pruebas" -Department Soporte -OfficePhone "910000001" -Description "Usuario para borrar" -AccountPassword (ConvertTo-SecureString "Pa55w.rd.2026" -AsPlainText -Force) -Enabled $true
+Add-ADGroupMember GG-Soporte -Members tprueba
+"--- Recycle Bin:"; (Get-ADOptionalFeature "Recycle Bin Feature").EnabledScopes.Count
+Remove-ADUser tprueba -Confirm:$false
+0

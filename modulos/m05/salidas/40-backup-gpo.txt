@@ -1,0 +1,32 @@
+PS C:\> New-Item C:\GPOBackup -ItemType Directory -Force | Out-Null
+Backup-GPO -All -Path C:\GPOBackup | Format-Table DisplayName,Id,BackupDirectory -AutoSize
+Get-ChildItem C:\GPOBackup | Format-Table Name -AutoSize
+
+DisplayName                       Id                                   BackupDirectory
+-----------                       --                                   ---------------
+TS-Equipos-Base                   8c202e08-18ff-4490-81c9-0bcbe2731ab3 C:\GPOBackup   
+TS-Usuarios-Contabilidad          6996660b-0d2e-4ada-a47f-be10b4d33499 C:\GPOBackup   
+Default Domain Policy             b67e2e5a-f28b-402e-8614-4f6deade5a94 C:\GPOBackup   
+TS-Clientes-Experiencias          c91cac36-ffdb-42c0-9ffc-3ce2b14b6965 C:\GPOBackup   
+TS-Equipos-Loopback               d4d7228a-2ba1-45db-84fd-23af2e97cbd3 C:\GPOBackup   
+Default Domain Controllers Policy ea3d63d4-a883-43bf-b535-1ab83efb575b C:\GPOBackup   
+TS-Dominio-Salvapantallas         ef24d1c9-8232-4b74-a3f0-fd4fc3717d68 C:\GPOBackup   
+TS-Usuarios-Escritorio            bebf9e95-2143-47cd-9a0d-413ed1da3963 C:\GPOBackup   
+TS-Equipos-Firewall               4aef4511-ae82-4bcc-98b3-ac2d3632ab1e C:\GPOBackup   
+
+
+
+Name                                  
+----                                  
+{4AEF4511-AE82-4BCC-98B3-AC2D3632AB1E}
+{6996660B-0D2E-4ADA-A47F-BE10B4D33499}
+{8C202E08-18FF-4490-81C9-0BCBE2731AB3}
+{B67E2E5A-F28B-402E-8614-4F6DEADE5A94}
+{BEBF9E95-2143-47CD-9A0D-413ED1DA3963}
+{C91CAC36-FFDB-42C0-9FFC-3CE2B14B6965}
+{D4D7228A-2BA1-45DB-84FD-23AF2E97CBD3}
+{EA3D63D4-A883-43BF-B535-1AB83EFB575B}
+{EF24D1C9-8232-4B74-A3F0-FD4FC3717D68}
+
+
+

@@ -1,0 +1,11 @@
+PS C:\> Set-SmbClientConfiguration -Smb2DialectMax SMB300 -Force; Restart-Service LanmanWorkstation -Force
+net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd | Out-Null
+Get-SmbConnection -ServerName srv1 | Format-Table ServerName,ShareName,Dialect -AutoSize
+net use * /delete /y 2>&1 | Out-Null
+
+ServerName ShareName     Dialect
+---------- ---------     -------
+srv1       Departamentos 3.0    
+
+
+

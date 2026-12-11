@@ -1,0 +1,10 @@
+PS C:\> repadmin /replicate DC2 DC1 DC=techsystems,DC=internal; Get-ADOrganizationalUnit -LDAPFilter "(ou=PruebaReplica)" -Server DC2 | Format-List Name,DistinguishedName
+Sync from DC1 to DC2 completed successfully.
+
+
+
+Name              : PruebaReplica
+DistinguishedName : OU=PruebaReplica,DC=techsystems,DC=internal
+
+
+

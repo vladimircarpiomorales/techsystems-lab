@@ -1,0 +1,22 @@
+PS C:\> net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd 2>&1 | Select-Object -Last 2
+"--- quitar el valor del registro y reiniciar Workstation:"
+Remove-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters -Name MaxSmb2Dialect; Restart-Service LanmanWorkstation -Force
+Get-SmbClientConfiguration | Format-List Smb2DialectMax
+net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd | Out-Null; Get-SmbConnection -ServerName srv1 | Format-Table ServerName,ShareName,Dialect -AutoSize
+net use * /delete /y 2>&1 | Out-Null
+The specified network name is no longer available.
+
+--- quitar el valor del registro y reiniciar Workstation:
+
+
+Smb2DialectMax : 65535
+
+
+
+
+ServerName ShareName     Dialect
+---------- ---------     -------
+srv1       Departamentos 3.1.1  
+
+
+

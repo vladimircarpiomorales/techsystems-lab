@@ -1,0 +1,57 @@
+PS C:\> $j = @{ ComputerName = "SRV1"; ConfigurationName = "TSSoporte"; Credential = $h }
+Invoke-Command @j { whoami }
+Invoke-Command @j { Get-Service Spooler }
+Invoke-Command @j { Restart-Service Spooler -PassThru }
+Invoke-Command @j { Restart-Service Spooler }
+"--- un servicio fuera del ValidateSet:"
+Invoke-Command @j { Restart-Service WinRM }
+"--- un cmdlet que no está en el rol:"
+Invoke-Command @j { Stop-Computer -Force }
+"--- variables y operadores (NoLanguage):"
+Invoke-Command @j { $x = 1; $x + 1 }
+"--- un comando del rol pero con varias líneas:"
+Invoke-Command @j {
+  whoami
+  ipconfig
+}
+winrm virtual users\winrm va_22_techsystems_portega
+
+Status   Name               DisplayName                            PSComputerName                                      
+------   ----               -----------                            --------------                                      
+Running  Spooler            Print Spooler                          SRV1                                                
+--- un servicio fuera del ValidateSet:
+--- un cmdlet que no está en el rol:
+--- variables y operadores (NoLanguage):
+--- un comando del rol pero con varias líneas:
+
+
+A parameter cannot be found that matches parameter name 'PassThru'.
+    + CategoryInfo          : InvalidArgument: (:) [Restart-Service], ParameterBindingException
+    + FullyQualifiedErrorId : NamedParameterNotFound,Restart-Service
+    + PSComputerName        : SRV1
+ 
+Cannot validate argument on parameter 'Name'. The argument "WinRM" does not belong to the set "Spooler,W32Time" 
+specified by the ValidateSet attribute. Supply an argument that is in the set and then try the command again.
+    + CategoryInfo          : InvalidData: (:) [Restart-Service], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Restart-Service
+    + PSComputerName        : SRV1
+ 
+The term 'Stop-Computer' is not recognized as the name of a cmdlet, function, script file, or operable program. Check 
+the spelling of the name, or if a path was included, verify that the path is correct and try again.
+    + CategoryInfo          : ObjectNotFound: (Stop-Computer:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+    + PSComputerName        : SRV1
+ 
+The syntax is not supported by this runspace. This can occur if the runspace is in no-language mode.
+    + CategoryInfo          : ParserError: ( $x = 1; $x + 1 :String) [], ParseException
+    + FullyQualifiedErrorId : ScriptsNotAllowed
+    + PSComputerName        : SRV1
+ 
+The syntax is not supported by this runspace. This can occur if the runspace is in no-language mode.
+    + CategoryInfo          : ParserError: (
+  whoami
+  ipconfig
+:String) [], ParseException
+    + FullyQualifiedErrorId : ScriptsNotAllowed
+    + PSComputerName        : SRV1
+ 

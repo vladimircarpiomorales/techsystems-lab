@@ -1,0 +1,25 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+Invoke-LapsPolicyProcessing
+Get-LocalUser | Format-Table Name,Enabled,Description -AutoSize
+Get-LocalGroupMember Administrators | Format-Table Name,PrincipalSource -AutoSize
+
+Name               Enabled Description                                                                                    
+----               ------- -----------                                                                                    
+Administrator         True Built-in account for administering the computer/domain                                         
+DefaultAccount       False A user account managed by the system.                                                          
+Guest                False Built-in account for guest access to the computer/domain                                       
+labadmin              True                                                                                                
+TSAdmin               True This account is currently being automatically managed by your corporate administrator.         
+WDAGUtilityAccount   False A user account managed and used by the system for Windows Defender Application Guard scenarios.
+
+
+
+Name                      PrincipalSource
+----                      ---------------
+CLI\Administrator                   Local
+CLI\labadmin                        Local
+CLI\TSAdmin                         Local
+TECHSYSTEMS\Domain Admins ActiveDirectory
+
+
+

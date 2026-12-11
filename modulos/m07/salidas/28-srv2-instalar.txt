@@ -1,0 +1,14 @@
+PS C:\> Install-WindowsFeature DHCP -IncludeManagementTools | Format-List Success,RestartNeeded,ExitCode
+netsh dhcp add securitygroups; Restart-Service DHCPServer
+Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\ServerManager\Roles\12 -Name ConfigurationState -Value 2
+
+
+Success       : True
+RestartNeeded : No
+ExitCode      : Success
+
+
+
+
+Command completed successfully.
+

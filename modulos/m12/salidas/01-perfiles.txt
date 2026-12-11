@@ -1,0 +1,16 @@
+PS C:\> Get-NetConnectionProfile | Format-Table InterfaceAlias,Name,NetworkCategory -AutoSize
+Get-NetFirewallProfile | Format-Table Name,Enabled,DefaultInboundAction,DefaultOutboundAction,AllowLocalFirewallRules,LogBlocked -AutoSize
+
+InterfaceAlias      Name                     NetworkCategory
+--------------      ----                     ---------------
+vEthernet (Externo) techsystems.internal DomainAuthenticated
+
+
+
+Name    Enabled DefaultInboundAction DefaultOutboundAction AllowLocalFirewallRules LogBlocked
+----    ------- -------------------- --------------------- ----------------------- ----------
+Domain     True        NotConfigured         NotConfigured           NotConfigured      False
+Private    True        NotConfigured         NotConfigured           NotConfigured      False
+Public     True        NotConfigured         NotConfigured           NotConfigured      False
+
+

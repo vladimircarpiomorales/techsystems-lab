@@ -1,0 +1,15 @@
+PS C:\> Get-NetConnectionProfile | Format-Table InterfaceAlias,Name,NetworkCategory -AutoSize
+Set-NetFirewallRule -Name OpenSSH-Server-In-TCP -Profile Domain,Private
+Get-NetFirewallRule -Name OpenSSH-Server-In-TCP | Format-Table Name,Enabled,Profile -AutoSize
+
+InterfaceAlias Name                     NetworkCategory
+-------------- ----                     ---------------
+Ethernet       techsystems.internal DomainAuthenticated
+
+
+
+Name                  Enabled         Profile
+----                  -------         -------
+OpenSSH-Server-In-TCP    True Domain, Private
+
+

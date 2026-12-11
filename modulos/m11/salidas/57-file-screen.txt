@@ -1,0 +1,18 @@
+PS C:\> New-FsrmFileScreen -Path E:\Compartido\Marketing -IncludeGroup "Audio and Video Files","Executable Files" -Active -Notification (New-FsrmAction -Type Event -EventType Warning -Body "[Source Io Owner] intentó guardar [Source File Path] en [File Screen Path]") | Format-List Path,Active,IncludeGroup
+New-Item -ItemType Directory E:\Compartido\Marketing\Videos | Out-Null
+New-FsrmFileScreenException -Path E:\Compartido\Marketing\Videos -IncludeGroup "Audio and Video Files" | Format-List Path,IncludeGroup
+
+
+Path         : E:\Compartido\Marketing
+Active       : True
+IncludeGroup : {Audio and Video Files, Executable Files}
+
+
+
+
+
+Path         : E:\Compartido\Marketing\Videos
+IncludeGroup : {Audio and Video Files}
+
+
+

@@ -1,0 +1,7 @@
+PS C:\> Clear-DnsClientCache; Resolve-DnsName portal.socios.internal | Format-Table Name,Type,TTL,IPAddress -AutoSize
+
+Name                   Type  TTL IPAddress    
+----                   ----  --- ---------    
+portal.socios.internal    A 3600 192.168.80.21
+
+

@@ -1,0 +1,6 @@
+PS C:\> Start-Sleep 35; Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue
+1..3 | ForEach-Object { net use \\techsystems.internal\Empresa /user:TECHSYSTEMS\lromero Pa55w.rd | Out-Null; "intento ${_}: " + (Get-Content \\techsystems.internal\Empresa\Plantillas\quien.txt); net use * /delete /y 2>&1 | Out-Null; Restart-Service LanmanWorkstation -Force -WarningAction SilentlyContinue }
+intento 1: Plantilla servida por SRV2
+intento 2: Plantilla servida por SRV2
+intento 3: Plantilla servida por SRV2
+

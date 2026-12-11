@@ -1,0 +1,25 @@
+PS C:\> $g = New-GPO -Name TS-Servidores-BitLocker -Comment "Recovery de BitLocker en AD (m10)"
+$k = "HKLM\Software\Policies\Microsoft\FVE"
+@{FDVRecovery=1; FDVManageDRA=1; FDVRecoveryPassword=2; FDVRecoveryKey=2; FDVHideRecoveryPage=0; FDVActiveDirectoryBackup=1; FDVActiveDirectoryInfoToStore=1; FDVRequireActiveDirectoryBackup=0}.GetEnumerator() | ForEach-Object { Set-GPRegistryValue -Name $g.DisplayName -Key $k -ValueName $_.Key -Type DWord -Value $_.Value | Out-Null }
+New-GPLink -Name $g.DisplayName -Target "OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal" | Format-Table DisplayName,Enabled,Target -AutoSize
+Get-GPRegistryValue -Name $g.DisplayName -Key $k | Sort-Object ValueName | Format-Table ValueName,Type,Value -AutoSize
+
+DisplayName             Enabled Target                                                 
+-----------             ------- ------                                                 
+TS-Servidores-BitLocker    True OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+
+
+
+ValueName                        Type Value
+---------                        ---- -----
+FDVActiveDirectoryBackup        DWord     1
+FDVActiveDirectoryInfoToStore   DWord     1
+FDVHideRecoveryPage             DWord     0
+FDVManageDRA                    DWord     1
+FDVRecovery                     DWord     1
+FDVRecoveryKey                  DWord     2
+FDVRecoveryPassword             DWord     2
+FDVRequireActiveDirectoryBackup DWord     0
+
+
+

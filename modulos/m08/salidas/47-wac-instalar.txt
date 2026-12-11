@@ -1,0 +1,13 @@
+PS C:\> $t = Measure-Command { Start-Process C:\Users\Public\WindowsAdminCenter.exe -ArgumentList "/VERYSILENT","/LOG=C:\Users\Public\wac-install.log" -Wait }
+"Instalado en $([int]$t.TotalMinutes) min"
+Get-Service WindowsAdminCenter* | Format-Table Name,DisplayName,Status,StartType -AutoSize
+Get-NetTCPConnection -LocalPort 443 -State Listen -ErrorAction SilentlyContinue | Format-Table LocalAddress,LocalPort,State,OwningProcess -AutoSize
+Get-NetFirewallRule -DisplayName "*Admin Center*" | Format-Table DisplayName,Enabled,Profile,Direction -AutoSize
+Instalado en 2 min
+
+Name                                DisplayName                              Status StartType
+----                                -----------                              ------ ---------
+WindowsAdminCenter                  Windows Admin Center                    Stopped Automatic
+WindowsAdminCenterAccountManagement Windows Admin Center Account Management Running    Manual
+
+

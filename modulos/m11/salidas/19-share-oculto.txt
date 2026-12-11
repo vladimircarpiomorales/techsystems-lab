@@ -1,0 +1,37 @@
+PS C:\> New-Item -ItemType Directory E:\Compartido\Instaladores | Out-Null
+New-SmbShare -Name Instaladores$ -Path E:\Compartido\Instaladores -ReadAccess "Authenticated Users" -CachingMode None | Out-Null
+Get-SmbShare | Format-Table Name,Path,ShareType,Special,CachingMode -AutoSize
+"--- net view:"; net view \\SRV1 /all | Select-String "Disk"
+
+Name            Path                                        ShareType Special CachingMode
+----            ----                                        --------- ------- -----------
+ADMIN$          C:\WINDOWS                        FileSystemDirectory    True      Manual
+C$              C:\                               FileSystemDirectory    True      Manual
+ClusterStorage$ C:\ClusterStorage                 FileSystemDirectory    True      Manual
+Contabilidad    E:\Compartido\Contabilidad        FileSystemDirectory   False      Manual
+Departamentos   E:\Compartido\Departamentos       FileSystemDirectory   False      Manual
+E$              E:\                               FileSystemDirectory    True      Manual
+F$              F:\                               FileSystemDirectory    True      Manual
+F$              F:\                               FileSystemDirectory    True      Manual
+G$              G:\                               FileSystemDirectory    True      Manual
+Instaladores$   E:\Compartido\Instaladores        FileSystemDirectory   False        None
+IPC$                                        InterprocessCommunication    True      Manual
+L$              L:\                               FileSystemDirectory    True      Manual
+Proyectos       F:\Proyectos                      FileSystemDirectory   False      Manual
+V$              V:\                               FileSystemDirectory    True      Manual
+
+
+--- net view:
+
+ADMIN$         Disk           Remote Admin   
+C$             Disk           Default share  
+Contabilidad   Disk                          
+Departamentos  Disk                          
+E$             Disk           Default share  
+F$             Disk           Default share  
+G$             Disk           Default share  
+Instaladores$  Disk                          
+L$             Disk           Default share  
+V$             Disk           Default share  
+
+

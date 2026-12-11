@@ -1,0 +1,20 @@
+PS C:\> logman create alert TS-CPU-Alta -th "\Processor(_Total)\% Processor Time>80" -si 00:00:05 2>&1
+logman query TS-CPU-Alta 2>&1
+The command completed successfully.
+
+Name:                 TS-CPU-Alta
+Status:               Stopped
+Root Path:            %systemdrive%\PerfLogs\Admin
+Segment:              Off
+Schedules:            On
+Run as:               SYSTEM
+
+Name:                 TS-CPU-Alta\TS-CPU-Alta
+Type:                 Alert
+Sample Interval:      5 second(s)
+Event Log:            Off
+
+Thresholds:
+  \Processor(_Total)\% Processor Time>80
+
+The command completed successfully.

@@ -1,0 +1,11 @@
+PS C:\> Set-ADGroup GG-Temporal -GroupScope Universal -Credential $c
+Set-ADGroup GG-Temporal -GroupScope DomainLocal -Credential $c
+Get-ADGroup GG-Temporal | Format-List Name,GroupScope
+Remove-ADGroup GG-Temporal -Confirm:$false -Credential $c
+
+
+Name       : GG-Temporal
+GroupScope : DomainLocal
+
+
+

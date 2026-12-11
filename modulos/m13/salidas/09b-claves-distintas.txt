@@ -1,0 +1,12 @@
+PS C:\> net use * /delete /y 2>&1 | Out-Null
+$u = [adsi]"LDAP://DC1/CN=Pablo Ortega,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal"
+foreach ($p in "Mala.1111","Mala.2222","Mala.3333") { net use \\SRV1\IPC$ /user:TECHSYSTEMS\portega $p 2>&1 | Out-Null; $u.RefreshCache(); "con $p : badPwdCount = $($u.badPwdCount)" }
+"--- con la clave BUENA:"; net use \\SRV1\IPC$ /user:TECHSYSTEMS\portega Pa55w.rd 2>&1 | Select-String "error|successfully|locked" | ForEach-Object Line
+net use * /delete /y 2>&1 | Out-Null
+con Mala.1111 : badPwdCount = 1
+con Mala.2222 : badPwdCount = 2
+con Mala.3333 : badPwdCount = 3
+--- con la clave BUENA:
+System error 1909 has occurred.
+The referenced account is currently locked out and may not be logged on to.
+

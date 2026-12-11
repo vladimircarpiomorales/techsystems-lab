@@ -1,0 +1,8 @@
+PS C:\> Add-LocalGroupMember -Group "Remote Management Users" -Member "TECHSYSTEMS\GG-Soporte"
+Get-LocalGroupMember -Group "Remote Management Users" | Format-Table Name,ObjectClass,PrincipalSource -AutoSize
+
+Name                   ObjectClass PrincipalSource
+----                   ----------- ---------------
+TECHSYSTEMS\GG-Soporte Group       ActiveDirectory
+
+

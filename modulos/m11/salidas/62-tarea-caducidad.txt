@@ -1,0 +1,41 @@
+PS C:\> New-Item -ItemType Directory E:\Archivo | Out-Null
+$cond = New-FsrmFmjCondition -Property Confidencial -Condition Equal -Value 1
+$acc = New-FsrmFmjAction -Type Expiration -ExpirationFolder E:\Archivo
+New-FsrmFileManagementJob -Name "Retirar confidenciales" -Namespace @("E:\Compartido\Contabilidad") -Condition $cond -Action $acc -Schedule (New-FsrmScheduledTask -Time (Get-Date "03:00") -Weekly Sunday) | Format-List Name,Namespace,@{n="Condicion";e={$_.Condition | ForEach-Object { "$($_.Property) $($_.Condition) $($_.Value)" }}},@{n="Accion";e={"$($_.Action.Type) -> $($_.Action.ExpirationFolder)"}}
+Start-FsrmFileManagementJob "Retirar confidenciales" -Confirm:$false | Out-Null
+do { Start-Sleep 3 } while ((Get-FsrmFileManagementJob "Retirar confidenciales").Status -ne "NotRunning")
+Get-FsrmFileManagementJob "Retirar confidenciales" | Format-List Status,LastError
+"--- Contabilidad:"; Get-ChildItem E:\Compartido\Contabilidad -File | Format-Table Name -AutoSize
+"--- Archivo:"; Get-ChildItem E:\Archivo -Recurse -File | Format-Table FullName -AutoSize
+
+
+Name      : Retirar confidenciales
+Namespace : {E:\Compartido\Contabilidad}
+Condicion : Confidencial Equal 1
+Accion    : Expiration -> E:\Archivo
+
+
+
+
+
+Status    : NotRunning
+LastError : 
+
+
+
+--- Contabilidad:
+
+Name       
+----       
+balance.txt
+nota.txt   
+
+
+--- Archivo:
+
+FullName                                                                         
+--------                                                                         
+E:\Archivo\SRV1\2026-12-09_01-16-54\Readme.txt                                   
+E:\Archivo\SRV1\2026-12-09_01-16-54\E$\Compartido\Contabilidad\nomina-lromero.txt
+
+

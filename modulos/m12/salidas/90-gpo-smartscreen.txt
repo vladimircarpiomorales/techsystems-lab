@@ -1,0 +1,17 @@
+PS C:\> $g = New-GPO -Name "TS-Clientes-SmartScreen" -Comment "SmartScreen de Windows (Explorer) y de Edge en modo bloquear"
+Set-GPRegistryValue -Guid $g.Id -Key "HKLM\Software\Policies\Microsoft\Windows\System" -ValueName EnableSmartScreen -Type DWord -Value 1 | Out-Null
+Set-GPRegistryValue -Guid $g.Id -Key "HKLM\Software\Policies\Microsoft\Windows\System" -ValueName ShellSmartScreenLevel -Type String -Value Block | Out-Null
+Set-GPRegistryValue -Guid $g.Id -Key "HKLM\Software\Policies\Microsoft\Edge" -ValueName SmartScreenEnabled -Type DWord -Value 1 | Out-Null
+Set-GPRegistryValue -Guid $g.Id -Key "HKLM\Software\Policies\Microsoft\Edge" -ValueName SmartScreenPuaEnabled -Type DWord -Value 1 | Out-Null
+New-GPLink -Guid $g.Id -Target "OU=Equipos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" | Out-Null
+"HKLM\Software\Policies\Microsoft\Windows\System","HKLM\Software\Policies\Microsoft\Edge" | ForEach-Object { Get-GPRegistryValue -Guid $g.Id -Key $_ } | Format-Table KeyPath,ValueName,Value -AutoSize
+
+KeyPath                                    ValueName             Value
+-------                                    ---------             -----
+Software\Policies\Microsoft\Windows\System EnableSmartScreen         1
+Software\Policies\Microsoft\Windows\System ShellSmartScreenLevel Block
+Software\Policies\Microsoft\Edge           SmartScreenEnabled        1
+Software\Policies\Microsoft\Edge           SmartScreenPuaEnabled     1
+
+
+

@@ -1,0 +1,10 @@
+PS C:\> Move-ADDirectoryServerOperationMasterRole -Identity DC2 -OperationMasterRole PDCEmulator,RIDMaster -Confirm:$false
+Move-ADDirectoryServerOperationMasterRole : Could not find attribute: 'dNSHostName' on object: 
+'CN=DC2,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Configuration,DC=techsystems,DC=internal'.
+At line:1 char:41
++ ... yContinue'; Move-ADDirectoryServerOperationMasterRole -Identity DC2 - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (DC2:ADDirectoryServer) [Move-ADDirector...ationMasterRole], ADException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:0,Microsoft.ActiveDirectory.Management.Commands.MoveADDirectorySer 
+   verOperationMasterRole
+ 

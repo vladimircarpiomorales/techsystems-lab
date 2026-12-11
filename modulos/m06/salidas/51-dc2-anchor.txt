@@ -1,0 +1,20 @@
+PS C:\> repadmin /syncall DC2 /Aed | Select-Object -Last 1
+Start-Sleep 190
+Get-DnsServerZone tienda.internal | Format-List ZoneName,IsSigned
+Get-DnsServerTrustAnchor -Name tienda.internal | Format-Table TrustAnchorName,TrustAnchorType,TrustAnchorState -AutoSize
+
+
+
+ZoneName : tienda.internal
+IsSigned : True
+
+
+
+
+TrustAnchorName  TrustAnchorType TrustAnchorState
+---------------  --------------- ----------------
+tienda.internal. DNSKEY          Valid           
+tienda.internal. DNSKEY          Valid           
+
+
+

@@ -1,0 +1,16 @@
+PS C:\> New-GPO -Name "TS-Clientes-Experiencias" -Comment "Solo clientes: sin consumer experiences" | Out-Null
+Set-GPRegistryValue -Name "TS-Clientes-Experiencias" -Key "HKLM\SOFTWARE\Policies\Microsoft\Windows\CloudContent" -ValueName DisableWindowsConsumerFeatures -Type DWord -Value 1 | Out-Null
+$f = Get-ADObject -SearchBase "CN=SOM,CN=WMIPolicy,CN=System,DC=techsystems,DC=internal" -LDAPFilter "(msWMI-Name=Solo clientes*)" -Properties msWMI-ID
+$g = Get-GPO "TS-Clientes-Experiencias"
+Set-ADObject "CN={$($g.Id)},CN=Policies,CN=System,DC=techsystems,DC=internal" -Replace @{gPCWQLFilter="[techsystems.internal;$($f."msWMI-ID");0]"}
+New-GPLink -Name "TS-Clientes-Experiencias" -Target "OU=TechSystems,DC=techsystems,DC=internal" | Out-Null
+(Get-GPO "TS-Clientes-Experiencias").WmiFilter | Format-List Name,Description,Path
+
+
+Name        : Solo clientes (ProductType 1)
+Description : Windows 10/11, no servidores
+Path        : MSFT_SomFilter.ID="{2B634408-D730-4676-B3B7-6966AED508B9}",Domain="techsystems.internal"
+
+
+
+

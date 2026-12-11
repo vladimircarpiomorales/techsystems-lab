@@ -1,0 +1,17 @@
+PS C:\> Test-SRTopology -SourceComputerName SRV1 -SourceVolumeName G: -SourceLogVolumeName L: -DestinationComputerName SRV2 -DestinationVolumeName G: -DestinationLogVolumeName L: -DurationInMinutes 1 -ResultPath C:\SRTest
+Get-ChildItem C:\SRTest | Format-Table Name,Length -AutoSize
+Test-SRTopology : ResultPath C:\SRTest not found
+At line:1 char:45
++ ... tinue'; & { Test-SRTopology -SourceComputerName SRV1 -SourceVolumeNam ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (:) [Test-SRTopology], Exception
+    + FullyQualifiedErrorId : TestSRTopologyFailure,Microsoft.FileServices.SR.Powershell.TestSRTo    pologyCommand
+ 
+Get-ChildItem : Cannot find path 'C:\SRTest' because it does not exist.
+At line:2 char:1
++ Get-ChildItem C:\SRTest | Format-Table Name,Length -AutoSize } *>&1 | ...
++ ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\SRTest:String) [Get-ChildItem], ItemNotFoundExc    eption
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+

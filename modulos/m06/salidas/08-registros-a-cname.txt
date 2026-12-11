@@ -1,0 +1,23 @@
+PS C:\> Add-DnsServerResourceRecordA -ZoneName techsystems.internal -Name intranet -IPv4Address 192.168.80.21 -CreatePtr
+Add-DnsServerResourceRecordCName -ZoneName techsystems.internal -Name www -HostNameAlias intranet.techsystems.internal
+Add-DnsServerResourceRecordA -ZoneName techsystems.internal -Name app -IPv4Address 192.168.80.21 -TimeToLive 00:05:00
+Add-DnsServerResourceRecordA -ZoneName techsystems.internal -Name app -IPv4Address 192.168.80.22 -TimeToLive 00:05:00
+Get-DnsServerResourceRecord -ZoneName techsystems.internal | Where-Object HostName -in "intranet","www","app" | Format-Table HostName,RecordType,TimeToLive,@{n="Datos";e={$_.RecordData.IPv4Address,$_.RecordData.HostNameAlias -ne $null -join ""}} -AutoSize
+Get-DnsServerResourceRecord -ZoneName 80.168.192.in-addr.arpa -Name 21 | Format-Table HostName,RecordType,@{n="Apunta a";e={$_.RecordData.PtrDomainName}} -AutoSize
+
+HostName RecordType TimeToLive Datos                         
+-------- ---------- ---------- -----                         
+app      A          00:05:00   192.168.80.21                 
+app      A          00:05:00   192.168.80.22                 
+intranet A          01:00:00   192.168.80.21                 
+www      CNAME      01:00:00   intranet.techsystems.internal.
+
+
+
+HostName RecordType Apunta a                      
+-------- ---------- --------                      
+21       PTR        SRV1.techsystems.internal.    
+21       PTR        intranet.techsystems.internal.
+
+
+

@@ -1,0 +1,5 @@
+PS C:\> netdom trust techsystems.internal /domain:datacorp.internal /verify /UserD:DATACORP\Administrator /PasswordD:*
+The trust between techsystems.internal and datacorp.internal has been successfully verified
+
+The command completed successfully.
+

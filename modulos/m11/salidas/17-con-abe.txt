@@ -1,0 +1,10 @@
+PS C:\> net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd | Out-Null
+Get-ChildItem \\srv1\Departamentos | Format-Table Name -AutoSize
+net use * /delete /y 2>&1 | Out-Null
+
+Name   
+----   
+Soporte
+
+
+

@@ -1,0 +1,15 @@
+PS C:\> C:\Lab\hola.exe; Start-Sleep 2
+Get-WinEvent -LogName Microsoft-Windows-CodeIntegrity/Operational -MaxEvents 20 | Where-Object { $_.Id -in 3076,3077 -and $_.Message -like "*hola.exe*" } | Select-Object -First 1 | Format-List TimeCreated,Id,Message
+Hola desde una app sin firmar de TechSystems
+
+
+TimeCreated : 09/12/2026 11:25:50
+Id          : 3076
+Message     : Code Integrity determined that a process 
+              (\Device\HarddiskVolume3\Windows\System32\WindowsPowerShell\v1.0\powershell.exe) attempted to load 
+              \Device\HarddiskVolume3\Lab\hola.exe that did not meet the Enterprise signing level requirements or 
+              violated code integrity policy (Policy ID:{90567372-3a70-4a48-a57b-98b90a627222}). However, due to code 
+              integrity auditing policy, the image was allowed to load.
+
+
+

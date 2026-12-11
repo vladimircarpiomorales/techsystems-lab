@@ -1,0 +1,21 @@
+PS C:\> Set-GPPrefRegistryValue -Name "TS-Usuarios-Escritorio" -Context User -Key "HKCU\Software\TechSystems" -ValueName Sede -Value "Madrid" -Type String -Action Update | Out-Null
+Get-GPPrefRegistryValue -Name "TS-Usuarios-Escritorio" -Context User -Key "HKCU\Software\TechSystems" | Format-List FullKeyPath,ValueName,Type,Value,Action
+Get-GPO "TS-Usuarios-Escritorio" | Format-List DisplayName,@{n="UserVersion";e={$_.User.DSVersion}}
+
+
+FullKeyPath : HKEY_CURRENT_USER\Software\TechSystems
+ValueName   : Sede
+Type        : String
+Value       : Madr
+Action      : Update
+
+
+
+
+
+DisplayName : TS-Usuarios-Escritorio
+UserVersion : 5
+
+
+
+

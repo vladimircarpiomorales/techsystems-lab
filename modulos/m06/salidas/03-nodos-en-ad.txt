@@ -1,0 +1,24 @@
+PS C:\> Get-ADObject -SearchBase "DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal" -LDAPFilter "(objectClass=dnsNode)" -SearchScope OneLevel | Select-Object -First 15 Name,DistinguishedName | Format-Table -AutoSize
+(Get-ADObject -SearchBase "DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal" -LDAPFilter "(objectClass=dnsNode)").Count
+
+Name                                                     DistinguishedName                                                                                                                              
+----                                                     -----------------                                                                                                                              
+@                                                        DC=@,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                                      
+_gc._tcp                                                 DC=_gc._tcp,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                               
+_gc._tcp.Default-First-Site-Name._sites                  DC=_gc._tcp.Default-First-Site-Name._sites,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                
+_gc._tcp.Madrid._sites                                   DC=_gc._tcp.Madrid._sites,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                 
+_gc._tcp.Valencia._sites                                 DC=_gc._tcp.Valencia._sites,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                               
+_kerberos._tcp                                           DC=_kerberos._tcp,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                         
+_kerberos._tcp.Default-First-Site-Name._sites            DC=_kerberos._tcp.Default-First-Site-Name._sites,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal          
+_kerberos._tcp.Madrid._sites                             DC=_kerberos._tcp.Madrid._sites,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                           
+_kerberos._tcp.Valencia._sites                           DC=_kerberos._tcp.Valencia._sites,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                         
+_kerberos._udp                                           DC=_kerberos._udp,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                         
+_kpasswd._tcp                                            DC=_kpasswd._tcp,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                          
+_kpasswd._udp                                            DC=_kpasswd._udp,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                          
+_ldap._tcp                                               DC=_ldap._tcp,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal                                             
+_ldap._tcp.Default-First-Site-Name._sites                DC=_ldap._tcp.Default-First-Site-Name._sites,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal              
+_ldap._tcp.Default-First-Site-Name._sites.DomainDnsZones DC=_ldap._tcp.Default-First-Site-Name._sites.DomainDnsZones,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=inte...
+
+
+33
+

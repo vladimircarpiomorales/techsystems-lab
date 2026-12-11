@@ -1,0 +1,16 @@
+PS C:\> Set-GPLink -Name "TS-Dominio-Salvapantallas" -Target "DC=techsystems,DC=internal" -Enforced No | Out-Null
+(Get-GPInheritance "OU=Usuarios,OU=Valencia,OU=TechSystems,DC=techsystems,DC=internal").InheritedGpoLinks | Format-Table Order,DisplayName,Target,Enforced -AutoSize
+(Get-GPO "TS-Equipos-Base").GpoStatus = "UserSettingsDisabled"
+Get-GPO -All | Sort-Object DisplayName | Format-Table DisplayName,GpoStatus -AutoSize
+
+DisplayName                                  GpoStatus
+-----------                                  ---------
+Default Domain Controllers Policy   AllSettingsEnabled
+Default Domain Policy               AllSettingsEnabled
+TS-Dominio-Salvapantallas           AllSettingsEnabled
+TS-Equipos-Base                   UserSettingsDisabled
+TS-Equipos-Firewall                 AllSettingsEnabled
+TS-Usuarios-Escritorio              AllSettingsEnabled
+
+
+

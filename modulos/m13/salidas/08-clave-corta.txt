@@ -1,0 +1,9 @@
+PS C:\> Set-ADAccountPassword adm-portega -Reset -NewPassword (ConvertTo-SecureString "Corta.2026x" -AsPlainText -Force)
+Set-ADAccountPassword : The password does not meet the length, complexity, or history requirement of the domain.
+At line:1 char:45
++ ... tinue'; & { Set-ADAccountPassword adm-portega -Reset -NewPassword (Co ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (adm-portega:ADAccount) [Set-ADAccountPassword], ADPas    swordComplexityException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:1325,Microsoft.ActiveDirectory.Management.Com    mands.SetADAccountPassword
+ 
+

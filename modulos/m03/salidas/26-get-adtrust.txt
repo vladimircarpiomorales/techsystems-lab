@@ -1,0 +1,14 @@
+PS C:\> Get-ADTrust -Filter * | Format-List Name,Direction,TrustType,ForestTransitive,SelectiveAuthentication,SIDFilteringForestAware,SIDFilteringQuarantined,IntraForest
+
+
+Name                    : datacorp.internal
+Direction               : BiDirectional
+TrustType               : Uplevel
+ForestTransitive        : True
+SelectiveAuthentication : False
+SIDFilteringForestAware : False
+SIDFilteringQuarantined : False
+IntraForest             : False
+
+
+

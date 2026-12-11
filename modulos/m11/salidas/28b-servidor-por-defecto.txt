@@ -1,0 +1,7 @@
+PS C:\> Set-SmbServerConfiguration -Smb2DialectMin None -Force; Get-SmbServerConfiguration | Format-List Smb2DialectMin
+
+
+Smb2DialectMin : 0
+
+
+

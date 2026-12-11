@@ -1,0 +1,4 @@
+PS C:\> (Invoke-WebRequest http://srv1/index.html -UseBasicParsing).Content
+SRV1 - intranet de TechSystems
+
+

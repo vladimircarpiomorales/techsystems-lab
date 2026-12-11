@@ -1,0 +1,8 @@
+PS C:\> Enable-NetFirewallRule -DisplayName "File and Printer Sharing (SMB-In)"
+Get-NetFirewallRule -DisplayName "File and Printer Sharing (SMB-In)" | Format-Table DisplayName,Enabled -AutoSize
+
+DisplayName                       Enabled
+-----------                       -------
+File and Printer Sharing (SMB-In)    True
+
+

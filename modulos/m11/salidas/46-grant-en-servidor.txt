@@ -1,0 +1,18 @@
+lab@host:~$ b64=$(~/Proyectos/az802-lab/ps.sh az802-cli "[Convert]::ToBase64String((Get-ChildItem Cert:\LocalMachine\My | Where-Object FriendlyName -like \"Cliente SMB*\").RawData)")
+h=$(~/Proyectos/az802-lab/ps.sh az802-cli "(Get-FileHash -InputStream ([IO.MemoryStream]::new((Get-ChildItem Cert:\LocalMachine\My | Where-Object FriendlyName -like \"Cliente SMB*\").RawData)) -Algorithm SHA256).Hash")
+~/Proyectos/az802-lab/ps.sh az802-srv1 "[IO.File]::WriteAllBytes(\"C:\cli-quic.cer\",[Convert]::FromBase64String(\"$b64\")); Import-Certificate C:\cli-quic.cer -CertStoreLocation Cert:\LocalMachine\Root | Format-Table Subject,Thumbprint -AutoSize
+Grant-SmbClientAccessToServer -Name srv1.techsystems.internal -IdentifierType SHA256 -Identifier $h -Force | Out-Null; Get-SmbClientAccessToServer -Name srv1.techsystems.internal | Format-List Name,IdentifierType,Identifier,Access"
+
+Subject                     Thumbprint                              
+-------                     ----------                              
+CN=cli.techsystems.internal EFB5EE0D862918AB0FB7A76B5D847EE40457C89D
+
+
+
+
+Name           : srv1.techsystems.internal
+IdentifierType : SHA256
+Identifier     : 40AA3D9F8A9485DFB2354DED66B99A2D001C4619EB5534D540E417958C6FACE0
+
+
+

@@ -1,0 +1,9 @@
+PS C:\> gpupdate /target:computer /force | Out-Null; Get-NetIPsecRule -PolicyStore ActiveStore | Format-Table DisplayName,InboundSecurity,OutboundSecurity,PolicyStoreSourceType -AutoSize
+
+DisplayName              InboundSecurity OutboundSecurity PolicyStoreSourceType
+-----------              --------------- ---------------- ---------------------
+TS-Aislamiento (Request)         Request          Request           GroupPolicy
+TS-Exentos-DC                       None             None           GroupPolicy
+TS-IPsec-Intranet                Require          Request                 Local
+
+

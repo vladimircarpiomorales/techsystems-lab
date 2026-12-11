@@ -1,0 +1,35 @@
+PS C:\> $s = New-PSSession -ComputerName SRV1
+Copy-Item C:\Users\Public\srv1-winrm.cer -Destination C:\Users\Public\ -FromSession $s; Remove-PSSession $s
+Import-Certificate -FilePath C:\Users\Public\srv1-winrm.cer -CertStoreLocation Cert:\LocalMachine\Root | Format-List Subject,Thumbprint
+Invoke-Command -ComputerName srv1.techsystems.internal -UseSSL { "Conectado a $env:COMPUTERNAME por HTTPS" }
+"--- por el nombre corto (srv1 está en el SAN):"
+Invoke-Command -ComputerName SRV1 -UseSSL { hostname }
+"--- por IP:"
+$c = New-Object PSCredential("TECHSYSTEMS\Administrator",(ConvertTo-SecureString "Pa55w.rd" -AsPlainText -Force))
+Invoke-Command -ComputerName 192.168.80.21 -UseSSL -Credential $c { hostname }
+Test-NetConnection SRV1 -Port 5986 | Format-List ComputerName,RemotePort,TcpTestSucceeded
+
+
+Subject    : CN=srv1.techsystems.internal
+Thumbprint : F77ECC2B1FADC63B0DCB85550BE2917E3235CF1A
+
+
+
+Conectado a SRV1 por HTTPS
+--- por el nombre corto (srv1 está en el SAN):
+SRV1
+--- por IP:
+[192.168.80.21] Connecting to remote server 192.168.80.21 failed with the following error message : The server certificate on the destination computer (192.168.80.21:5986) has the following errors:   
+  
+The SSL certificate contains a common name (CN) that does not match the hostname. For more information, see the about_Remote_Troubleshooting Help topic.
+    + CategoryInfo          : OpenError: (192.168.80.21:String) [], PSRemotingTransportException
+    + FullyQualifiedErrorId : 12175,PSSessionStateBroken
+
+
+ComputerName     : SRV1
+RemotePort       : 5986
+TcpTestSucceeded : True
+
+
+
+

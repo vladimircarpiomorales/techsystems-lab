@@ -1,0 +1,9 @@
+PS C:\> "--- leer G: en SRV1:"; Get-ChildItem G:\
+--- leer G: en SRV1:
+Get-ChildItem : Cannot find drive. A drive with the name 'G' does not exist.
+At line:1 char:114
++ ... ference='SilentlyContinue'; "--- leer G: en SRV1:"; Get-ChildItem G:\
++                                                         ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (G:String) [Get-ChildItem], DriveNotFoundException
+    + FullyQualifiedErrorId : DriveNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 

@@ -1,0 +1,26 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+Get-NetFirewallProfile -PolicyStore ActiveStore -Profile Domain | Format-List Name,AllowLocalFirewallRules
+"--- reglas TS-Local-Ping:"; Get-NetFirewallRule -PolicyStore ActiveStore -DisplayName "TS-Local-Ping" -ErrorAction SilentlyContinue | Format-Table DisplayName,Enabled -AutoSize
+Get-NetFirewallRule -PolicyStore ActiveStore | Group-Object PolicyStoreSourceType | Format-Table Count,Name -AutoSize
+
+
+Name                    : Domain
+AllowLocalFirewallRules : False
+
+
+
+--- reglas TS-Local-Ping:
+
+DisplayName   Enabled
+-----------   -------
+TS-Local-Ping    True
+
+
+
+Count Name       
+----- ----       
+    5 GroupPolicy
+  552 Local      
+
+
+

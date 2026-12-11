@@ -1,0 +1,21 @@
+PS C:\> Import-Module ActiveDirectory; $h = "CN=AdminSDHolder,CN=System,DC=techsystems,DC=internal"
+(Get-Acl "AD:$h").Access | Group-Object IdentityReference | Sort-Object Name | Format-Table Count,Name -AutoSize
+"--- dSHeuristics (vacío = valores por defecto):"; (Get-ADObject "CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,DC=techsystems,DC=internal" -Properties dSHeuristics).dSHeuristics
+
+Count Name                                      
+----- ----                                      
+    1 BUILTIN\Administrators                    
+   11 BUILTIN\Pre-Windows 2000 Compatible Access
+    2 BUILTIN\Terminal Server License Servers   
+    1 BUILTIN\Windows Authorization Access Group
+    1 Everyone                                  
+    1 NT AUTHORITY\Authenticated Users          
+    2 NT AUTHORITY\SELF                         
+    1 NT AUTHORITY\SYSTEM                       
+    1 TECHSYSTEMS\Cert Publishers               
+    1 TECHSYSTEMS\Domain Admins                 
+    1 TECHSYSTEMS\Enterprise Admins             
+
+
+--- dSHeuristics (vacío = valores por defecto):
+

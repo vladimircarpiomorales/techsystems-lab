@@ -1,0 +1,7 @@
+PS C:\> klist purge | Out-Null; net use * /delete /y 2>&1 | Out-Null
+net use \\SRV1\IPC$ /user:TECHSYSTEMS\portega Pa55w.rd; net use * /delete /y | Out-Null
+"--- eventos Kerberos en System de CLI:"; Get-WinEvent -LogName System -MaxEvents 300 | ? { $_.ProviderName -like "*Kerberos*" -and $_.TimeCreated -gt (Get-Date).AddMinutes(-3) } | Select -First 2 | Format-List TimeCreated,Id,Message
+The command completed successfully.
+
+--- eventos Kerberos en System de CLI:
+

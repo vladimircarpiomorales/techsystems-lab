@@ -1,0 +1,15 @@
+PS C:\> New-ADReplicationSite -Name Valencia -Description "Sede de Valencia" -Credential $c -PassThru
+
+
+Description                      : Sede de Valencia
+DistinguishedName                : CN=Valencia,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+InterSiteTopologyGenerator       : 
+ManagedBy                        : 
+Name                             : Valencia
+ObjectClass                      : site
+ObjectGUID                       : 4604efb3-c953-4c2d-b52e-031bdad0fe40
+ReplicationSchedule              : 
+UniversalGroupCachingRefreshSite : 
+
+
+

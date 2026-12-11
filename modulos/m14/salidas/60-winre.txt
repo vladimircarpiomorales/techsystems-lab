@@ -1,0 +1,26 @@
+PS C:\> reagentc /info
+bcdedit /enum "{current}" | Select-String "identifier|device|path|recoverysequence|recoveryenabled|bootstatuspolicy"
+Windows Recovery Environment (Windows RE) and system reset configuration
+Information:
+
+    Windows RE status:         Enabled
+    Windows RE location:       \\?\GLOBALROOT\device\harddisk0\partition4\Recovery\WindowsRE
+    Boot Configuration Data (BCD) identifier: e63c6b12-f33c-11f1-baa2-eddfb41464d3
+    Recovery image location:   
+    Recovery image index:      0
+    Custom image location:     
+    Custom image index:        0
+    Windows RE Version:        10.0.26100.10247
+
+REAGENTC.EXE: Operation Successful.
+    
+
+identifier              {current}
+device                  partition=C:
+path                    \WINDOWS\system32\winload.efi
+recoverysequence        {e63c6b12-f33c-11f1-baa2-eddfb41464d3}
+recoveryenabled         Yes
+osdevice                partition=C:
+
+
+

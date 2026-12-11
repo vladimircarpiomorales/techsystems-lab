@@ -1,0 +1,9 @@
+PS C:\> foreach ($m in "Minimal","Network") { Remove-Item "HKLM:\SYSTEM\CurrentControlSet\Control\SafeBoot\$m\QEMU-GA","HKLM:\SYSTEM\CurrentControlSet\Control\SafeBoot\$m\vioser" -EA SilentlyContinue }
+bcdedit /enum | Select-String "description|safeboot"
+
+description             Windows Boot Manager
+description             Windows Server
+description             DSRM (una vez)
+safeboot                DsRepair
+
+

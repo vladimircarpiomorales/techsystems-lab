@@ -1,0 +1,25 @@
+PS C:\> $t = Get-ChildItem C:\JEA\Transcripts -Recurse -File | Where-Object { Select-String -Path $_.FullName -Pattern "does not belong" -Quiet } | Sort-Object LastWriteTime | Select-Object -Last 1
+"Transcripts de la sesión JEA: $((Get-ChildItem C:\JEA\Transcripts -Recurse -File).Count) (uno por cada conexión)"
+$t | Format-Table Name,Length -AutoSize
+Get-Content $t.FullName | Select-Object -Skip 1 -First 6
+Get-Content $t.FullName | Select-String -Pattern "CommandInvocation|ParameterBinding|does not belong"
+Transcripts de la sesión JEA: 31 (uno por cada conexión)
+
+Name                                                   Length
+----                                                   ------
+PowerShell_transcript.SRV1.tvJz0rxm.20261208171550.txt   1065
+
+
+Windows PowerShell transcript start
+Start time: 20261208171550
+Username: TECHSYSTEMS\portega
+RunAs User: WinRM Virtual Users\WinRM VA_26_TECHSYSTEMS_portega
+Configuration Name: TSSoporte
+Machine: SRV1 (Microsoft Windows NT 10.0.26100.0)
+
+PS>CommandInvocation(Restart-Service): "Restart-Service"
+>> TerminatingError(Restart-Service): "Cannot validate argument on parameter 'Name'. The argument "WinRM" does not 
+belong to the set "Spooler,W32Time" specified by the ValidateSet attribute. Supply an argument that is in the set and 
+then try the command again."
+
+

@@ -1,0 +1,18 @@
+PS C:\> Install-WindowsFeature System-Insights -IncludeManagementTools | Format-Table Success,RestartNeeded,ExitCode -AutoSize
+Get-InsightsCapability | Format-Table Name,State,Status,LastRunTime -AutoSize | Out-String -Width 200
+
+Success RestartNeeded ExitCode
+------- ------------- --------
+   True            No  Success
+
+
+
+Name                                  State   Status LastRunTime
+----                                  -----   ------ -----------
+CPU capacity forecasting              Enabled   None            
+Networking capacity forecasting       Enabled   None            
+Total storage consumption forecasting Enabled   None            
+Volume consumption forecasting        Enabled   None            
+
+
+

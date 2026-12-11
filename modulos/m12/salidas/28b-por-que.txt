@@ -1,0 +1,8 @@
+PS C:\> Get-NetFirewallPortFilter -Protocol TCP | Where-Object LocalPort -contains "80" | Get-NetFirewallRule -ErrorAction SilentlyContinue | Where-Object Enabled -eq True | ForEach-Object { [pscustomobject]@{Regla=$_.DisplayName; Remoto=($_ | Get-NetFirewallAddressFilter).RemoteAddress -join ","; Autenticacion=($_ | Get-NetFirewallSecurityFilter).Authentication} } | Format-Table -AutoSize
+
+Regla                                  Remoto        Autenticacion
+-----                                  ------        -------------
+Hyper-V Replica HTTP Listener (TCP-In) 192.168.80.22   NotRequired
+TS-Intranet-HTTP                       192.168.80.50      Required
+
+

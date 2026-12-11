@@ -1,0 +1,13 @@
+PS C:\> Enable-VMMigration
+Add-VMMigrationNetwork 192.168.80.0/24
+Set-VMHost -VirtualMachineMigrationAuthenticationType Kerberos -VirtualMachineMigrationPerformanceOption Compression -UseAnyNetworkForMigration $false
+Get-VMHost | Format-List VirtualMachineMigrationEnabled,VirtualMachineMigrationAuthenticationType,VirtualMachineMigrationPerformanceOption
+Get-NetFirewallRule -DisplayGroup "Hyper-V" | Where-Object DisplayName -like "*Migration*" | Format-Table DisplayName,Enabled -AutoSize
+
+
+VirtualMachineMigrationEnabled            : True
+VirtualMachineMigrationAuthenticationType : Kerberos
+VirtualMachineMigrationPerformanceOption  : Compression
+
+
+

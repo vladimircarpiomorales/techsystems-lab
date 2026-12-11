@@ -1,0 +1,76 @@
+PS C:\> Get-NetIPConfiguration -Detailed | Out-String -Width 160
+Get-NetRoute -AddressFamily IPv4 | Format-Table DestinationPrefix,NextHop,RouteMetric,ifIndex -AutoSize
+Get-NetNeighbor -AddressFamily IPv4 -State Reachable,Stale | Format-Table IPAddress,LinkLayerAddress,State -AutoSize
+Test-NetConnection dc1.techsystems.internal -Port 389 | Format-List ComputerName,RemoteAddress,RemotePort,TcpTestSucceeded
+Test-NetConnection www.debian.org -TraceRoute -Hops 3 | Format-List ComputerName,RemoteAddress,PingSucceeded,TraceRoute
+
+
+ComputerName                          : CLI
+InterfaceAlias                        : Ethernet
+InterfaceIndex                        : 6
+InterfaceDescription                  : Red Hat VirtIO Ethernet Adapter
+NetCompartment.CompartmentId          : 1
+NetCompartment.CompartmentDescription : Default Compartment
+NetAdapter.LinkLayerAddress           : 52-54-00-5A-CB-80
+NetAdapter.Status                     : Up
+NetProfile.Name                       : techsystems.internal
+NetProfile.NetworkCategory            : DomainAuthenticated
+NetProfile.IPv6Connectivity           : NoTraffic
+NetProfile.IPv4Connectivity           : Internet
+IPv6LinkLocalAddress                  : fe80::6b9b:d3c0:2aef:11df%6
+IPv4Address                           : 192.168.80.50
+IPv6DefaultGateway                    : 
+IPv4DefaultGateway                    : 192.168.80.1
+NetIPv6Interface.NlMTU                : 1500
+NetIPv4Interface.NlMTU                : 1500
+NetIPv6Interface.DHCP                 : Enabled
+NetIPv4Interface.DHCP                 : Enabled
+DNSServer                             : 192.168.80.10
+                                        192.168.80.11
+
+
+
+
+
+DestinationPrefix  NextHop      RouteMetric ifIndex
+-----------------  -------      ----------- -------
+255.255.255.255/32 0.0.0.0              256       6
+255.255.255.255/32 0.0.0.0              256       1
+224.0.0.0/4        0.0.0.0              256       6
+224.0.0.0/4        0.0.0.0              256       1
+192.168.80.255/32  0.0.0.0              256       6
+192.168.80.50/32   0.0.0.0              256       6
+192.168.80.0/24    0.0.0.0              256       6
+127.255.255.255/32 0.0.0.0              256       1
+127.0.0.1/32       0.0.0.0              256       1
+127.0.0.0/8        0.0.0.0              256       1
+0.0.0.0/0          192.168.80.1           0       6
+
+
+
+IPAddress     LinkLayerAddress      State
+---------     ----------------      -----
+192.168.80.22 52-54-00-DA-50-DA Reachable
+192.168.80.11 52-54-00-56-40-1D     Stale
+192.168.80.10 52-54-00-14-F9-00 Reachable
+192.168.80.1  52-54-00-20-F0-F7 Reachable
+
+
+
+
+ComputerName     : dc1.techsystems.internal
+RemoteAddress    : 192.168.80.10
+RemotePort       : 389
+TcpTestSucceeded : True
+
+
+
+
+
+ComputerName  : www.debian.org
+RemoteAddress : 128.31.0.62
+PingSucceeded : True
+TraceRoute    : {192.168.80.1, <router-casa>, <proveedor>}
+
+
+

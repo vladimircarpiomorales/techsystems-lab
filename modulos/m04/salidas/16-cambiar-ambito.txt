@@ -1,0 +1,9 @@
+PS C:\> New-ADGroup -Name GG-Temporal -GroupScope Global -Path "OU=Grupos,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Credential $c
+Set-ADGroup GG-Temporal -GroupScope DomainLocal -Credential $c
+Set-ADGroup : The request is not supported
+At line:2 char:1
++ Set-ADGroup GG-Temporal -GroupScope DomainLocal -Credential $c
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (GG-Temporal:ADGroup) [Set-ADGroup], ADException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:50,Microsoft.ActiveDirectory.Management.Commands.SetADGroup
+ 

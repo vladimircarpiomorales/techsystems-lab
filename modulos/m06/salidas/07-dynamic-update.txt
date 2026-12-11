@@ -1,0 +1,28 @@
+PS C:\> Get-DnsServerZone techsystems.internal | Format-List ZoneName,DynamicUpdate,IsDsIntegrated
+Get-DnsServerResourceRecord -ZoneName techsystems.internal -Name CLI | Format-List HostName,RecordType,Timestamp,TimeToLive,RecordData
+Import-Module ActiveDirectory; (Get-Acl "AD:DC=CLI,DC=techsystems.internal,CN=MicrosoftDNS,DC=DomainDnsZones,DC=techsystems,DC=internal").Access | Where-Object IdentityReference -like "*CLI*" | Format-Table IdentityReference,ActiveDirectoryRights,AccessControlType -AutoSize
+
+
+ZoneName       : techsystems.internal
+DynamicUpdate  : Secure
+IsDsIntegrated : True
+
+
+
+
+
+HostName   : CLI
+RecordType : A
+Timestamp  : 08/12/2026 11:00:00
+TimeToLive : 00:20:00
+RecordData : DnsServerResourceRecordA
+
+
+
+
+IdentityReference ActiveDirectoryRights AccessControlType
+----------------- --------------------- -----------------
+TECHSYSTEMS\CLI$             GenericAll             Allow
+
+
+

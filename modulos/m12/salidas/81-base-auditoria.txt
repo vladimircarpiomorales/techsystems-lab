@@ -1,0 +1,30 @@
+PS C:\> $x = "C:\Lab\TS-Base.xml"; Copy-Item C:\Windows\schemas\CodeIntegrity\ExamplePolicies\DefaultWindows_Audit.xml $x
+$id = Set-CIPolicyIdInfo -FilePath $x -PolicyName "TS-Base" -ResetPolicyID; $id
+Set-RuleOption -FilePath $x -Option 17   # Enabled:Allow Supplemental Policies
+([xml](Get-Content $x)).SiPolicy.Rules.Rule.Option
+$g = ([xml](Get-Content $x)).SiPolicy.PolicyID; $g | Set-Content C:\Lab\base-id.txt
+ConvertFrom-CIPolicy -XmlFilePath $x -BinaryFilePath "C:\Lab\$g.cip" | Out-Null
+CiTool --update-policy "C:\Lab\$g.cip" -json | ConvertFrom-Json | Format-List
+(CiTool -lp -json | ConvertFrom-Json).Policies | Where-Object FriendlyName -like "TS-*" | Format-Table FriendlyName,PolicyID,IsEnforced,IsAuthorized,IsOnDisk -AutoSize
+PolicyID = {90567372-3a70-4a48-a57b-98b90a627222}
+Enabled:Unsigned System Integrity Policy
+Enabled:Audit Mode
+Enabled:Advanced Boot Options Menu
+Enabled:UMCI
+Enabled:Inherit Default Policy
+Enabled:Update Policy No Reboot
+Enabled:Dynamic Code Security
+Enabled:Revoked Expired As Unsigned
+Enabled:Allow Supplemental Policies
+
+
+OperationResult : 0
+
+
+
+
+FriendlyName PolicyID                             IsEnforced IsAuthorized IsOnDisk
+------------ --------                             ---------- ------------ --------
+TS-Base      90567372-3a70-4a48-a57b-98b90a627222       True         True     True
+
+

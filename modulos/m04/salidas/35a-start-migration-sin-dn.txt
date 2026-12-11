@@ -1,0 +1,27 @@
+PS C:\> Start-ADServiceAccountMigration -Identity dmsa-informes -SupersededAccount svc-informes -Credential $c
+Get-ADServiceAccount dmsa-informes -Properties msDS-DelegatedMSAState,msDS-ManagedAccountPrecededByLink | Format-List Name,msDS-DelegatedMSAState,msDS-ManagedAccountPrecededByLink
+Get-ADUser svc-informes -Properties msDS-SupersededServiceAccountState,msDS-SupersededManagedAccountLink | Format-List Name,msDS-SupersededServiceAccountState,msDS-SupersededManagedAccountLink
+
+
+Name                              : dmsa-informes
+msDS-DelegatedMSAState            : 0
+msDS-ManagedAccountPrecededByLink : 
+
+
+
+
+
+Name                               : svc-informes
+msDS-SupersededServiceAccountState : 
+msDS-SupersededManagedAccountLink  : 
+
+
+
+Start-ADServiceAccountMigration : An operation error occurred.
+At line:1 char:265
++ ... ext -Force; Start-ADServiceAccountMigration -Identity dmsa-informes - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Start-ADServiceAccountMigration], ADException
+    + FullyQualifiedErrorId : ActiveDirectoryServer:8224,Microsoft.ActiveDirectory.Management.Commands.StartADServiceA 
+   ccountMigration
+ 

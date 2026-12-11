@@ -1,0 +1,46 @@
+PS C:\> winrm get winrm/config/service
+Get-ChildItem WSMan:\localhost\Shell | Format-Table Name,Value -AutoSize
+Get-NetTCPConnection -LocalPort 5985 -State Listen | Format-Table LocalAddress,LocalPort,State,OwningProcess -AutoSize
+Service
+    RootSDDL = O:NSG:BAD:P(A;;GA;;;BA)(A;;GR;;;IU)S:P(AU;FA;GA;;;WD)(AU;SA;GXGW;;;WD)
+    MaxConcurrentOperations = 4294967295
+    MaxConcurrentOperationsPerUser = 1500
+    EnumerationTimeoutms = 240000
+    MaxConnections = 300
+    MaxPacketRetrievalTimeSeconds = 120
+    AllowUnencrypted = false
+    Auth
+        Basic = false
+        Kerberos = true
+        Negotiate = true
+        Certificate = false
+        CredSSP = false
+        CbtHardeningLevel = Relaxed
+    DefaultPorts
+        HTTP = 5985
+        HTTPS = 5986
+    IPv4Filter = *
+    IPv6Filter = *
+    EnableCompatibilityHttpListener = false
+    EnableCompatibilityHttpsListener = false
+    CertificateThumbprint
+    AllowRemoteAccess = true
+
+
+Name                   Value     
+----                   -----     
+AllowRemoteShellAccess true      
+IdleTimeout            7200000   
+MaxConcurrentUsers     2147483647
+MaxShellRunTime        2147483647
+MaxProcessesPerShell   2147483647
+MaxMemoryPerShellMB    2147483647
+MaxShellsPerUser       2147483647
+
+
+
+LocalAddress LocalPort  State OwningProcess
+------------ ---------  ----- -------------
+::                5985 Listen             4
+
+

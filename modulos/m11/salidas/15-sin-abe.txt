@@ -1,0 +1,21 @@
+PS C:\> net use \\srv1\Departamentos /user:TECHSYSTEMS\portega Pa55w.rd | Out-Null
+Get-ChildItem \\srv1\Departamentos | Format-Table Name -AutoSize
+"--- entrar en Direccion:"; Get-ChildItem \\srv1\Departamentos\Direccion
+net use * /delete /y 2>&1 | Out-Null
+
+Name        
+----        
+Contabilidad
+Direccion   
+Soporte     
+
+
+--- entrar en Direccion:
+Get-ChildItem : Access to the path '\\srv1\Departamentos\Direccion' is denied.
+At line:3 char:29
++ ... - entrar en Direccion:"; Get-ChildItem \\srv1\Departamentos\Direccion
++                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : PermissionDenied: (\\srv1\Departamentos\Direccion:String) [Get-ChildItem], UnauthorizedA    ccessException
+    + FullyQualifiedErrorId : DirUnauthorizedAccessError,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+

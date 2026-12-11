@@ -1,0 +1,16 @@
+PS C:\> Get-DnsClientNrptRule | Format-Table Name,Namespace,DnsSecValidationRequired -AutoSize
+Get-DnsClientNrptRule | Remove-DnsClientNrptRule -Force
+Clear-DnsClientCache; Resolve-DnsName portal.socios.internal -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+
+Name                                   Namespace          DnsSecValidationRequired
+----                                   ---------          ------------------------
+{629BF78F-EEFF-45EC-8F45-41235608DD5B} {.socios.internal}                     True
+{8876FA64-0EB3-47E8-A2F3-15FCE7E77B65} {.tienda.internal}                     True
+
+
+
+Name                   Type IPAddress    
+----                   ---- ---------    
+portal.socios.internal    A 192.168.80.21
+
+

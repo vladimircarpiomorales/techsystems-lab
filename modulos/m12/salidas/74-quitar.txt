@@ -1,0 +1,7 @@
+PS C:\> $k = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\prueba.exe"
+(Get-Item $k).Property
+Remove-Item $k -Recurse; Remove-Item C:\Lab\prueba.exe
+Get-ProcessMitigation -Name prueba.exe | Select-Object -ExpandProperty ChildProcess | Format-List DisallowChildProcessCreation
+MitigationOptions
+MitigationAuditOptions
+EAFModules

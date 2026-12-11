@@ -1,0 +1,30 @@
+PS C:\> $d = Get-Disk | Where-Object SerialNumber -eq SRV1-D3
+$d | Set-Disk -IsOffline $false; $d | Initialize-Disk -PartitionStyle GPT
+$d | New-Partition -Size 10GB -DriveLetter R | Format-Volume -FileSystem ReFS -NewFileSystemLabel Resiliente | Out-Null
+Get-Volume E,R | Format-Table DriveLetter,FileSystemLabel,FileSystem,AllocationUnitSize,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+"--- reducir ReFS:"; Resize-Partition -DriveLetter R -Size 6GB
+"--- ampliar ReFS:"; Resize-Partition -DriveLetter R -Size 12GB; Get-Volume R | Format-Table DriveLetter,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+
+DriveLetter FileSystemLabel FileSystem AllocationUnitSize GB
+----------- --------------- ---------- ------------------ --
+          E Datos           NTFS                     4096  6
+          R Resiliente      ReFS                     4096 10
+
+
+--- reducir ReFS:
+--- ampliar ReFS:
+
+DriveLetter    GB
+-----------    --
+          R 11,94
+
+
+Resize-Partition : Not Supported
+Activity ID: {d2deac4a-8752-0001-4875-dfd25287dd01}
+At line:5 char:22
++ "--- reducir ReFS:"; Resize-Partition -DriveLetter R -Size 6GB
++                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (StorageWMI:ROOT/Microsoft/.../MSFT_Partition) [Resize-Partition], Cim 
+   Exception
+    + FullyQualifiedErrorId : StorageWMI 1,Resize-Partition
+ 

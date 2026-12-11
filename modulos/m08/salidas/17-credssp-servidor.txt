@@ -1,0 +1,17 @@
+PS C:\> Enable-WSManCredSSP -Role Server -Force
+Get-WSManCredSSP
+
+
+cfg               : http://schemas.microsoft.com/wbem/wsman/1/config/service/auth
+lang              : en-US
+Basic             : false
+Kerberos          : true
+Negotiate         : true
+Certificate       : false
+CredSSP           : true
+CbtHardeningLevel : Relaxed
+
+The machine is not configured to allow delegating fresh credentials. 
+This computer is configured to receive credentials from a remote client computer.
+
+

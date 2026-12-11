@@ -1,0 +1,70 @@
+PS C:\> Enable-ClusterStorageSpacesDirect -Confirm:$false -WarningAction Continue
+Get-StoragePool -IsPrimordial $false | Format-Table FriendlyName,OperationalStatus,HealthStatus,@{n="GB";e={[math]::Round($_.Size/1GB,2)}} -AutoSize
+Get-ClusterStorageSpacesDirect | Format-List State,CacheState,CacheModeHDD,CacheModeSSD
+Get-StorageSubSystem Cluster* | Get-PhysicalDisk | Sort-Object SerialNumber | Format-Table SerialNumber,Usage,MediaType,HealthStatus -AutoSize
+2026/12/08-23:43:43.682 Node SRV1: Disks not claimed - 4b65ee2f-b1c2-b073-8f87-06c7d435af40
+2026/12/08-23:43:43.685 Node SRV1: Disks not claimed - f0fc1933-f0a8-5ad6-2786-d73dfd869f60
+2026/12/08-23:43:43.685 Node SRV1: Disks not claimed - e42a8b5c-e7f0-769f-570a-a861f7b4869d
+2026/12/08-23:43:43.685 Node SRV1: Disks not claimed - 4bf3dc68-d660-a1a6-70f7-56c0cf8e5d2b
+2026/12/08-23:43:43.685 Node SRV1: Disks not claimed - e5e50f6a-a1a3-4a67-758d-423562ecc12e
+2026/12/08-23:43:43.685 Node SRV1: Disks not claimed - 1fd11de7-af74-f6d1-0805-4c66a96f4561
+2026/12/08-23:43:43.685 Node SRV2: Disks not claimed - f0fc1933-f0a8-5ad6-2786-d73dfd869f60
+2026/12/08-23:43:43.687 Node SRV2: Disks not claimed - 6f241f3c-eef6-7f1b-e68c-30383f2b36ca
+2026/12/08-23:43:43.687 Node SRV2: Disks not claimed - 157f0042-8825-5fb8-9732-e730551b19eb
+2026/12/08-23:43:43.687 Node SRV2: Disks not claimed - e5e50f6a-a1a3-4a67-758d-423562ecc12e
+2026/12/08-23:43:43.687 Node SRV2: Disks not claimed - d5aa0ee4-bacb-12b4-2255-c7afb20460de
+2026/12/08-23:43:43.687 Node SRV2: Disks not claimed - 1fd11de7-af74-f6d1-0805-4c66a96f4561
+2026/12/08-23:43:43.791 Disk number 3 ({71bbd902-a218-c057-acfe-b4fbe3b7d717}, friendly name 'QEMU QEMU HARDDISK') on node SRV1 has unsupported media type
+2026/12/08-23:43:43.791 Disk number 5 ({ecb7ef03-f0fe-1e5d-bc6b-de93577c06aa}, friendly name 'QEMU QEMU HARDDISK') on node SRV1 has unsupported media type
+2026/12/08-23:43:43.791 Disk number 2 ({14feb9a3-a5f7-bf6b-e0d0-0a7b1e758821}, friendly name 'QEMU QEMU HARDDISK') on node SRV1 has unsupported media type
+2026/12/08-23:43:43.793 Disk number 4 ({9627533f-1439-99e3-4317-2ec3bd992ce5}, friendly name 'QEMU QEMU HARDDISK') on node SRV1 has unsupported media type
+2026/12/08-23:43:43.795 Disk number 7 ({ab2246b2-3103-f71d-77d9-08de720c9412}, friendly name 'QEMU QEMU HARDDISK') on node SRV2 has unsupported media type
+2026/12/08-23:43:43.797 Disk number 8 ({11fdd86d-a7ab-5b58-ddcb-b0e8de4ec98f}, friendly name 'QEMU QEMU HARDDISK') on node SRV2 has unsupported media type
+2026/12/08-23:43:43.797 Disk number 9 ({a8eed776-816b-65ac-0669-38ac290de9f9}, friendly name 'QEMU QEMU HARDDISK') on node SRV2 has unsupported media type
+2026/12/08-23:43:43.797 Disk number 10 ({17c59c2f-f35f-da09-d528-18f2c3769804}, friendly name 'QEMU QEMU HARDDISK') on node SRV2 has unsupported media type
+Enable-ClusterStorageSpacesDirect : Disk eligibility failed. Review the List All Disks for Storage Spaces Direct test and verify all disks are of a supported Media Type of SSD or HDD. Run cluster 
+validation, including the Storage Spaces Direct tests, to verify the configuration
+At line:1 char:45
++ ... tinue'; & { Enable-ClusterStorageSpacesDirect -Confirm:$false -Warnin ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (MSCluster_StorageSpacesDirect:root/MSCLUSTER/...    ageSpacesDirect) [Enable-ClusterStorageSpacesDirect], CimException
+    + FullyQualifiedErrorId : HRESULT 0x80070032,Enable-ClusterStorageSpacesDirect
+ 
+Enable-ClusterStorageSpacesDirect : Failed to run CIM method EnableStorageSpacesDirect on the root/MSCLUSTER/MSCluster_StorageSpacesDirect CIM object.  The CIM method returned the following error 
+code: 50
+At line:1 char:45
++ ... tinue'; & { Enable-ClusterStorageSpacesDirect -Confirm:$false -Warnin ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidResult: (MSCluster_StorageSpacesDirect:String) [Enable-Clust    erStorageSpacesDirect], CimJobException
+    + FullyQualifiedErrorId : CimJob_EnableStorageSpacesDirect_50,Enable-ClusterStorageSpacesDire    ct
+ 
+Get-StoragePool : No MSFT_StoragePool objects found with property 'IsPrimordial' equal to 'False'.  Verify the value of the property and retry.
+At line:2 char:1
++ Get-StoragePool -IsPrimordial $false | Format-Table FriendlyName,Oper ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (False:Boolean) [Get-StoragePool], CimJobException
+    + FullyQualifiedErrorId : CmdletizationQuery_NotFound_IsPrimordial,Get-StoragePool
+ 
+
+
+State        : Disabled
+CacheState   : Enabled
+CacheModeHDD : ReadWrite
+CacheModeSSD : WriteOnly
+
+
+
+
+SerialNumber Usage       MediaType   HealthStatus
+------------ -----       ---------   ------------
+SRV1-D1      Auto-Select Unspecified Healthy     
+SRV1-D2      Auto-Select Unspecified Healthy     
+SRV1-D3      Auto-Select Unspecified Healthy     
+SRV1-D5      Auto-Select Unspecified Healthy     
+SRV2-D1      Auto-Select Unspecified Healthy     
+SRV2-D2      Auto-Select Unspecified Healthy     
+SRV2-D3      Auto-Select Unspecified Healthy     
+SRV2-D4      Auto-Select Unspecified Healthy     
+
+
+

@@ -1,0 +1,12 @@
+PS C:\> New-Service -Name AppWeb -BinaryPathName "C:\Windows\System32\svchost.exe -k netsvcs" -StartupType Manual | Out-Null
+sc.exe config AppWeb obj= "TECHSYSTEMS\gmsa-web$"
+Get-CimInstance Win32_Service -Filter "Name='AppWeb'" | Format-List Name,StartName,StartMode
+[SC] ChangeServiceConfig SUCCESS
+
+
+Name      : AppWeb
+StartName : TECHSYSTEMS\gmsa-web$
+StartMode : Manual
+
+
+

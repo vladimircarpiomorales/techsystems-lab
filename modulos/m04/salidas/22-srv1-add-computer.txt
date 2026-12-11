@@ -1,0 +1,7 @@
+PS C:\> Add-Computer -DomainName techsystems.internal -Credential $c -PassThru
+
+HasSucceeded ComputerName             
+------------ ------------             
+True         SRV1                     
+
+

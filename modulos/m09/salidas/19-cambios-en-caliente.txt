@@ -1,0 +1,32 @@
+PS C:\> "--- subir el máximo con la VM encendida:"; Set-VMMemory WEB01 -MaximumBytes 3GB; (Get-VMMemory WEB01).Maximum/1GB
+"--- bajar el mínimo:"; Set-VMMemory WEB01 -MinimumBytes 256MB; (Get-VMMemory WEB01).Minimum/1MB
+"--- desactivar dynamic memory en caliente:"; Set-VMMemory WEB01 -DynamicMemoryEnabled $false
+"--- cambiar el número de vCPU en caliente:"; Set-VMProcessor WEB01 -Count 1
+"--- prioridad (weight) de memoria:"; Set-VMMemory WEB01 -Priority 80; (Get-VMMemory WEB01).Priority
+--- subir el máximo con la VM encendida:
+3
+--- bajar el mínimo:
+256
+--- desactivar dynamic memory en caliente:
+--- cambiar el número de vCPU en caliente:
+--- prioridad (weight) de memoria:
+80
+Set-VMMemory : Failed to modify device 'Memory'.
+'WEB01' failed to modify device 'Memory'. (Virtual machine ID 903AF092-13B6-4845-BCA2-BA89791DCFEC)
+At line:3 char:47
++ ... memory en caliente:"; Set-VMMemory WEB01 -DynamicMemoryEnabled $false
++                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Set-VMMemory], VirtualizationException
+    + FullyQualifiedErrorId : InvalidState,Microsoft.HyperV.PowerShell.Commands.SetVMMemory
+ 
+Set-VMProcessor : Failed to modify device 'Processor'.
+Cannot change the number of processors now.
+'WEB01' failed to modify device 'Processor'. (Virtual machine ID 903AF092-13B6-4845-BCA2-BA89791DCFEC)
+Cannot change the number of processors of virtual machine 'WEB01' while it is running. (Virtual machine ID 
+903AF092-13B6-4845-BCA2-BA89791DCFEC)
+At line:4 char:47
++ ... mbiar el número de vCPU en caliente:"; Set-VMProcessor WEB01 -Count 1
++                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Set-VMProcessor], VirtualizationException
+    + FullyQualifiedErrorId : InvalidState,Microsoft.HyperV.PowerShell.Commands.SetVMProcessor
+ 

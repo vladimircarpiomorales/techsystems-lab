@@ -1,0 +1,26 @@
+PS C:\> Start-ClusterGroup FS-CLU1 | Format-Table Name,OwnerNode,State -AutoSize
+Get-ClusterGroup FS-CLU1 | Get-ClusterResource | Format-Table Name,ResourceType,State -AutoSize
+Get-ADComputer FS-CLU1 -Properties Description | Format-List DistinguishedName,Description
+
+Name    OwnerNode  State
+----    ---------  -----
+FS-CLU1 SRV2      Online
+
+
+
+Name                     ResourceType   State
+----                     ------------   -----
+Archivos                 Physical Disk Online
+File Server (\\FS-CLU1)  File Server   Online
+FS-CLU1                  Network Name  Online
+IP Address 192.168.80.31 IP Address    Online
+
+
+
+
+DistinguishedName : CN=FS-CLU1,OU=Servidores,OU=TechSystems,DC=techsystems,DC=internal
+Description       : Failover cluster virtual network name account
+
+
+
+

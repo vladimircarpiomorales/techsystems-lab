@@ -1,0 +1,21 @@
+PS C:\> New-DfsnRoot -Path \\techsystems.internal\Empresa -TargetPath \\SRV1.techsystems.internal\Empresa -Type DomainV2 -Description "Espacio de nombres de TechSystems" | Format-List Path,Type,State,TimeToLiveSec,Description
+New-DfsnRootTarget -Path \\techsystems.internal\Empresa -TargetPath \\SRV2.techsystems.internal\Empresa | Out-Null
+Get-DfsnRootTarget -Path \\techsystems.internal\Empresa | Format-Table Path,TargetPath,State,ReferralPriorityClass -AutoSize
+
+
+Path          : \\techsystems.internal\Empresa
+Type          : Domain V2
+State         : Online
+TimeToLiveSec : 300
+Description   : Espacio de nombres de TechSystems
+
+
+
+
+Path                           TargetPath                          State  ReferralPriorityClass
+----                           ----------                          -----  ---------------------
+\\techsystems.internal\Empresa \\SRV1.techsystems.internal\Empresa Online sitecost-normal      
+\\techsystems.internal\Empresa \\SRV2.techsystems.internal\Empresa Online sitecost-normal      
+
+
+

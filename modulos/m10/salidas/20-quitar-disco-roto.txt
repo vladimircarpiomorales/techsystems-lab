@@ -1,0 +1,33 @@
+PS C:\> $roto = Get-StoragePool Pool1 | Get-PhysicalDisk | Where-Object OperationalStatus -ne OK
+"--- Rapido (Simple) no tiene de dónde reconstruirse: se borra"
+Get-VirtualDisk Rapido | Format-Table FriendlyName,OperationalStatus,HealthStatus -AutoSize
+Remove-VirtualDisk Rapido -Confirm:$false
+Remove-PhysicalDisk -StoragePoolFriendlyName Pool1 -PhysicalDisks $roto -Confirm:$false
+Get-StoragePool Pool1 | Get-PhysicalDisk | Sort-Object SerialNumber | Format-Table SerialNumber,OperationalStatus,Usage -AutoSize
+Get-VirtualDisk | Format-Table FriendlyName,OperationalStatus,HealthStatus -AutoSize
+"M: " + (Get-Content M:\contrato.txt); "Q: " + (Get-Content Q:\contrato.txt)
+--- Rapido (Simple) no tiene de dónde reconstruirse: se borra
+
+FriendlyName OperationalStatus HealthStatus
+------------ ----------------- ------------
+Rapido       Degraded          Unhealthy   
+
+
+
+SerialNumber OperationalStatus Usage      
+------------ ----------------- -----      
+SRV1-D1      OK                Auto-Select
+SRV1-D2      OK                Auto-Select
+SRV1-D3      OK                Auto-Select
+SRV1-D5      OK                Auto-Select
+
+
+
+FriendlyName OperationalStatus HealthStatus
+------------ ----------------- ------------
+Paridad      OK                Healthy     
+Espejo       OK                Healthy     
+
+
+M: Contrato TechSystems 2026
+Q: Contrato TechSystems 2026

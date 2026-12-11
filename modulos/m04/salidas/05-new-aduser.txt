@@ -1,0 +1,17 @@
+PS C:\> New-ADUser -Name "Lucía Romero" -GivenName Lucía -Surname Romero -SamAccountName lromero -UserPrincipalName lromero@techsystems.internal -Path "OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal" -Department Contabilidad -Title "Técnica contable" -Office Madrid -AccountPassword $p -ChangePasswordAtLogon $true -Enabled $true -Credential $c
+Get-ADUser lromero -Properties Department,Title,Office,pwdLastSet,WhenCreated | Format-List Name,SamAccountName,UserPrincipalName,DistinguishedName,Enabled,Department,Title,Office,pwdLastSet,WhenCreated
+
+
+Name              : Lucía Romero
+SamAccountName    : lromero
+UserPrincipalName : lromero@techsystems.internal
+DistinguishedName : CN=Lucía Romero,OU=Usuarios,OU=Madrid,OU=TechSystems,DC=techsystems,DC=internal
+Enabled           : True
+Department        : Contabilidad
+Title             : Técnica contable
+Office            : Madrid
+pwdLastSet        : 0
+WhenCreated       : 08/12/2026 10:05:54
+
+
+

@@ -1,0 +1,16 @@
+PS C:\> $d = Get-Disk | Where-Object SerialNumber -eq SRV1-D2
+$d | Set-Disk -IsOffline $false
+$d | Initialize-Disk -PartitionStyle MBR
+1..5 | ForEach-Object { $d | New-Partition -Size 2GB | Out-Null }
+Get-Partition -DiskNumber $d.Number | Format-Table PartitionNumber,Type,MbrType,Size -AutoSize
+
+PartitionNumber Type            MbrType        Size
+--------------- ----            -------        ----
+              1 Logical               6  2147483648
+              2 Logical               6  2147483648
+              3 Logical               6  2147483648
+              0 XINT13 Extended      15 10735321088
+              4 Logical               6  2147483648
+              5 Logical               6  2147483648
+
+

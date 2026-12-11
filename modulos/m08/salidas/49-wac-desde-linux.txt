@@ -1,0 +1,8 @@
+lab@host:~$ curl -s -o /dev/null -w "sin -k: %{http_code} %{errormsg}\n" https://192.168.80.21/
+curl -sk -o /dev/null -w "con -k: HTTP %{http_code}\n" https://192.168.80.21/
+curl -sk https://192.168.80.21/ | grep -o -E "<title>[^<]*</title>|name=\"(username|password)\""
+sin -k: 000 SSL certificate problem: self-signed certificate
+con -k: HTTP 403
+<title>Sign in - Windows Admin Center</title>
+name="username"
+name="password"

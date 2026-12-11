@@ -1,0 +1,19 @@
+PS C:\> Get-ADReplicationSite -Filter * -Properties InterSiteTopologyGenerator | Format-Table Name,InterSiteTopologyGenerator -AutoSize; repadmin /bridgeheads
+
+Name     InterSiteTopologyGenerator                                                                       
+----     --------------------------                                                                       
+Madrid   CN=NTDS Settings,CN=DC1,CN=Servers,CN=Madrid,CN=Sites,CN=Configuration,DC=techsystems,DC=internal
+Valencia                                                                                                  
+
+
+
+
+Repadmin: running command /bridgeheads against full DC localhost
+Gathering topology from site Madrid (DC1.techsystems.internal):
+
+Bridgeheads for site Madrid (DC1.techsystems.internal):
+             Source Site    Local Bridge  Trns         Fail. Time    #    Status
+         ===============  ==============  ====  =================   ===  ========
+                Valencia             DC1    IP             (never)   0   The operation completed successfully.
+                 Configuration DomainDnsZones ForestDnsZones techsystems
+

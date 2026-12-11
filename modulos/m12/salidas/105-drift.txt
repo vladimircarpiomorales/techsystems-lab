@@ -1,0 +1,34 @@
+PS C:\> $s = "WindowsLogonDisableLockScreenAppNotifications"
+Set-ItemProperty HKLM:\SOFTWARE\Policies\Microsoft\Windows\System -Name DisableLockScreenAppNotifications -Value 0   # alguien lo cambia a mano
+Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer -Setting $s | Format-List Name,Value,@{n="Estado";e={$_.Compliance.Status}},@{n="Motivo";e={$_.Compliance.Reason}}
+Get-OSConfigDriftControl | Format-List
+"--- la corrección automática llega en el siguiente ciclo (RefreshPeriod); excepción documentada = valor propio:"
+Set-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer -Setting $s -Value 0
+Get-OSConfigDesiredConfiguration -Scenario SecurityBaseline\WindowsServer\2025\MemberServer -Setting $s | Format-List Name,Value,Default,@{n="Estado";e={$_.Compliance.Status}}
+
+
+Name   : WindowsLogonDisableLockScreenAppNotifications
+Value  : 0
+Estado : NotCompliant
+Motivo : 0 is not equal to 1
+
+
+
+
+
+IsEnabled     : True
+RefreshPeriod : 04:00:00
+
+
+
+--- la corrección automática llega en el siguiente ciclo (RefreshPeriod); excepción documentada = valor propio:
+Processed 1 out of 1 settings.
+
+
+Name    : WindowsLogonDisableLockScreenAppNotifications
+Value   : 0
+Default : 1
+Estado  : NotCompliant
+
+
+

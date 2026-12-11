@@ -1,0 +1,2 @@
+lab@host:~$ ssh -i /home/lab/.ssh/az802_ed25519 -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/home/lab/.ssh/known_hosts administrator@techsystems.internal@192.168.80.21 hostname
+ssh: connect to host 192.168.80.21 port 22: Connection timed out

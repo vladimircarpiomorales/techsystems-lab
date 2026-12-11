@@ -1,0 +1,10 @@
+PS C:\> foreach ($dep in "Ventas","Compras","RRHH") { New-Item -ItemType Directory Q:\Compartido\$dep -Force | Out-Null; Copy-Item C:\Windows\System32\*.exe Q:\Compartido\$dep\ }
+"{0:N0} ficheros, {1:N2} GB" -f (Get-ChildItem Q:\Compartido -Recurse -File).Count, ((Get-ChildItem Q:\Compartido -Recurse -File | Measure-Object Length -Sum).Sum/1GB)
+Get-Volume Q | Format-Table DriveLetter,@{n="GB";e={[math]::Round($_.Size/1GB,2)}},@{n="LibreGB";e={[math]::Round($_.SizeRemaining/1GB,2)}} -AutoSize
+1.860 ficheros, 0,63 GB
+
+DriveLetter   GB LibreGB
+-----------   -- -------
+          Q 7,98    7,32
+
+

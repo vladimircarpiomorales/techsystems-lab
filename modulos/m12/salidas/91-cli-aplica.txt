@@ -1,0 +1,18 @@
+PS C:\> gpupdate /target:computer /force | Out-Null
+Get-ItemProperty HKLM:\Software\Policies\Microsoft\Windows\System | Format-List EnableSmartScreen,ShellSmartScreenLevel
+Get-ItemProperty HKLM:\Software\Policies\Microsoft\Edge | Format-List SmartScreenEnabled,SmartScreenPuaEnabled
+
+
+EnableSmartScreen     : 1
+ShellSmartScreenLevel : Block
+
+
+
+
+
+SmartScreenEnabled    : 1
+SmartScreenPuaEnabled : 1
+
+
+
+

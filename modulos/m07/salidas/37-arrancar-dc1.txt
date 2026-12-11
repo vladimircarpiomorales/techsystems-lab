@@ -1,0 +1,18 @@
+PS C:\> Start-Service DHCPServer; Start-Sleep 30
+Get-DhcpServerv4Failover | Format-List Name,State,Mode
+Get-DhcpServerv4Lease -ScopeId 192.168.80.0 | Format-Table IPAddress,ClientId,HostName,AddressState -AutoSize
+
+
+Name  : DC1-SRV2
+State : Normal
+Mode  : LoadBalance
+
+
+
+
+IPAddress     ClientId          HostName                 AddressState     
+---------     --------          --------                 ------------     
+192.168.80.50 52-54-00-5a-cb-80 CLI.techsystems.internal ActiveReservation
+
+
+

@@ -1,0 +1,15 @@
+PS C:\> Clear-DnsClientCache; Resolve-DnsName intranet.techsystems.internal -DnsOnly | Format-Table Name,Type,IPAddress -AutoSize
+Resolve-DnsName www.techsystems.internal -DnsOnly | Format-Table Name,Type,NameHost,IPAddress -AutoSize
+
+Name                          Type IPAddress    
+----                          ---- ---------    
+intranet.techsystems.internal    A 192.168.80.22
+
+
+
+Name                           Type NameHost                      IPAddress    
+----                           ---- --------                      ---------    
+www.techsystems.internal      CNAME intranet.techsystems.internal              
+intranet.techsystems.internal     A                               192.168.80.22
+
+

@@ -1,0 +1,2 @@
+PS C:\> $g = Get-Content C:\Lab\base-id.txt; $x = "C:\Lab\TS-Supl-Lab.xml"
+error: guest agent command failed: unable to execute QEMU agent command 'guest-exec': Failed to execute helper program (Invalid argument)

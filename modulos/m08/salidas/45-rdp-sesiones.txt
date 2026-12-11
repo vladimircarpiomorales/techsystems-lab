@@ -1,0 +1,18 @@
+PS C:\> qwinsta
+Get-WinEvent -LogName "Microsoft-Windows-TerminalServices-LocalSessionManager/Operational" -MaxEvents 4 | Format-Table TimeCreated,Id,Message -Wrap | Out-String -Width 150
+ SESSIONNAME               USERNAME                 ID  STATE   TYPE        DEVICE 
+>services                                            0  Disc                        
+ console                                             1  Conn                        
+                                                     3  Down                        
+ 31c5ce94259d4006a9e4                            65536  Listen                      
+ rdp-tcp                                         65537  Listen                      
+
+TimeCreated         Id Message                                                                                                       
+-----------         -- -------                                                                                                       
+08/12/2026 17:29:14 40 Session 2 has been disconnected, reason code 12                                                               
+08/12/2026 17:29:14 36 An error occurred when transitioning from CsrConnected in response to EvCsrInitialized. (ErrorCode 0x80004005)
+08/12/2026 17:28:22 40 Session 3 has been disconnected, reason code 2147942464                                                       
+08/12/2026 17:28:14 40 Session 2 has been disconnected, reason code 2147500036                                                       
+
+
+
