@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="Los cinco roles FSMO. Dos son del forest: Schema master y Domain naming master. Tres son de cada domain: PDC emulator, RID master e Infrastructure master. En el lab todos están en DC1; se transfieren el PDC emulator y el RID master a DC2 con una transferencia ordenada y después se devuelven a DC1. Si el titular se pierde para siempre, se hace seize desde otro DC."><style>
+.fg-t{fill:#1d1d1b;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:13.5px}
+.fg-t2{fill:#5c5c58;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:12.5px}
+.fg-m{font-family:"JetBrains Mono",Consolas,monospace}.fg-peq{font-size:12px}.fg-tit{font-weight:600}.fg-gordo{font-size:30px}
+.fg-ok{fill:#15803d}.fg-mal{fill:#b91c1c}.fg-aviso{fill:#b45309}
+.fg-caja{fill:#ffffff;stroke:#c8c8c2;stroke-width:1.5}.fg-caja2{fill:#f0f0ee;stroke:#c8c8c2;stroke-width:1.5}
+.fg-resalte{fill:#e8f0fa;stroke:#0b5cad;stroke-width:1.5}.fg-resalte-suave{fill:#e8f0fa}
+.fg-borde-mal{stroke:#b91c1c;stroke-dasharray:5 4}.fg-tachada{opacity:.6}.fg-linea{stroke:#c8c8c2;stroke-width:1.2}
+.fg-cruz{stroke:#b91c1c;stroke-width:2}.fg-fl{stroke:#0b5cad;stroke-width:2;fill:none}
+.fg-fl2{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}.fg-fl-mal{stroke:#b91c1c;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fg-fl-ok{stroke:#15803d;stroke-width:2;fill:none}.fg-punta{fill:#0b5cad}.fg-punta2{fill:#b45309}.fg-punta-mal{fill:#b91c1c}.fg-punta-ok{fill:#15803d}
+</style><rect width="100%" height="100%" fill="#f7f7f5"/>
+<defs><marker id="f2b-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker><marker id="f2b-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta2"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">Los cinco roles FSMO y cómo se mueven</text>
+<text x="20" y="46" class="fg-t2 fg-peq">Línea continua = transferencia (los dos DC vivos). Rayas = seize (el titular no vuelve).</text>
+<rect x="14" y="58" width="732" height="116" rx="8" class="fg-resalte-suave" opacity="0.5"/>
+<text x="24" y="80" class="fg-t fg-tit">Uno por forest</text>
+<rect x="40" y="94" width="320" height="64" rx="8" class="fg-caja"/><text x="200" y="118" text-anchor="middle" class="fg-t fg-tit fg-m">Schema master</text><text x="200" y="138" text-anchor="middle" class="fg-t2 fg-peq">único DC que cambia el schema</text>
+<rect x="400" y="94" width="320" height="64" rx="8" class="fg-caja"/><text x="560" y="118" text-anchor="middle" class="fg-t fg-tit fg-m">Domain naming master</text><text x="560" y="138" text-anchor="middle" class="fg-t2 fg-peq">añade y quita domains del forest</text>
+<rect x="14" y="184" width="732" height="116" rx="8" class="fg-resalte-suave" opacity="0.5"/>
+<text x="24" y="206" class="fg-t fg-tit">Uno por domain</text>
+<rect x="30" y="220" width="220" height="64" rx="8" class="fg-caja"/><text x="140" y="244" text-anchor="middle" class="fg-t fg-tit fg-m">PDC emulator</text><text x="140" y="264" text-anchor="middle" class="fg-t2 fg-peq">hora, contraseñas, GPO</text>
+<rect x="270" y="220" width="220" height="64" rx="8" class="fg-caja"/><text x="380" y="244" text-anchor="middle" class="fg-t fg-tit fg-m">RID master</text><text x="380" y="264" text-anchor="middle" class="fg-t2 fg-peq">reparte bloques de RID</text>
+<rect x="510" y="220" width="220" height="64" rx="8" class="fg-caja"/><text x="620" y="244" text-anchor="middle" class="fg-t fg-tit fg-m">Infrastructure master</text><text x="620" y="264" text-anchor="middle" class="fg-t2 fg-peq">referencias entre domains</text>
+<rect x="40" y="318" width="200" height="60" rx="8" class="fg-resalte"/><text x="140" y="342" text-anchor="middle" class="fg-t fg-tit fg-m">DC1</text><text x="140" y="362" text-anchor="middle" class="fg-t2 fg-peq">titular de origen</text>
+<rect x="520" y="318" width="200" height="60" rx="8" class="fg-caja"/><text x="620" y="342" text-anchor="middle" class="fg-t fg-tit fg-m">DC2</text><text x="620" y="362" text-anchor="middle" class="fg-t2 fg-peq">destino de la transferencia</text>
+<line x1="242" y1="338" x2="516" y2="338" class="fg-fl" marker-end="url(#f2b-a)"/>
+<text x="380" y="330" text-anchor="middle" class="fg-t fg-peq fg-m">Move-AD…Role</text>
+<line x1="244" y1="362" x2="516" y2="362" class="fg-fl2" marker-end="url(#f2b-b)"/>
+<text x="380" y="378" text-anchor="middle" class="fg-t2 fg-peq">seize: DC1 no responde, DC2 se lo queda</text>
+</svg>

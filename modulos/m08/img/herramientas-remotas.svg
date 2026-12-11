@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="Mapa de herramientas de gestión remota en TechSystems. PowerShell remoting por WinRM, puerto 5985 en HTTP o 5986 en HTTPS, va de DC1 a todos los servidores y a CLI. SSH, puerto 22, va del portátil Linux del administrador a SRV1. RDP, puerto 3389 con NLA, va a SRV2 para Soporte. Windows Admin Center, puerto 443 en SRV1, es la consola web que a su vez administra los nodos por WinRM."><style>
+.fg-t{fill:#1d1d1b;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:13.5px}
+.fg-t2{fill:#5c5c58;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:12.5px}
+.fg-m{font-family:"JetBrains Mono",Consolas,monospace}.fg-peq{font-size:12px}.fg-tit{font-weight:600}.fg-gordo{font-size:30px}
+.fg-ok{fill:#15803d}.fg-mal{fill:#b91c1c}.fg-aviso{fill:#b45309}
+.fg-caja{fill:#ffffff;stroke:#c8c8c2;stroke-width:1.5}.fg-caja2{fill:#f0f0ee;stroke:#c8c8c2;stroke-width:1.5}
+.fg-resalte{fill:#e8f0fa;stroke:#0b5cad;stroke-width:1.5}.fg-resalte-suave{fill:#e8f0fa}
+.fg-borde-mal{stroke:#b91c1c;stroke-dasharray:5 4}.fg-tachada{opacity:.6}.fg-linea{stroke:#c8c8c2;stroke-width:1.2}
+.fg-cruz{stroke:#b91c1c;stroke-width:2}.fg-fl{stroke:#0b5cad;stroke-width:2;fill:none}
+.fg-fl2{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}.fg-fl-mal{stroke:#b91c1c;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fg-fl-ok{stroke:#15803d;stroke-width:2;fill:none}.fg-punta{fill:#0b5cad}.fg-punta2{fill:#b45309}.fg-punta-mal{fill:#b91c1c}.fg-punta-ok{fill:#15803d}
+</style><rect width="100%" height="100%" fill="#f7f7f5"/>
+<defs><marker id="hr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">Herramientas remotas: quién va a quién y por qué puerto</text>
+<text x="20" y="46" class="fg-t2 fg-peq">Cada una tiene su puerto, su autenticación y su uso.</text>
+<rect x="20" y="70" width="160" height="90" rx="8" class="fg-caja2"/><text x="100" y="94" text-anchor="middle" class="fg-t fg-peq fg-m">DC1</text><text x="100" y="112" text-anchor="middle" class="fg-t2 fg-peq">consola del</text><text x="100" y="128" text-anchor="middle" class="fg-t2 fg-peq">administrador</text>
+<rect x="20" y="210" width="160" height="90" rx="8" class="fg-caja2"/><text x="100" y="234" text-anchor="middle" class="fg-t fg-peq fg-m">Portátil Debian</text><text x="100" y="252" text-anchor="middle" class="fg-t2 fg-peq">192.168.80.1</text><text x="100" y="268" text-anchor="middle" class="fg-t2 fg-peq">ssh, FreeRDP, curl</text>
+<rect x="20" y="350" width="160" height="90" rx="8" class="fg-caja2"/><text x="100" y="374" text-anchor="middle" class="fg-t fg-peq fg-m">Soporte</text><text x="100" y="392" text-anchor="middle" class="fg-t2 fg-peq">portega, aruiz</text><text x="100" y="408" text-anchor="middle" class="fg-t2 fg-peq">GG-Soporte</text>
+<rect x="470" y="70" width="270" height="76" rx="8" class="fg-resalte"/><text x="605" y="92" text-anchor="middle" class="fg-t fg-peq fg-m">DC2 · SRV1 · SRV2 · CLI</text><text x="605" y="112" text-anchor="middle" class="fg-t2 fg-peq">WinRM (PowerShell remoting)</text><text x="605" y="128" text-anchor="middle" class="fg-t2 fg-peq">Kerberos o NTLM, contenido cifrado</text>
+<rect x="470" y="160" width="270" height="76" rx="8" class="fg-caja2"/><text x="605" y="182" text-anchor="middle" class="fg-t fg-peq fg-m">SRV1 · Windows Admin Center</text><text x="605" y="202" text-anchor="middle" class="fg-t2 fg-peq">consola web, login por formulario</text><text x="605" y="218" text-anchor="middle" class="fg-t2 fg-peq">gateway: administra por WinRM</text>
+<rect x="470" y="250" width="270" height="76" rx="8" class="fg-caja2"/><text x="605" y="272" text-anchor="middle" class="fg-t fg-peq fg-m">SRV1 · OpenSSH Server</text><text x="605" y="292" text-anchor="middle" class="fg-t2 fg-peq">clave en administrators_authorized_keys</text><text x="605" y="308" text-anchor="middle" class="fg-t2 fg-peq">shell: PowerShell 5.1</text>
+<rect x="470" y="340" width="270" height="76" rx="8" class="fg-caja2"/><text x="605" y="362" text-anchor="middle" class="fg-t fg-peq fg-m">SRV2 · Remote Desktop</text><text x="605" y="382" text-anchor="middle" class="fg-t2 fg-peq">NLA + TLS</text><text x="605" y="398" text-anchor="middle" class="fg-t2 fg-peq">GG-Soporte en Remote Desktop Users</text>
+<line x1="184" y1="105" x2="466" y2="105" class="fg-fl" marker-end="url(#hr-a)"/>
+<text x="325" y="96" text-anchor="middle" class="fg-t fg-peq fg-m">WinRM 5985 / 5986 (TLS)</text>
+<line x1="184" y1="245" x2="466" y2="288" class="fg-fl" marker-end="url(#hr-a)"/>
+<text x="318" y="262" text-anchor="middle" class="fg-t fg-peq fg-m">SSH 22</text>
+<line x1="184" y1="232" x2="466" y2="205" class="fg-fl" marker-end="url(#hr-a)"/>
+<text x="318" y="204" text-anchor="middle" class="fg-t fg-peq fg-m">HTTPS 443</text>
+<line x1="184" y1="385" x2="466" y2="380" class="fg-fl" marker-end="url(#hr-a)"/>
+<text x="325" y="372" text-anchor="middle" class="fg-t fg-peq fg-m">RDP 3389</text>
+<text x="20" y="476" class="fg-t fg-peq">Un servidor nuevo: WinRM ya viene activo en Windows Server; en Windows 11 hay que usar Enable-PSRemoting.</text>
+<text x="20" y="496" class="fg-t2 fg-peq">La regla de SSH solo está en Private; WAC no viene instalado: se descarga e instala aparte.</text>
+</svg>

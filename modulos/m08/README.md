@@ -22,6 +22,20 @@ Un guion, [`practica-m08.sh`](practica-m08.sh), con las fases `remoting`, `doble
 7. **OpenSSH** en SRV1: `sshd`, regla de firewall, clave pública desde el host Linux y PowerShell como shell.
 8. **RDP** en SRV2 (cerrado y abierto) y **Windows Admin Center** en SRV1, con el servicio en el puerto 443.
 
+## Esquemas
+
+![El double hop DC1 → SRV1 → DC2: SRV1 no tiene TGT, y los tres arreglos con lo bueno y lo malo de cada uno](img/doble-salto.svg)
+
+*El double hop DC1 → SRV1 → DC2: SRV1 no tiene TGT, y los tres arreglos con lo bueno y lo malo de cada uno*
+
+![JEA en SRV1: GG-Soporte entra por el endpoint TSSoporte (.pssc), el rol Soporte (.psrc) define lo visible y los comandos corren con una cuenta virtual](img/jea.svg)
+
+*JEA en SRV1: GG-Soporte entra por el endpoint TSSoporte (.pssc), el rol Soporte (.psrc) define lo visible y los comandos corren con una cuenta virtual*
+
+![Mapa de herramientas de gestión remota de TechSystems: WinRM, SSH, RDP y WAC, con su puerto y quién va a quién](img/herramientas-remotas.svg)
+
+*Mapa de herramientas de gestión remota de TechSystems: WinRM, SSH, RDP y WAC, con su puerto y quién va a quién*
+
 ## Salidas reales
 
 Double hop: el primer salto funciona, el segundo no

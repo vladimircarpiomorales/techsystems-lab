@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" role="img" aria-label="La cadena de discos de WEB01 y APP01. La base ws2025-core.vhdx es un disco dinámico de solo lectura. De ella cuelgan los differencing disks WEB01.vhdx y APP01.vhdx. Cada checkpoint de WEB01 añade un fichero avhdx hijo del anterior, y la VM escribe en el último. A la derecha, qué hace cada operación: modificar el padre rompe a todos los hijos; Remove-VMSnapshot funde el avhdx en su padre; Merge-VHD funde un hijo en su padre y el hijo desaparece; Export-VM copia la cadena entera y falla con Access denied si el padre es de solo lectura; Move-VM con IncludeStorage no lleva el padre, mientras que Hyper-V Replica sí copia la cadena completa."><style>
+.fg-t{fill:#1d1d1b;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:13.5px}
+.fg-t2{fill:#5c5c58;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:12.5px}
+.fg-m{font-family:"JetBrains Mono",Consolas,monospace}.fg-peq{font-size:12px}.fg-tit{font-weight:600}.fg-gordo{font-size:30px}
+.fg-ok{fill:#15803d}.fg-mal{fill:#b91c1c}.fg-aviso{fill:#b45309}
+.fg-caja{fill:#ffffff;stroke:#c8c8c2;stroke-width:1.5}.fg-caja2{fill:#f0f0ee;stroke:#c8c8c2;stroke-width:1.5}
+.fg-resalte{fill:#e8f0fa;stroke:#0b5cad;stroke-width:1.5}.fg-resalte-suave{fill:#e8f0fa}
+.fg-borde-mal{stroke:#b91c1c;stroke-dasharray:5 4}.fg-tachada{opacity:.6}.fg-linea{stroke:#c8c8c2;stroke-width:1.2}
+.fg-cruz{stroke:#b91c1c;stroke-width:2}.fg-fl{stroke:#0b5cad;stroke-width:2;fill:none}
+.fg-fl2{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}.fg-fl-mal{stroke:#b91c1c;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fg-fl-ok{stroke:#15803d;stroke-width:2;fill:none}.fg-punta{fill:#0b5cad}.fg-punta2{fill:#b45309}.fg-punta-mal{fill:#b91c1c}.fg-punta-ok{fill:#15803d}
+</style><rect width="100%" height="100%" fill="#f7f7f5"/>
+<defs><marker id="cd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">La cadena de discos: base, differencing y checkpoints</text>
+<text x="20" y="44" class="fg-t2 fg-peq">Las flechas van del hijo al padre: lo que no está en el hijo se lee del padre.</text>
+
+<rect x="20" y="62" width="270" height="52" rx="8" class="fg-resalte"/>
+<text x="155" y="83" text-anchor="middle" class="fg-t fg-peq fg-m">ws2025-core.vhdx</text>
+<text x="155" y="101" text-anchor="middle" class="fg-t2 fg-peq">Dynamic · solo lectura</text>
+<rect x="20" y="150" width="130" height="52" rx="8" class="fg-caja"/>
+<text x="85" y="171" text-anchor="middle" class="fg-t fg-peq fg-m">WEB01.vhdx</text>
+<text x="85" y="189" text-anchor="middle" class="fg-t2 fg-peq">Differencing</text>
+<rect x="160" y="150" width="130" height="52" rx="8" class="fg-caja"/>
+<text x="225" y="171" text-anchor="middle" class="fg-t fg-peq fg-m">APP01.vhdx</text>
+<text x="225" y="189" text-anchor="middle" class="fg-t2 fg-peq">Differencing</text>
+<line x1="85" y1="150" x2="85" y2="116" class="fg-fl" marker-end="url(#cd-a)"/>
+<line x1="225" y1="150" x2="225" y2="116" class="fg-fl" marker-end="url(#cd-a)"/>
+<text x="225" y="226" text-anchor="middle" class="fg-t2 fg-peq">su propia cadena,</text>
+<text x="225" y="242" text-anchor="middle" class="fg-t2 fg-peq">mismo padre</text>
+
+<rect x="20" y="240" width="130" height="52" rx="8" class="fg-caja"/>
+<text x="85" y="261" text-anchor="middle" class="fg-t fg-peq fg-m">.avhdx</text>
+<text x="85" y="279" text-anchor="middle" class="fg-t2 fg-peq">1.er checkpoint</text>
+<rect x="20" y="326" width="130" height="52" rx="8" class="fg-caja"/>
+<text x="85" y="347" text-anchor="middle" class="fg-t fg-peq fg-m">.avhdx</text>
+<text x="85" y="365" text-anchor="middle" class="fg-t2 fg-peq">2.º checkpoint</text>
+<rect x="20" y="412" width="130" height="52" rx="8" class="fg-resalte"/>
+<text x="85" y="433" text-anchor="middle" class="fg-t fg-peq fg-m">WEB01 (VM)</text>
+<text x="85" y="451" text-anchor="middle" class="fg-t2 fg-peq">escribe aquí</text>
+<line x1="85" y1="240" x2="85" y2="204" class="fg-fl" marker-end="url(#cd-a)"/>
+<line x1="85" y1="326" x2="85" y2="294" class="fg-fl" marker-end="url(#cd-a)"/>
+<line x1="85" y1="412" x2="85" y2="380" class="fg-fl" marker-end="url(#cd-a)"/>
+
+<rect x="310" y="62" width="430" height="66" rx="10" class="fg-caja"/>
+<text x="324" y="84" class="fg-t fg-peq fg-mal fg-tit">Modificar el padre</text>
+<text x="324" y="102" class="fg-t fg-peq">Rompe a TODOS los hijos (WEB01, APP01…)</text>
+<text x="324" y="119" class="fg-t2 fg-peq">Por eso va de solo lectura</text>
+<rect x="310" y="134" width="430" height="64" rx="10" class="fg-caja"/>
+<text x="324" y="156" class="fg-t fg-peq fg-m">Remove-VMSnapshot</text>
+<text x="324" y="174" class="fg-t fg-peq">Funde el .avhdx en su padre (merge en segundo plano)</text>
+<text x="324" y="190" class="fg-t2 fg-peq">Nunca se borran los .avhdx a mano</text>
+<rect x="310" y="210" width="430" height="64" rx="10" class="fg-caja"/>
+<text x="324" y="232" class="fg-t fg-peq fg-m">Merge-VHD -Path hijo -DestinationPath padre</text>
+<text x="324" y="250" class="fg-t fg-peq">El hijo desaparece</text>
+<text x="324" y="266" class="fg-t2 fg-peq">El padre queda Dynamic y sin ParentPath</text>
+<rect x="310" y="286" width="430" height="80" rx="10" class="fg-caja"/>
+<text x="324" y="308" class="fg-t fg-peq fg-m">Export-VM</text>
+<text x="324" y="326" class="fg-t fg-peq">Copia la cadena ENTERA: diferencial + padre</text>
+<text x="324" y="342" class="fg-t2 fg-peq">y .vmcx, .vmgs y .VMRS (este, si la VM estaba encendida)</text>
+<text x="324" y="358" class="fg-t fg-peq fg-mal">Padre de solo lectura: Access denied (0x80070005)</text>
+<rect x="310" y="378" width="430" height="86" rx="10" class="fg-caja"/>
+<text x="324" y="400" class="fg-t fg-peq fg-m">Move-VM -IncludeStorage</text>
+<text x="324" y="418" class="fg-t fg-peq fg-mal">NO lleva el padre: copiarlo a la MISMA ruta</text>
+<text x="324" y="438" class="fg-t fg-peq">Hyper-V Replica sí copia la cadena entera</text>
+<text x="324" y="454" class="fg-t2 fg-peq">(también el padre, en V:\Replica del servidor de réplica)</text>
+</svg>

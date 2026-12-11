@@ -22,6 +22,20 @@ Un guion, [`practica-m10.sh`](practica-m10.sh), con las fases `discos`, `spaces`
    altamente disponible (`VMHA01`), live migration, un apagón real de un nodo y un file share witness.
 8. **S2D**: se deshace `Pool1`, se activa S2D y se crea el volumen `Vol-S2D`, con modo mantenimiento.
 
+## Esquemas
+
+![De los discos al volumen: las capas de Storage Spaces con Simple, Mirror y Parity](img/m10-capas-storage.svg)
+
+*De los discos al volumen: las capas de Storage Spaces con Simple, Mirror y Parity*
+
+![El clúster CLU1: iSCSI de DC2, CSV, witness y el apagón de SRV2 con sus dos relojes](img/m10-cluster-clu1.svg)
+
+*El clúster CLU1: iSCSI de DC2, CSV, witness y el apagón de SRV2 con sus dos relojes*
+
+![Storage Spaces Direct: discos locales, un pool y una copia por nodo](img/m10-s2d-nodos.svg)
+
+*Storage Spaces Direct: discos locales, un pool y una copia por nodo*
+
 ## Salidas reales
 
 Tres virtual disks con protección distinta sobre el mismo pool

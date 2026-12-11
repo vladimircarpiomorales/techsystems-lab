@@ -23,6 +23,20 @@ Un guion, [`practica-m14.sh`](practica-m14.sh), con las fases `rendimiento`, `ev
 8. **Replicación**: avería por firewall, objetos *lingering* y un DFSR parado que descuadra SYSVOL.
 9. **Arranque** (WinRE, `ntbtlog`, volcados) y **Windows Update** por GPO.
 
+## Esquemas
+
+![Suscripción collector-initiated: SRV1 conecta con CLI y DC2; el puerto 80 por defecto frente al 5985](img/m14-suscripcion-wec.svg)
+
+*Suscripción collector-initiated: SRV1 conecta con CLI y DC2; el puerto 80 por defecto frente al 5985*
+
+![Jerarquía de hora: pool NTP a DC1 (PDC) a DC2 a miembros, con los límites de 48 horas y sin límite](img/m14-jerarquia-hora.svg)
+
+*Jerarquía de hora: pool NTP a DC1 (PDC) a DC2 a miembros, con los límites de 48 horas y sin límite*
+
+![Cuatro caminos para recuperar objetos: Recycle Bin, instantánea con dsamain, restauración no autoritativa y autoritativa con +100000](img/m14-recuperar-objetos.svg)
+
+*Cuatro caminos para recuperar objetos: Recycle Bin, instantánea con dsamain, restauración no autoritativa y autoritativa con +100000*
+
 ## Salidas reales
 
 La suscripción de eventos llega por el puerto 80, no por el 5985

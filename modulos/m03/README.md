@@ -25,6 +25,20 @@ la práctica.
      **selective authentication**.
 5. **Limpieza** (fase `limpiar`): se borran el trust y el forwarder, y SRV1 vuelve a su instantánea `fin-m02`.
 
+## Esquemas
+
+![TechSystems con dos sites: Madrid (192.168.80.0/24, DC1) y Valencia (192.168.90.0/24, DC2 y RODC1), unidos por el site link MAD-VLC](img/sites-madrid-valencia.svg)
+
+*TechSystems con dos sites: Madrid (192.168.80.0/24, DC1) y Valencia (192.168.90.0/24, DC2 y RODC1), unidos por el site link MAD-VLC*
+
+![Los tipos de trust dentro y entre forests: parent-child, tree-root, shortcut, forest trust y external](img/trust-tipos.svg)
+
+*Los tipos de trust dentro y entre forests: parent-child, tree-root, shortcut, forest trust y external*
+
+![El lab de DataCorp: dos forests con un forest trust bidireccional y un conditional forwarder en cada sentido](img/forest-trust-datacorp.svg)
+
+*El lab de DataCorp: dos forests con un forest trust bidireccional y un conditional forwarder en cada sentido*
+
 ## Salidas reales
 
 Madrid y Valencia con su subnet ([`salidas/05-subnets.txt`](salidas/05-subnets.txt)) y DC2 ya en Valencia

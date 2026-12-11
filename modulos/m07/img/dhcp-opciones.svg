@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-label="Precedencia de las opciones DHCP: de menos a más específico, servidor, scope, policy y reservation; gana el más específico. Ejemplos del lab: servidor con opciones 6 y 15, scope con 3 y 51 de 28800 segundos, policy Portatiles con 51 de 7200 segundos y 15 portatiles.techsystems.internal, y reservation de CLI sin opciones propias."><style>
+.fg-t{fill:#1d1d1b;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:13.5px}
+.fg-t2{fill:#5c5c58;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:12.5px}
+.fg-m{font-family:"JetBrains Mono",Consolas,monospace}.fg-peq{font-size:12px}.fg-tit{font-weight:600}.fg-gordo{font-size:30px}
+.fg-ok{fill:#15803d}.fg-mal{fill:#b91c1c}.fg-aviso{fill:#b45309}
+.fg-caja{fill:#ffffff;stroke:#c8c8c2;stroke-width:1.5}.fg-caja2{fill:#f0f0ee;stroke:#c8c8c2;stroke-width:1.5}
+.fg-resalte{fill:#e8f0fa;stroke:#0b5cad;stroke-width:1.5}.fg-resalte-suave{fill:#e8f0fa}
+.fg-borde-mal{stroke:#b91c1c;stroke-dasharray:5 4}.fg-tachada{opacity:.6}.fg-linea{stroke:#c8c8c2;stroke-width:1.2}
+.fg-cruz{stroke:#b91c1c;stroke-width:2}.fg-fl{stroke:#0b5cad;stroke-width:2;fill:none}
+.fg-fl2{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}.fg-fl-mal{stroke:#b91c1c;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fg-fl-ok{stroke:#15803d;stroke-width:2;fill:none}.fg-punta{fill:#0b5cad}.fg-punta2{fill:#b45309}.fg-punta-mal{fill:#b91c1c}.fg-punta-ok{fill:#15803d}
+</style><rect width="100%" height="100%" fill="#f7f7f5"/>
+<defs><marker id="pr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">Precedencia de las opciones DHCP</text>
+<text x="20" y="46" class="fg-t2 fg-peq">Una opción puesta en un nivel más específico pisa a la del nivel de abajo.</text>
+<rect x="80" y="66" width="660" height="72" rx="8" class="fg-resalte"/>
+<text x="96" y="90" class="fg-t fg-peq fg-m">4 · Reservation</text>
+<text x="96" y="110" class="fg-t fg-peq">opciones solo para esa MAC</text>
+<text x="96" y="128" class="fg-t2 fg-peq">en el lab, CLI no tiene ninguna</text>
+<rect x="80" y="150" width="660" height="72" rx="8" class="fg-resalte-suave"/>
+<text x="96" y="174" class="fg-t fg-peq fg-m">3 · Policy «Portatiles»</text>
+<text x="96" y="194" class="fg-t fg-peq">lease 51 = 7200 s (2 h) · 015 = portatiles.techsystems.internal</text>
+<text x="96" y="212" class="fg-t2 fg-peq">gana al scope en lease y sufijo</text>
+<rect x="80" y="234" width="660" height="72" rx="8" class="fg-caja"/>
+<text x="96" y="258" class="fg-t fg-peq fg-m">2 · Scope Madrid</text>
+<text x="96" y="278" class="fg-t fg-peq">003 Router .1 · 051 Lease = 28800 s (8 h)</text>
+<text x="96" y="296" class="fg-t2 fg-peq">para todos los clientes del scope</text>
+<rect x="80" y="318" width="660" height="72" rx="8" class="fg-caja"/>
+<text x="96" y="342" class="fg-t fg-peq fg-m">1 · Servidor</text>
+<text x="96" y="362" class="fg-t fg-peq">006 DNS .10 y .11 · 015 techsystems.internal</text>
+<text x="96" y="380" class="fg-t2 fg-peq">para todos los scopes del servidor</text>
+<line x1="40" y1="390" x2="40" y2="70" class="fg-fl" marker-end="url(#pr-a)"/>
+<text x="30" y="410" class="fg-t fg-peq fg-m">menos específico</text>
+<text x="400" y="410" class="fg-t fg-peq fg-ok">arriba gana: más específico</text>
+</svg>

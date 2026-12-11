@@ -28,6 +28,20 @@ aceptan `-Credential`.
 7. **Copias**: `Backup-GPO`, `Remove-GPO` y `Restore-GPO`, `Get-GPOReport`, `Import-GPO`, `Copy-GPO` y una
    Starter GPO.
 
+## Esquemas
+
+![Una GPO en dos sitios: el GPC (objeto de AD con displayName, versionNumber y gPCFileSysPath) y el GPT (carpeta en SYSVOL con GPT.INI, Machine y User); gPLink de la OU apunta al GUID](img/gpo-gpc-gpt.svg)
+
+*Una GPO en dos sitios: el GPC (objeto de AD con displayName, versionNumber y gPCFileSysPath) y el GPT (carpeta en SYSVOL con GPT.INI, Machine y User); gPLink de la OU apunta al GUID*
+
+![Orden LSDOU con Enforced y Block Inheritance sobre las OUs de TechSystems: Domain con TS-Dominio-Salvapantallas Enforced, OU TechSystems, Madrid Usuarios con dos GPO, Valencia con Block Inheritance](img/gpo-lsdou.svg)
+
+*Orden LSDOU con Enforced y Block Inheritance sobre las OUs de TechSystems: Domain con TS-Dominio-Salvapantallas Enforced, OU TechSystems, Madrid Usuarios con dos GPO, Valencia con Block Inheritance*
+
+![Tres columnas: sin loopback solo se aplican las GPO de usuario de la OU del usuario; en Merge se aplican las de su OU y después las de la OU del equipo, que ganan; en Replace solo las de usuario de la OU del equipo](img/gpo-loopback.svg)
+
+*Tres columnas: sin loopback solo se aplican las GPO de usuario de la OU del usuario; en Merge se aplican las de su OU y después las de la OU del equipo, que ganan; en Replace solo las de usuario de la OU del equipo*
+
 ## Salidas reales
 
 Versión de cada GPO en AD y en SYSVOL: tienen que coincidir

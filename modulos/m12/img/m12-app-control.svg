@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-label="App Control for Business en SRV1. Una política base DefaultWindows permite lo de Windows, los drivers WHQL y la Store. En modo auditoría el evento 3076 avisa de lo que se habría bloqueado y todo sigue funcionando; al pasar a enforce el evento 3077 bloquea hola.exe y también el ayudante del agente de QEMU, que no está firmado por Microsoft, y el servidor se queda sin agente. Una política suplementaria, ligada a la base, permite C:\Lab y la carpeta del agente y todo vuelve."><style>
+.fg-t{fill:#1d1d1b;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:13.5px}
+.fg-t2{fill:#5c5c58;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:12.5px}
+.fg-m{font-family:"JetBrains Mono",Consolas,monospace}.fg-peq{font-size:12px}.fg-tit{font-weight:600}.fg-gordo{font-size:30px}
+.fg-ok{fill:#15803d}.fg-mal{fill:#b91c1c}.fg-aviso{fill:#b45309}
+.fg-caja{fill:#ffffff;stroke:#c8c8c2;stroke-width:1.5}.fg-caja2{fill:#f0f0ee;stroke:#c8c8c2;stroke-width:1.5}
+.fg-resalte{fill:#e8f0fa;stroke:#0b5cad;stroke-width:1.5}.fg-resalte-suave{fill:#e8f0fa}
+.fg-borde-mal{stroke:#b91c1c;stroke-dasharray:5 4}.fg-tachada{opacity:.6}.fg-linea{stroke:#c8c8c2;stroke-width:1.2}
+.fg-cruz{stroke:#b91c1c;stroke-width:2}.fg-fl{stroke:#0b5cad;stroke-width:2;fill:none}
+.fg-fl2{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}.fg-fl-mal{stroke:#b91c1c;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fg-fl-ok{stroke:#15803d;stroke-width:2;fill:none}.fg-punta{fill:#0b5cad}.fg-punta2{fill:#b45309}.fg-punta-mal{fill:#b91c1c}.fg-punta-ok{fill:#15803d}
+</style><rect width="100%" height="100%" fill="#f7f7f5"/>
+<defs><marker id="ac-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker>
+<marker id="ac-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta-ok"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">App Control: base DefaultWindows, de auditoría a enforce, y la suplementaria que salva al agente</text>
+
+<rect x="20" y="46" width="720" height="86" rx="10" class="fg-resalte"/>
+<text x="380" y="70" text-anchor="middle" class="fg-t fg-tit">Política base TS-Base (DefaultWindows, opción 17: admite suplementarias)</text>
+<text x="380" y="92" text-anchor="middle" class="fg-t fg-peq">permite lo que viene con Windows, los drivers WHQL y las apps de la Store</text>
+<text x="380" y="112" text-anchor="middle" class="fg-t2 fg-peq">XML → ConvertFrom-CIPolicy → .cip → CiTool --update-policy (sin reiniciar)</text>
+
+<rect x="20" y="160" width="340" height="150" rx="10" class="fg-caja"/>
+<text x="190" y="184" text-anchor="middle" class="fg-t fg-tit">1 · Audit mode (opción 3)</text>
+<text x="190" y="208" text-anchor="middle" class="fg-t fg-peq">hola.exe sin firmar: se ejecuta</text>
+<text x="190" y="228" text-anchor="middle" class="fg-t fg-peq fg-ok">evento 3076: «habría sido bloqueado»</text>
+<text x="190" y="252" text-anchor="middle" class="fg-t fg-peq">el agente de QEMU: sigue funcionando</text>
+<text x="190" y="280" text-anchor="middle" class="fg-t2 fg-peq">aquí se ve todo lo que habría caído</text>
+<rect x="400" y="160" width="340" height="150" rx="10" class="fg-caja"/>
+<text x="570" y="184" text-anchor="middle" class="fg-t fg-tit">2 · Enforce (se quita la opción 3)</text>
+<text x="570" y="208" text-anchor="middle" class="fg-t fg-peq fg-mal">hola.exe: bloqueado (evento 3077)</text>
+<text x="570" y="228" text-anchor="middle" class="fg-t fg-peq fg-mal">qemu-ga.exe → gspawn-win64-helper.exe</text>
+<text x="570" y="248" text-anchor="middle" class="fg-t fg-peq fg-mal">bloqueado: el servidor sin agente</text>
+<text x="570" y="280" text-anchor="middle" class="fg-t2 fg-peq">PowerShell pasa a ConstrainedLanguage</text>
+<line x1="364" y1="235" x2="396" y2="235" class="fg-fl2" marker-end="url(#ac-a)"/>
+
+<rect x="400" y="340" width="340" height="150" rx="10" class="fg-resalte"/>
+<text x="570" y="364" text-anchor="middle" class="fg-t fg-tit">3 · Política suplementaria</text>
+<text x="570" y="388" text-anchor="middle" class="fg-t fg-peq">hash de C:\Lab y de la carpeta del agente</text>
+<text x="570" y="408" text-anchor="middle" class="fg-t fg-peq">Merge-CIPolicy + -SupplementsBasePolicyID</text>
+<text x="570" y="434" text-anchor="middle" class="fg-t fg-peq fg-ok">hola.exe y el agente vuelven</text>
+<text x="570" y="470" text-anchor="middle" class="fg-t2 fg-peq">CiTool --remove-policy las quita</text>
+<line x1="570" y1="314" x2="570" y2="336" class="fg-fl-ok" marker-end="url(#ac-b)"/>
+
+<rect x="20" y="340" width="340" height="150" rx="10" class="fg-caja2"/>
+<text x="190" y="364" text-anchor="middle" class="fg-t fg-tit">Lección de oro</text>
+<text x="190" y="388" text-anchor="middle" class="fg-t fg-peq">en enforce, cualquier agente de terceros</text>
+<text x="190" y="406" text-anchor="middle" class="fg-t fg-peq">(backup, monitorización, antivirus)</text>
+<text x="190" y="424" text-anchor="middle" class="fg-t fg-peq">deja de funcionar si no está en la política</text>
+<text x="190" y="452" text-anchor="middle" class="fg-t fg-peq fg-tit">se audita antes, y se deja una segunda vía</text>
+<text x="190" y="470" text-anchor="middle" class="fg-t2 fg-peq">de acceso (en el lab, PowerShell remoting)</text>
+</svg>

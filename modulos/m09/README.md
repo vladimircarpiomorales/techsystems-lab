@@ -24,6 +24,20 @@ Un guion, [`practica-m09.sh`](practica-m09.sh), con las fases `host`, `switches`
    reverse y **failback**.
 8. **Migración**: `Compare-VM`, `Move-VM` con almacenamiento, storage migration y live migration de `APP01`.
 
+## Esquemas
+
+![Los tres tipos de virtual switch y el SET de SRV2: quién habla con quién, qué NIC físicas usa cada uno y qué diferencia hay entre LBFO y SET](img/switches-set.svg)
+
+*Los tres tipos de virtual switch y el SET de SRV2: quién habla con quién, qué NIC físicas usa cada uno y qué diferencia hay entre LBFO y SET*
+
+![La cadena de discos de WEB01: la base de solo lectura, el diferencial WEB01.vhdx, los .avhdx de cada checkpoint, y qué hace cada operación (merge, export)](img/cadena-discos.svg)
+
+*La cadena de discos de WEB01: la base de solo lectura, el diferencial WEB01.vhdx, los .avhdx de cada checkpoint, y qué hace cada operación (merge, export)*
+
+![Hyper-V Replica y live migration entre SRV2 y SRV1: qué viaja, por qué puerto y qué pierdes](img/replica-migracion.svg)
+
+*Hyper-V Replica y live migration entre SRV2 y SRV1: qué viaja, por qué puerto y qué pierdes*
+
 ## Salidas reales
 
 SRV2 es una VM de KVM con Hyper-V dentro: nested activado en el host y CPU en passthrough

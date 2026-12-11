@@ -26,6 +26,20 @@ Un guion, [`practica-m13.sh`](practica-m13.sh), con las fases `pwd`, `admins`, `
    SMB y derechos de inicio de sesión.
 9. **PAM**: pertenencia temporal a Schema Admins con `-MemberTimeToLive`.
 
+## Esquemas
+
+![FGPP: la directiva que recibe cada usuario, con la PSO directa, las de grupo y la de dominio](img/m13-fgpp.svg)
+
+*FGPP: la directiva que recibe cada usuario, con la PSO directa, las de grupo y la de dominio*
+
+![AdminSDHolder y SDProp: la ACL plantilla pisa la delegación de Soporte; la cuenta huérfana y su arreglo](img/m13-adminsdholder.svg)
+
+*AdminSDHolder y SDProp: la ACL plantilla pisa la delegación de Soporte; la cuenta huérfana y su arreglo*
+
+![Silo Tier 0: adm-portega entra desde DC1, DC2 y SRV1 con FAST y es rechazado desde CLI con el evento 105](img/m13-silo-tier0.svg)
+
+*Silo Tier 0: adm-portega entra desde DC1, DC2 y SRV1 con FAST y es rechazado desde CLI con el evento 105*
+
 ## Salidas reales
 
 La política de contraseñas resultante de cada usuario ([`salidas/06-resultante.txt`](salidas/06-resultante.txt)):

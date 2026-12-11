@@ -24,6 +24,20 @@ Un guion, [`practica-m06.sh`](practica-m06.sh), con las fases `zonas`, `registro
    **NRPT** en el cliente. También la zona **GlobalNames**.
 7. **Scavenging** (aging de 7 + 7 días) y diagnóstico: `Test-DnsServer`, `dcdiag /test:dns` y el log Audit.
 
+## Esquemas
+
+![Ámbitos de replicación de una zona integrada en AD sobre DC1, DC2 y SRV1 de TechSystems: Forest y Domain llegan a los DNS de los DCs, la zona de fichero de SRV1 necesita transferencia, y el ámbito Custom solo a los enlisted](img/dns-ambitos.svg)
+
+*Ámbitos de replicación de una zona integrada en AD sobre DC1, DC2 y SRV1 de TechSystems: Forest y Domain llegan a los DNS de los DCs, la zona de fichero de SRV1 necesita transferencia, y el ámbito Custom solo a los enlisted*
+
+![Secundaria, stub zone y conditional forwarder comparados: qué guarda cada uno, de dónde lo obtiene y qué pasa si el servidor del socio cambia de IP](img/dns-secundaria-stub-cf.svg)
+
+*Secundaria, stub zone y conditional forwarder comparados: qué guarda cada uno, de dónde lo obtiene y qué pasa si el servidor del socio cambia de IP*
+
+![Una zona, dos zone scopes: los clientes de la subred Puestos (CLI, 192.168.80.50) reciben la intranet de SRV2 (192.168.80.22) y los servidores la de SRV1 (192.168.80.21), según la directiva de nivel zona](img/dns-policy-scope.svg)
+
+*Una zona, dos zone scopes: los clientes de la subred Puestos (CLI, 192.168.80.50) reciben la intranet de SRV2 (192.168.80.22) y los servidores la de SRV1 (192.168.80.21), según la directiva de nivel zona*
+
 ## Salidas reales
 
 DC2 tarda hasta 180 segundos (polling interval) en ver una zona nueva de DC1

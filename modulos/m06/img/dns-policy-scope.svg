@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-label="DNS policy con zone scope por subred en TechSystems. CLI, de la subred Puestos 192.168.80.48/28, pregunta por intranet a DC1; la policy IntranetPuestos de nivel zona la manda al zone scope Puestos, que contesta 192.168.80.22. SRV1, de la subred Servidores, no cumple la policy y recibe la respuesta del scope por defecto, 192.168.80.21."><style>
+.fg-t{fill:#1d1d1b;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:13.5px}
+.fg-t2{fill:#5c5c58;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:12.5px}
+.fg-m{font-family:"JetBrains Mono",Consolas,monospace}.fg-peq{font-size:12px}.fg-tit{font-weight:600}.fg-gordo{font-size:30px}
+.fg-ok{fill:#15803d}.fg-mal{fill:#b91c1c}.fg-aviso{fill:#b45309}
+.fg-caja{fill:#ffffff;stroke:#c8c8c2;stroke-width:1.5}.fg-caja2{fill:#f0f0ee;stroke:#c8c8c2;stroke-width:1.5}
+.fg-resalte{fill:#e8f0fa;stroke:#0b5cad;stroke-width:1.5}.fg-resalte-suave{fill:#e8f0fa}
+.fg-borde-mal{stroke:#b91c1c;stroke-dasharray:5 4}.fg-tachada{opacity:.6}.fg-linea{stroke:#c8c8c2;stroke-width:1.2}
+.fg-cruz{stroke:#b91c1c;stroke-width:2}.fg-fl{stroke:#0b5cad;stroke-width:2;fill:none}
+.fg-fl2{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}.fg-fl-mal{stroke:#b91c1c;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fg-fl-ok{stroke:#15803d;stroke-width:2;fill:none}.fg-punta{fill:#0b5cad}.fg-punta2{fill:#b45309}.fg-punta-mal{fill:#b91c1c}.fg-punta-ok{fill:#15803d}
+</style><rect width="100%" height="100%" fill="#f7f7f5"/>
+<defs><marker id="dp-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker><marker id="dp-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta2"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">Una zona, dos zone scopes, según la subred del cliente</text>
+<text x="20" y="46" class="fg-t2 fg-peq">La policy IntranetPuestos es de nivel zona: client subnet Puestos + FQDN intranet.</text>
+<rect x="20" y="96" width="190" height="70" rx="8" class="fg-resalte"/><text x="115" y="118" text-anchor="middle" class="fg-t fg-peq fg-m">CLI · 192.168.80.50</text><text x="115" y="136" text-anchor="middle" class="fg-t2 fg-peq">client subnet Puestos</text><text x="115" y="153" text-anchor="middle" class="fg-t2 fg-peq">192.168.80.48/28</text>
+<rect x="20" y="196" width="190" height="70" rx="8" class="fg-caja"/><text x="115" y="218" text-anchor="middle" class="fg-t fg-peq fg-m">SRV1 · 192.168.80.21</text><text x="115" y="236" text-anchor="middle" class="fg-t2 fg-peq">client subnet Servidores</text><text x="115" y="253" text-anchor="middle" class="fg-t2 fg-peq">192.168.80.0/27</text>
+<rect x="270" y="86" width="220" height="190" rx="10" class="fg-caja2"/>
+<text x="380" y="108" text-anchor="middle" class="fg-t fg-peq fg-m">DC1 · DNS Server</text>
+<text x="380" y="140" text-anchor="middle" class="fg-t2 fg-peq">Policy IntranetPuestos</text>
+<text x="380" y="158" text-anchor="middle" class="fg-t2 fg-peq">subred Puestos + intranet</text>
+<text x="380" y="176" text-anchor="middle" class="fg-t fg-peq fg-m">→ zone scope Puestos</text>
+<text x="380" y="224" text-anchor="middle" class="fg-t2 fg-peq">Sin policy que case:</text>
+<text x="380" y="242" text-anchor="middle" class="fg-t fg-peq fg-m">→ scope por defecto</text>
+<rect x="540" y="70" width="210" height="212" rx="10" class="fg-caja2"/>
+<text x="645" y="88" text-anchor="middle" class="fg-t2 fg-peq">zona techsystems.internal</text>
+<rect x="552" y="96" width="186" height="70" rx="8" class="fg-resalte"/><text x="645" y="124" text-anchor="middle" class="fg-t fg-peq fg-m">zone scope Puestos</text><text x="645" y="146" text-anchor="middle" class="fg-t2 fg-peq">intranet → 192.168.80.22</text>
+<rect x="552" y="196" width="186" height="70" rx="8" class="fg-caja"/><text x="645" y="224" text-anchor="middle" class="fg-t fg-peq fg-m">scope por defecto</text><text x="645" y="246" text-anchor="middle" class="fg-t2 fg-peq">intranet → 192.168.80.21</text>
+<line x1="212" y1="131" x2="268" y2="131" class="fg-fl" marker-end="url(#dp-a)"/>
+<line x1="492" y1="131" x2="550" y2="131" class="fg-fl" marker-end="url(#dp-a)"/>
+<line x1="212" y1="231" x2="268" y2="231" class="fg-fl2" marker-end="url(#dp-b)"/>
+<line x1="492" y1="231" x2="550" y2="231" class="fg-fl2" marker-end="url(#dp-b)"/>
+<text x="20" y="312" class="fg-t fg-peq fg-m">CLI recibe 192.168.80.22 (SRV2), también con el alias www.</text>
+<text x="20" y="332" class="fg-t fg-peq fg-m">SRV1 recibe 192.168.80.21 (SRV1).</text>
+<text x="20" y="356" class="fg-t2 fg-peq">Sin -FQDN, la policy mandaría todo al scope Puestos y lo demás de la zona daría NXDOMAIN.</text>
+<text x="20" y="376" class="fg-t2 fg-peq">El zone scope se replica con la zona; las policies y las client subnets, no: créalas también en DC2.</text>
+</svg>

@@ -26,6 +26,20 @@ maneja desde el host Linux con PowerShell, sin abrir la consola de las VMs.
    en 25 pasos de solo lectura (edición, licencia, roles, red, hora, firewall, discos) y simula con
    `-WhatIf` lo que se hará en el m02.
 
+## Esquemas
+
+![Edición Evaluation → retail con DISM: qué se puede convertir y qué no](img/conversion.svg)
+
+*Edición Evaluation → retail con DISM: qué se puede convertir y qué no*
+
+![El pipeline de PowerShell: cada cmdlet recibe objetos, los filtra o transforma, y Format-Table solo se usa al final para mostrar](img/pipeline.svg)
+
+*El pipeline de PowerShell: cada cmdlet recibe objetos, los filtra o transforma, y Format-Table solo se usa al final para mostrar*
+
+![El lab de TechSystems: red 192.168.80.0/24, cinco VMs, gateway con NAT y el dominio techsystems.internal](img/lab.svg)
+
+*El lab de TechSystems: red 192.168.80.0/24, cinco VMs, gateway con NAT y el dominio techsystems.internal*
+
 ## Salidas reales
 
 DC1 recién clonado: Datacenter Evaluation, build 26100, aún sin dominio

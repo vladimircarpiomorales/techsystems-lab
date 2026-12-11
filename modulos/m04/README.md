@@ -26,6 +26,20 @@ Todo sale de un único guion: [`practica-m04.sh`](practica-m04.sh), con las fase
 7. **Delegación con `dsacls`**: `GG-Soporte` puede resetear contraseñas y desbloquear solo en
    `OU=Usuarios,OU=Madrid`.
 
+## Esquemas
+
+![Estructura de OUs de TechSystems: TechSystems con Madrid y Valencia (cada una con Usuarios, Equipos y Grupos), Servidores y Cuentas de servicio](img/ous-techsystems.svg)
+
+*Estructura de OUs de TechSystems: TechSystems con Madrid y Valencia (cada una con Usuarios, Equipos y Grupos), Servidores y Cuentas de servicio*
+
+![AGDLP en TechSystems: usuarios de Contabilidad en GG-Contabilidad (Global), que es miembro de DL-Contabilidad-RW (Domain Local), que tendrá el permiso sobre \\SRV1\Contabilidad](img/agdlp.svg)
+
+*AGDLP en TechSystems: usuarios de Contabilidad en GG-Contabilidad (Global), que es miembro de DL-Contabilidad-RW (Domain Local), que tendrá el permiso sobre \\SRV1\Contabilidad*
+
+![Ciclo de la migración de svc-informes a dmsa-informes: estado 0 creada, 1 en migración, 2 completada](img/dmsa-migracion.svg)
+
+*Ciclo de la migración de svc-informes a dmsa-informes: estado 0 creada, 1 en migración, 2 completada*
+
 ## Salidas reales
 
 Los grupos por ámbito y categoría ([`salidas/12-crear-grupos.txt`](salidas/12-crear-grupos.txt)):

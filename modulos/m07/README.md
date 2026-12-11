@@ -22,6 +22,20 @@ Un guion, [`practica-m07.sh`](practica-m07.sh), con las fases `rol`, `ambitos`, 
    SRV2 standby con el 10 % reservado). Se para DC1 para ver al partner atender al cliente.
 6. **Averías de IP y copias**: conflict detection, cliente sin IP, `Export-DhcpServer` y backup de la base.
 
+## Esquemas
+
+![Los cuatro niveles de opciones DHCP, de servidor a reservation, con los valores del lab: gana el nivel más específico](img/dhcp-opciones.svg)
+
+*Los cuatro niveles de opciones DHCP, de servidor a reservation, con los valores del lab: gana el nivel más específico*
+
+![DORA entre CLI y DC1 y la renovación al 50 % (T1) y al 87,5 % (T2) del lease](img/dhcp-dora.svg)
+
+*DORA entre CLI y DC1 y la renovación al 50 % (T1) y al 87,5 % (T2) del lease*
+
+![Failover de DHCP entre DC1 y SRV2: load balance y hot standby, lo que se replica y lo que no](img/dhcp-failover.svg)
+
+*Failover de DHCP entre DC1 y SRV2: load balance y hot standby, lo que se replica y lo que no*
+
 ## Salidas reales
 
 El cliente recién pasado a DHCP coge la primera dirección libre tras la exclusión

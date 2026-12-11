@@ -25,6 +25,20 @@ Un guion, [`practica-m12.sh`](practica-m12.sh), con las fases `firewall`, `ipsec
 8. **OSConfig**: security baseline de Windows Server 2025 en SRV2 y escenario de Defender en SRV1. EICAR y
    reglas ASR.
 
+## Esquemas
+
+![Firewall + IPsec: CLI entra con SA cifrada y SRV2, sin regla IPsec, queda fuera aunque la regla Allow le deje pasar](img/m12-firewall-ipsec.svg)
+
+*Firewall + IPsec: CLI entra con SA cifrada y SRV2, sin regla IPsec, queda fuera aunque la regla Allow le deje pasar*
+
+![LAPS: la GPO manda, el equipo rota y cifra, AD guarda; el permiso de lectura y el principal de descifrado son dos puertas distintas](img/m12-laps.svg)
+
+*LAPS: la GPO manda, el equipo rota y cifra, AD guarda; el permiso de lectura y el principal de descifrado son dos puertas distintas*
+
+![App Control: una política base DefaultWindows (audit y luego enforce) y una suplementaria que permite el agente; sin ella, el agente queda bloqueado](img/m12-app-control.svg)
+
+*App Control: una política base DefaultWindows (audit y luego enforce) y una suplementaria que permite el agente; sin ella, el agente queda bloqueado*
+
 ## Salidas reales
 
 La regla que seguía abriendo el puerto 80 ([`salidas/06c-quien-abre-el-80.txt`](salidas/06c-quien-abre-el-80.txt)):

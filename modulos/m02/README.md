@@ -20,6 +20,20 @@ revisa su Password Replication Policy.
 5. **RODC1 preparado (*staged*)**: `Add-ADDSReadOnlyDomainControllerAccount` crea la cuenta antes de tener el
    servidor. Se revisa su cuenta de equipo, sus grupos de Password Replication Policy (PRP) y su `krbtgt` propio.
 
+## Esquemas
+
+![TechSystems tras el módulo 2: un forest, un domain y tres DCs (DC1, DC2 y la cuenta RODC1 preparada)](img/forest-dcs.svg)
+
+*TechSystems tras el módulo 2: un forest, un domain y tres DCs (DC1, DC2 y la cuenta RODC1 preparada)*
+
+![Los cinco roles FSMO y cómo se mueven: transferencia ordenada entre DC1 y DC2, y seize cuando el titular no responde](img/fsmo.svg)
+
+*Los cinco roles FSMO y cómo se mueven: transferencia ordenada entre DC1 y DC2, y seize cuando el titular no responde*
+
+![Cómo trabaja un RODC con su PRP: el usuario inicia sesión, el RODC mira su caché, si no está pregunta al writable DC y la PRP decide si la guarda](img/rodc-prp.svg)
+
+*Cómo trabaja un RODC con su PRP: el usuario inicia sesión, el RODC mira su caché, si no está pregunta al writable DC y la PRP decide si la guarda*
+
 ## Salidas reales
 
 El dominio recién creado, con todos los roles FSMO en DC1

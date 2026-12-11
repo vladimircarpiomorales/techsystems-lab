@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" role="img" aria-label="Storage Spaces Direct en CLU1: cuatro discos locales SSD en SRV1 y cuatro en SRV2 forman el pool S2D on CLU1 de 119,99 GB por la red entre nodos. Vol-S2D es un volumen CSVFS_ReFS two-way mirror con FaultDomainAwareness StorageScaleUnit, es decir una copia en SRV1 y otra en SRV2, y ocupa 25 GB del pool. Abajo, el mantenimiento: drenar SRV2 y poner sus discos en maintenance mode deja el volumen Degraded pero escribible; al volver, repair automático y Healthy."><style>
+.fg-t{fill:#1d1d1b;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:13.5px}
+.fg-t2{fill:#5c5c58;font-family:"Segoe UI",Inter,Arial,sans-serif;font-size:12.5px}
+.fg-m{font-family:"JetBrains Mono",Consolas,monospace}.fg-peq{font-size:12px}.fg-tit{font-weight:600}.fg-gordo{font-size:30px}
+.fg-ok{fill:#15803d}.fg-mal{fill:#b91c1c}.fg-aviso{fill:#b45309}
+.fg-caja{fill:#ffffff;stroke:#c8c8c2;stroke-width:1.5}.fg-caja2{fill:#f0f0ee;stroke:#c8c8c2;stroke-width:1.5}
+.fg-resalte{fill:#e8f0fa;stroke:#0b5cad;stroke-width:1.5}.fg-resalte-suave{fill:#e8f0fa}
+.fg-borde-mal{stroke:#b91c1c;stroke-dasharray:5 4}.fg-tachada{opacity:.6}.fg-linea{stroke:#c8c8c2;stroke-width:1.2}
+.fg-cruz{stroke:#b91c1c;stroke-width:2}.fg-fl{stroke:#0b5cad;stroke-width:2;fill:none}
+.fg-fl2{stroke:#b45309;stroke-width:2;fill:none;stroke-dasharray:6 4}.fg-fl-mal{stroke:#b91c1c;stroke-width:2;fill:none;stroke-dasharray:6 4}
+.fg-fl-ok{stroke:#15803d;stroke-width:2;fill:none}.fg-punta{fill:#0b5cad}.fg-punta2{fill:#b45309}.fg-punta-mal{fill:#b91c1c}.fg-punta-ok{fill:#15803d}
+</style><rect width="100%" height="100%" fill="#f7f7f5"/>
+<defs><marker id="sd-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">Storage Spaces Direct: discos locales, una copia por nodo</text>
+
+<rect x="20" y="44" width="340" height="104" rx="10" class="fg-caja"/>
+<text x="190" y="64" text-anchor="middle" class="fg-t fg-tit">SRV1 · 4 discos SAS de 16 GB</text>
+<rect x="34" y="82" width="70" height="40" rx="6" class="fg-caja2"/><text x="69" y="106" text-anchor="middle" class="fg-t fg-peq">D1 SSD</text>
+<rect x="112" y="82" width="70" height="40" rx="6" class="fg-caja2"/><text x="147" y="106" text-anchor="middle" class="fg-t fg-peq">D2 SSD</text>
+<rect x="190" y="82" width="70" height="40" rx="6" class="fg-caja2"/><text x="225" y="106" text-anchor="middle" class="fg-t fg-peq">D3 SSD</text>
+<rect x="268" y="82" width="80" height="40" rx="6" class="fg-caja2"/><text x="308" y="106" text-anchor="middle" class="fg-t fg-peq">D5 SSD</text>
+<text x="190" y="140" text-anchor="middle" class="fg-t2 fg-peq">locales: sin RAID, sin particiones</text>
+<rect x="400" y="44" width="340" height="104" rx="10" class="fg-caja"/>
+<text x="570" y="64" text-anchor="middle" class="fg-t fg-tit">SRV2 · 4 discos SAS de 16 GB</text>
+<rect x="414" y="82" width="70" height="40" rx="6" class="fg-caja2"/><text x="449" y="106" text-anchor="middle" class="fg-t fg-peq">D1 SSD</text>
+<rect x="492" y="82" width="70" height="40" rx="6" class="fg-caja2"/><text x="527" y="106" text-anchor="middle" class="fg-t fg-peq">D2 SSD</text>
+<rect x="570" y="82" width="70" height="40" rx="6" class="fg-caja2"/><text x="605" y="106" text-anchor="middle" class="fg-t fg-peq">D3 SSD</text>
+<rect x="648" y="82" width="80" height="40" rx="6" class="fg-caja2"/><text x="688" y="106" text-anchor="middle" class="fg-t fg-peq">D4 SSD</text>
+<text x="570" y="140" text-anchor="middle" class="fg-t2 fg-peq">MediaType SSD (antes Unspecified)</text>
+
+<rect x="20" y="162" width="720" height="30" rx="8" class="fg-caja2"/>
+<text x="380" y="182" text-anchor="middle" class="fg-t fg-peq">Red entre nodos: SMB 3 · 10 GbE o más (RDMA recomendado)</text>
+<line x1="190" y1="152" x2="190" y2="160" class="fg-fl" marker-end="url(#sd-a)"/>
+<line x1="570" y1="152" x2="570" y2="160" class="fg-fl" marker-end="url(#sd-a)"/>
+
+<rect x="20" y="208" width="720" height="48" rx="10" class="fg-resalte"/>
+<text x="380" y="228" text-anchor="middle" class="fg-t fg-tit">Pool «S2D on CLU1» · 119,99 GB · 8 SSD</text>
+<text x="380" y="246" text-anchor="middle" class="fg-t2 fg-peq">todo flash: «No disks found to be used for cache»</text>
+<line x1="380" y1="260" x2="380" y2="276" class="fg-fl" marker-end="url(#sd-a)"/>
+
+<rect x="20" y="278" width="720" height="104" rx="10" class="fg-caja"/>
+<text x="380" y="298" text-anchor="middle" class="fg-t fg-tit">Vol-S2D · CSVFS_ReFS · two-way Mirror · 4 columnas · 25 GB en el pool</text>
+<rect x="40" y="312" width="320" height="56" rx="8" class="fg-caja2"/>
+<text x="200" y="336" text-anchor="middle" class="fg-t fg-peq">copia 1 en SRV1</text>
+<text x="200" y="354" text-anchor="middle" class="fg-t2 fg-peq">FaultDomainAwareness StorageScaleUnit</text>
+<rect x="400" y="312" width="320" height="56" rx="8" class="fg-caja2"/>
+<text x="560" y="336" text-anchor="middle" class="fg-t fg-peq">copia 2 en SRV2</text>
+<text x="560" y="354" text-anchor="middle" class="fg-t2 fg-peq">cae un nodo y el dato sigue entero</text>
+
+<rect x="20" y="398" width="720" height="68" rx="10" class="fg-caja2"/>
+<text x="34" y="420" class="fg-t fg-peq fg-tit">Mantenimiento de SRV2, nodo a nodo</text>
+<text x="34" y="440" class="fg-t fg-peq">Suspend-ClusterNode -Drain + Enable-StorageMaintenanceMode → Vol-S2D Degraded, se escribe igual</text>
+<text x="34" y="458" class="fg-t2 fg-peq">Disable-StorageMaintenanceMode + Resume-ClusterNode -Failback Immediate → repair → Healthy</text>
+</svg>

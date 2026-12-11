@@ -22,7 +22,9 @@ su seguridad y, al final, se extiende a Azure.
   reservó en 2024 para redes privadas.
 - Sedes: **Madrid** (`192.168.80.0/24`) y **Valencia** (`192.168.90.0/24`).
 
-![Esquema del lab](docs/img/az802-lab.svg)
+![Red del lab: host KVM con NAT y las cinco VMs en 192.168.80.0/24](docs/img/lab.svg)
+
+![Sites de AD: Madrid y Valencia unidos por un site link](docs/img/sites.svg)
 
 | VM | Papel | IP |
 |---|---|---|

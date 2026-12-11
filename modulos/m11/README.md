@@ -25,6 +25,20 @@ Un guion, [`practica-m11.sh`](practica-m11.sh), con las fases `preparar`, `share
    de salud.
 8. **Shadow copies** de `E:` y restauración del fichero `balance.txt` desde la sombra.
 
+## Esquemas
+
+![Permiso efectivo por red: se cruzan share y NTFS y gana el más restrictivo](img/m11-permisos-efectivos.svg)
+
+*Permiso efectivo por red: se cruzan share y NTFS y gana el más restrictivo*
+
+![SMB sobre TCP 445 frente a SMB over QUIC](img/m11-smb-quic.svg)
+
+*SMB sobre TCP 445 frente a SMB over QUIC*
+
+![DFS-N elige a quién vas; DFS-R mantiene las copias iguales](img/m11-dfs-namespace-replica.svg)
+
+*DFS-N elige a quién vas; DFS-R mantiene las copias iguales*
+
 ## Salidas reales
 
 Firma y cifrado SMB: el share cifrado no necesita firma, porque el cifrado ya da integridad
