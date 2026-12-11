@@ -34,6 +34,12 @@ revisa su Password Replication Policy.
 
 *Cómo trabaja un RODC con su PRP: el usuario inicia sesión, el RODC mira su caché, si no está pregunta al writable DC y la PRP decide si la guarda*
 
+## Capturas
+
+![OU Domain Controllers: DC1 (Madrid) y DC2 (Valencia) como Global Catalog; RODC1 como cuenta preparada (*Unoccupied DC account*) a la espera de promoverse.](capturas/domain-controllers.png)
+
+*OU Domain Controllers: DC1 (Madrid) y DC2 (Valencia) como Global Catalog; RODC1 como cuenta preparada (*Unoccupied DC account*) a la espera de promoverse.*
+
 ## Salidas reales
 
 El dominio recién creado, con todos los roles FSMO en DC1

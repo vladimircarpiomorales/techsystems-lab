@@ -36,6 +36,12 @@ Un guion, [`practica-m08.sh`](practica-m08.sh), con las fases `remoting`, `doble
 
 *Mapa de herramientas de gestión remota de TechSystems: WinRM, SSH, RDP y WAC, con su puerto y quién va a quién*
 
+## Capturas
+
+![JEA en SRV1: `portega` (de GG-Soporte) entra con una cuenta virtual, puede reiniciar Spooler y JEA le rechaza WinRM (fuera del ValidateSet) y `Stop-Computer` (no está en el rol).](capturas/jea.png)
+
+*JEA en SRV1: `portega` (de GG-Soporte) entra con una cuenta virtual, puede reiniciar Spooler y JEA le rechaza WinRM (fuera del ValidateSet) y `Stop-Computer` (no está en el rol).*
+
 ## Salidas reales
 
 Double hop: el primer salto funciona, el segundo no

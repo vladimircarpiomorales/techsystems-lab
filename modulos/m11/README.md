@@ -39,6 +39,16 @@ Un guion, [`practica-m11.sh`](practica-m11.sh), con las fases `preparar`, `share
 
 *DFS-N elige a quién vas; DFS-R mantiene las copias iguales*
 
+## Capturas
+
+![DFS Management: el namespace de dominio `\\techsystems.internal\Empresa` con las carpetas Contabilidad y Plantillas.](capturas/dfs-namespace.png)
+
+*DFS Management: el namespace de dominio `\\techsystems.internal\Empresa` con las carpetas Contabilidad y Plantillas.*
+
+![La carpeta Plantillas con dos folder targets, en SRV1 y en SRV2, ambos en el site Madrid.](capturas/dfs-plantillas.png)
+
+*La carpeta Plantillas con dos folder targets, en SRV1 y en SRV2, ambos en el site Madrid.*
+
 ## Salidas reales
 
 Firma y cifrado SMB: el share cifrado no necesita firma, porque el cifrado ya da integridad

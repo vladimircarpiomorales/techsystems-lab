@@ -37,6 +37,12 @@ Un guion, [`practica-m14.sh`](practica-m14.sh), con las fases `rendimiento`, `ev
 
 *Cuatro caminos para recuperar objetos: Recycle Bin, instantánea con dsamain, restauración no autoritativa y autoritativa con +100000*
 
+## Capturas
+
+![AD Recycle Bin en el Administrative Center: objetos borrados con su último contenedor (*Last known parent*), listos para *Restore* o *Restore To*.](capturas/recycle-bin.png)
+
+*AD Recycle Bin en el Administrative Center: objetos borrados con su último contenedor (*Last known parent*), listos para *Restore* o *Restore To*.*
+
 ## Salidas reales
 
 La suscripción de eventos llega por el puerto 80, no por el 5985

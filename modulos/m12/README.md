@@ -39,6 +39,12 @@ Un guion, [`practica-m12.sh`](practica-m12.sh), con las fases `firewall`, `ipsec
 
 *App Control: una política base DefaultWindows (audit y luego enforce) y una suplementaria que permite el agente; sin ella, el agente queda bloqueado*
 
+## Capturas
+
+![Pestaña LAPS de SRV2 en Users and Computers: caducidad de la contraseña, cuenta gestionada y botón *Expire now* (la contraseña, oculta).](capturas/laps.png)
+
+*Pestaña LAPS de SRV2 en Users and Computers: caducidad de la contraseña, cuenta gestionada y botón *Expire now* (la contraseña, oculta).*
+
 ## Salidas reales
 
 La regla que seguía abriendo el puerto 80 ([`salidas/06c-quien-abre-el-80.txt`](salidas/06c-quien-abre-el-80.txt)):
