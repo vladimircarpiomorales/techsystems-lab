@@ -1,0 +1,14 @@
+PS C:\> Get-Service | Where-Object {$_.StartType -eq "Automatic" -and $_.Status -ne "Running"} | Format-Table Name,DisplayName,Status -AutoSize
+
+Name         DisplayName                                    Status
+----         -----------                                    ------
+CDPSvc       Connected Devices Platform Service            Stopped
+DPS          Diagnostic Policy Service                     Stopped
+edgeupdate   Microsoft Edge Update Service (edgeupdate)    Stopped
+InventorySvc Inventory and Compatibility Appraisal service Stopped
+MSDTC        Distributed Transaction Coordinator           Stopped
+sppsvc       Software Protection                           Stopped
+UALSVC       User Access Logging Service                   Stopped
+UsoSvc       Update Orchestrator Service                   Stopped
+
+

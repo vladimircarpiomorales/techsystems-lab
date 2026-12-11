@@ -1,0 +1,8 @@
+<!-- Red del lab AZ-802: NAT a internet, SIN DHCP de libvirt (el DHCP lo da az802-dc1) -->
+<network>
+  <name>az802</name>
+  <forward mode='nat'/>
+  <bridge name='virbr-az802' stp='on' delay='0'/>
+  <domain name='az802' localOnly='yes'/>
+  <ip address='192.168.80.1' netmask='255.255.255.0'/>
+</network>

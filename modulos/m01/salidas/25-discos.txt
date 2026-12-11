@@ -1,0 +1,13 @@
+PS C:\> Get-Disk | Format-Table Number,FriendlyName,PartitionStyle,Size -AutoSize; Get-Volume | Where-Object DriveLetter | Format-Table DriveLetter,FileSystem,Size,SizeRemaining -AutoSize
+
+Number FriendlyName   PartitionStyle        Size
+------ ------------   --------------        ----
+     0 Red Hat VirtIO GPT            64424509440
+
+
+
+DriveLetter FileSystem        Size SizeRemaining
+----------- ----------        ---- -------------
+          C NTFS       63304626176   51951616000
+
+

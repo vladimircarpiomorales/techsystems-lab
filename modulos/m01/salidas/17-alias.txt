@@ -1,0 +1,22 @@
+PS C:\> Get-Alias ls,dir,gci,cd,cat,ps,gsv,ft,fl,where,select,% ,? | Format-Table Name,Definition -AutoSize
+
+Name   Definition    
+----   ----------    
+ls     Get-ChildItem 
+dir    Get-ChildItem 
+gci    Get-ChildItem 
+cd     Set-Location  
+cat    Get-Content   
+ps     Get-Process   
+gsv    Get-Service   
+ft     Format-Table  
+fl     Format-List   
+where  Where-Object  
+select Select-Object 
+%      ForEach-Object
+%      ForEach-Object
+?      Where-Object  
+h      Get-History   
+r      Invoke-History
+
+

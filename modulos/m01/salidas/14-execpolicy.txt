@@ -1,0 +1,11 @@
+PS C:\> Get-ExecutionPolicy -List | Format-Table -AutoSize
+
+        Scope ExecutionPolicy
+        ----- ---------------
+MachinePolicy       Undefined
+   UserPolicy       Undefined
+      Process       Undefined
+  CurrentUser       Undefined
+ LocalMachine    RemoteSigned
+
+

@@ -1,0 +1,12 @@
+PS C:\> (Get-Command -CommandType Cmdlet,Function).Count; Get-Command -Noun WindowsFeature | Format-Table CommandType,Name,Source -AutoSize
+1897
+
+CommandType Name                     Source       
+----------- ----                     ------       
+      Alias Add-WindowsFeature       ServerManager
+      Alias Remove-WindowsFeature    ServerManager
+   Function Get-WindowsFeature       ServerManager
+   Function Install-WindowsFeature   ServerManager
+   Function Uninstall-WindowsFeature ServerManager
+
+

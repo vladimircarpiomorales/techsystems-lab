@@ -1,0 +1,2 @@
+PS C:\> Rename-Computer -NewName PRUEBA -WhatIf
+What if: Performing the operation "Rename-Computer" on target "DC1".

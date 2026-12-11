@@ -1,0 +1,18 @@
+PS C:\> Install-WindowsFeature AD-Domain-Services -IncludeManagementTools -WhatIf
+What if: Continue with installation?
+What if: Performing installation for "[Active Directory Domain Services] Active Directory Domain Services".
+What if: Performing installation for "[Remote Server Administration Tools] Active Directory module for Windows PowerShell".
+What if: Performing installation for "[Remote Server Administration Tools] AD DS and AD LDS Tools".
+What if: Performing installation for "[Remote Server Administration Tools] Role Administration Tools".
+What if: Performing installation for "[Remote Server Administration Tools] Remote Server Administration Tools".
+What if: Performing installation for "[Group Policy Management] Group Policy Management".
+What if: Performing installation for "[Remote Server Administration Tools] AD DS Snap-Ins and Command-Line Tools".
+What if: Performing installation for "[Remote Server Administration Tools] AD DS Tools".
+What if: Performing installation for "[Remote Server Administration Tools] Active Directory Administrative Center".
+What if: The target server may need to be restarted after the installation completes.
+
+Success Restart Needed Exit Code      Feature Result                               
+------- -------------- ---------      --------------                               
+True    Maybe          Success        {Active Directory Domain Services, Active ...
+
+

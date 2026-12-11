@@ -1,0 +1,11 @@
+PS C:\> dism /online /Get-CurrentEdition
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.5074
+
+Image Version: 10.0.26100.32230
+
+Current edition is:
+
+Current Edition : ServerDatacenterEval
+The operation completed successfully.

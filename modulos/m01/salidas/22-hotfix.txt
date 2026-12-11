@@ -1,0 +1,9 @@
+PS C:\> Get-HotFix | Sort-Object InstalledOn | Format-Table HotFixID,Description,InstalledOn -AutoSize
+
+HotFixID  Description     InstalledOn       
+--------  -----------     -----------       
+KB5072725 Security Update 11/01/2026 0:00:00
+KB5073379 Security Update 11/01/2026 0:00:00
+KB5066131 Update          11/01/2026 0:00:00
+
+

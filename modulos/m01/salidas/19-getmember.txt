@@ -1,0 +1,18 @@
+PS C:\> Get-Service WinRM | Get-Member -MemberType Property | Select-Object -First 12 | Format-Table Name,Definition -AutoSize
+
+Name                Definition                                                         
+----                ----------                                                         
+CanPauseAndContinue bool CanPauseAndContinue {get;}                                    
+CanShutdown         bool CanShutdown {get;}                                            
+CanStop             bool CanStop {get;}                                                
+Container           System.ComponentModel.IContainer Container {get;}                  
+DependentServices   System.ServiceProcess.ServiceController[] DependentServices {get;} 
+DisplayName         string DisplayName {get;set;}                                      
+MachineName         string MachineName {get;set;}                                      
+ServiceHandle       System.Runtime.InteropServices.SafeHandle ServiceHandle {get;}     
+ServiceName         string ServiceName {get;set;}                                      
+ServicesDependedOn  System.ServiceProcess.ServiceController[] ServicesDependedOn {get;}
+ServiceType         System.ServiceProcess.ServiceType ServiceType {get;}               
+Site                System.ComponentModel.ISite Site {get;set;}                        
+
+

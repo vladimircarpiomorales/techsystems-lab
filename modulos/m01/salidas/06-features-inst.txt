@@ -1,0 +1,20 @@
+PS C:\> Get-WindowsFeature | Where-Object Installed | Format-Table Name,DisplayName,FeatureType -AutoSize
+
+Name                      DisplayName                  FeatureType 
+----                      -----------                  ----------- 
+FileAndStorage-Services   File and Storage Services    Role        
+Storage-Services          Storage Services             Role Service
+NET-Framework-45-Features .NET Framework 4.8 Features  Feature     
+NET-Framework-45-Core     .NET Framework 4.8           Feature     
+NET-WCF-Services45        WCF Services                 Feature     
+NET-WCF-TCP-PortSharing45 TCP Port Sharing             Feature     
+Windows-Defender          Microsoft Defender Antivirus Feature     
+System-DataArchiver       System Data Archiver         Feature     
+WindowsAdminCenterSetup   Windows Admin Center Setup   Feature     
+PowerShellRoot            Windows PowerShell           Feature     
+PowerShell                Windows PowerShell 5.1       Feature     
+Wireless-Networking       Wireless LAN Service         Feature     
+WoW64-Support             WoW64 Support                Feature     
+XPS-Viewer                XPS Viewer                   Feature     
+
+

@@ -1,0 +1,16 @@
+PS C:\> Get-WindowsFeature AD-Domain-Services,DNS,DHCP,FS-FileServer,FS-DFS-Namespace,FS-DFS-Replication,FS-Resource-Manager,Hyper-V,RSAT-AD-Tools,Windows-Server-Backup | Format-Table -AutoSize
+
+Display Name                             Name                  Install State
+------------                             ----                  -------------
+[ ] Active Directory Domain Services     AD-Domain-Services        Available
+[ ] DHCP Server                          DHCP                      Available
+[ ] DNS Server                           DNS                       Available
+        [ ] File Server                  FS-FileServer             Available
+        [ ] DFS Namespaces               FS-DFS-Namespace          Available
+        [ ] DFS Replication              FS-DFS-Replication        Available
+        [ ] File Server Resource Manager FS-Resource-Manager       Available
+[ ] Hyper-V                              Hyper-V                   Available
+        [ ] AD DS and AD LDS Tools       RSAT-AD-Tools             Available
+[ ] Windows Server Backup                Windows-Server-Backup     Available
+
+

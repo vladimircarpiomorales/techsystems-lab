@@ -1,0 +1,15 @@
+PS C:\> Get-ComputerInfo | Select-Object OsName,OsVersion,OsBuildNumber,WindowsInstallationType,WindowsEditionId,CsName,CsDomain,OsArchitecture,OsTotalVisibleMemorySize | Format-List
+
+
+OsName                   : Microsoft Windows Server 2025 Datacenter Evaluation
+OsVersion                : 10.0.26100
+OsBuildNumber            : 26100
+WindowsInstallationType  : Server
+WindowsEditionId         : ServerDatacenterEval
+CsName                   : DC1
+CsDomain                 : WORKGROUP
+OsArchitecture           : 64-bit
+OsTotalVisibleMemorySize : 3125656
+
+
+

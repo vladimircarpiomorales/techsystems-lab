@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-label="Silo Tier 0. Silo-Tier0 con la authentication policy AP-Tier0 (TGT de 120 minutos, solo desde equipos del silo) contiene a adm-portega, DC1, DC2 y SRV1. El KDC recibe una petición armorizada con FAST que incluye el TGT del equipo. Desde DC1, DC2 y SRV1 el inicio de sesión de adm-portega funciona con un TGT de 2 horas. Desde CLI, que no está en el silo, el KDC lo rechaza y registra el evento 105 con el dispositivo CLI$; el cliente ve el error 2240 o que el usuario no puede iniciar sesión en este equipo.">
+<defs><marker id="st-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta"/></marker>
+<marker id="st-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta-ok"/></marker>
+<marker id="st-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fg-punta-mal"/></marker></defs>
+<text x="20" y="26" class="fg-t fg-tit">Silo Tier 0: adm-portega solo inicia sesión desde equipos del silo</text>
+
+<rect x="20" y="46" width="340" height="130" rx="10" class="fg-resalte"/>
+<text x="190" y="70" text-anchor="middle" class="fg-t fg-tit">Silo-Tier0 (Enforce)</text>
+<text x="190" y="92" text-anchor="middle" class="fg-t fg-peq">miembros: adm-portega, DC1$, DC2$, SRV1$</text>
+<text x="190" y="112" text-anchor="middle" class="fg-t fg-peq">Grant-…SiloAccess  +  Set-…Silo (las dos)</text>
+<text x="190" y="136" text-anchor="middle" class="fg-t fg-peq fg-m">AP-Tier0: TGT 120 min</text>
+<text x="190" y="156" text-anchor="middle" class="fg-t2 fg-peq">UserAllowedToAuthenticateFrom = Silo-Tier0</text>
+
+<rect x="400" y="46" width="340" height="130" rx="10" class="fg-caja"/>
+<text x="570" y="70" text-anchor="middle" class="fg-t fg-tit">Antes de usarlo: GPO TS-Kerberos-Armado</text>
+<text x="570" y="92" text-anchor="middle" class="fg-t fg-peq">KDC (DC): claims y armoring = Supported</text>
+<text x="570" y="112" text-anchor="middle" class="fg-t fg-peq">Cliente (todos): soporte de claims y armoring</text>
+<text x="570" y="136" text-anchor="middle" class="fg-t fg-peq">gpupdate + klist purge -li 0x3e7</text>
+<text x="570" y="156" text-anchor="middle" class="fg-t2 fg-peq">nivel funcional 2012 R2 o superior</text>
+<line x1="364" y1="110" x2="396" y2="110" class="fg-linea"/>
+
+<rect x="20" y="206" width="170" height="64" rx="10" class="fg-caja2"/>
+<text x="105" y="232" text-anchor="middle" class="fg-t fg-tit">DC1 / DC2</text>
+<text x="105" y="252" text-anchor="middle" class="fg-t2 fg-peq">en el silo</text>
+<rect x="20" y="286" width="170" height="64" rx="10" class="fg-caja2"/>
+<text x="105" y="312" text-anchor="middle" class="fg-t fg-tit">SRV1</text>
+<text x="105" y="332" text-anchor="middle" class="fg-t2 fg-peq">en el silo (TGT de 2 h)</text>
+<rect x="20" y="366" width="170" height="64" rx="10" class="fg-caja"/>
+<text x="105" y="392" text-anchor="middle" class="fg-t fg-tit">CLI</text>
+<text x="105" y="412" text-anchor="middle" class="fg-t2 fg-peq">fuera del silo</text>
+
+<rect x="300" y="256" width="160" height="110" rx="10" class="fg-resalte"/>
+<text x="380" y="282" text-anchor="middle" class="fg-t fg-tit">KDC (DC)</text>
+<text x="380" y="304" text-anchor="middle" class="fg-t fg-peq">AS-REQ con FAST:</text>
+<text x="380" y="322" text-anchor="middle" class="fg-t fg-peq">lleva el TGT del equipo</text>
+<text x="380" y="342" text-anchor="middle" class="fg-t2 fg-peq">comprueba el silo</text>
+
+<line x1="194" y1="238" x2="296" y2="290" class="fg-fl-ok" marker-end="url(#st-b)"/>
+<line x1="194" y1="318" x2="296" y2="318" class="fg-fl-ok" marker-end="url(#st-b)"/>
+<line x1="194" y1="398" x2="296" y2="344" class="fg-fl-mal" marker-end="url(#st-c)"/>
+
+<rect x="510" y="206" width="230" height="100" rx="10" class="fg-caja"/>
+<text x="625" y="230" text-anchor="middle" class="fg-t fg-tit fg-ok">Desde DC1, DC2 y SRV1</text>
+<text x="625" y="252" text-anchor="middle" class="fg-t fg-peq">TGT de 2 horas, no renovable</text>
+<text x="625" y="272" text-anchor="middle" class="fg-t fg-peq">sesión y tarea como adm-portega</text>
+<text x="625" y="292" text-anchor="middle" class="fg-t2 fg-peq">klist tgt: EndTime = Start + 2 h</text>
+<rect x="510" y="326" width="230" height="104" rx="10" class="fg-caja"/>
+<text x="625" y="350" text-anchor="middle" class="fg-t fg-tit fg-mal">Desde CLI: rechazado</text>
+<text x="625" y="372" text-anchor="middle" class="fg-t fg-peq">evento 105 en el DC (CLI$)</text>
+<text x="625" y="392" text-anchor="middle" class="fg-t fg-peq">net use: System error 2240</text>
+<text x="625" y="412" text-anchor="middle" class="fg-t2 fg-peq">«isn't allowed to sign in»</text>
+<line x1="464" y1="296" x2="506" y2="266" class="fg-fl-ok" marker-end="url(#st-b)"/>
+<line x1="464" y1="340" x2="506" y2="366" class="fg-fl-mal" marker-end="url(#st-c)"/>
+
+<text x="380" y="454" text-anchor="middle" class="fg-t2 fg-peq">Sin -Enforce el silo está en modo auditoría: no bloquea, solo registra (305/306)</text>
+</svg>

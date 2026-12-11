@@ -1,0 +1,4 @@
+clave-ssh/
+*.qcow2
+*.iso
+salidas-locales/

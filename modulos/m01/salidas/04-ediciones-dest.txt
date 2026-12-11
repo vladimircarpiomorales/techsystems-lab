@@ -1,0 +1,12 @@
+PS C:\> dism /online /Get-TargetEditions
+
+Deployment Image Servicing and Management tool
+Version: 10.0.26100.5074
+
+Image Version: 10.0.26100.32230
+
+Editions that can be upgraded to:
+
+Target Edition : ServerTurbine
+Target Edition : ServerDatacenter
+The operation completed successfully.

@@ -1,0 +1,26 @@
+PS C:\> Get-Verb | Where-Object Group -eq "Lifecycle" | Format-Table Verb,AliasPrefix,Group -AutoSize
+
+Verb       AliasPrefix Group    
+----       ----------- -----    
+Approve                Lifecycle
+Assert                 Lifecycle
+Complete               Lifecycle
+Confirm                Lifecycle
+Deny                   Lifecycle
+Disable                Lifecycle
+Enable                 Lifecycle
+Install                Lifecycle
+Invoke                 Lifecycle
+Register               Lifecycle
+Request                Lifecycle
+Restart                Lifecycle
+Resume                 Lifecycle
+Start                  Lifecycle
+Stop                   Lifecycle
+Submit                 Lifecycle
+Suspend                Lifecycle
+Uninstall              Lifecycle
+Unregister             Lifecycle
+Wait                   Lifecycle
+
+

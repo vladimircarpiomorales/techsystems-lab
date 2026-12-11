@@ -1,0 +1,8 @@
+PS C:\> Get-WindowsCapability -Online -Name OpenSSH* | Format-Table Name,State -AutoSize
+
+Name                          State
+----                          -----
+OpenSSH.Client~~~~0.0.1.0 Installed
+OpenSSH.Server~~~~0.0.1.0 Installed
+
+

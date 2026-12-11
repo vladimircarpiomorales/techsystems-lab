@@ -1,0 +1,14 @@
+PS C:\> Get-Command sconfig* | Format-Table CommandType,Name,Source -AutoSize; Get-Item C:\Windows\System32\SConfig* -ErrorAction SilentlyContinue | Select-Object Name
+
+CommandType Name        Source                         
+----------- ----        ------                         
+      Alias SConfig     Microsoft.ServerCore.SConfig   
+Application sconfig.cmd C:\WINDOWS\system32\sconfig.cmd
+
+
+
+Name       
+----       
+sconfig.cmd
+
+

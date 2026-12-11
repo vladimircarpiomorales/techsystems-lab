@@ -1,0 +1,18 @@
+PS C:\> Get-TimeZone | Format-List Id,DisplayName; w32tm /query /status
+
+
+Id          : Romance Standard Time
+DisplayName : (UTC+01:00) Brussels, Copenhagen, Madrid, Paris
+
+
+
+Leap Indicator: 0(no warning)
+Stratum: 5 (secondary reference - syncd by (S)NTP)
+Precision: -23 (119.209ns per tick)
+Root Delay: 0.0265739s
+Root Dispersion: 3.7714378s
+ReferenceId: 0x3389896F (source IP:  51.137.137.111)
+Last Successful Sync Time: 08/12/2026 8:42:43
+Source: time.windows.com,0x8 
+Poll Interval: 6 (64s)
+

@@ -1,0 +1,9 @@
+PS C:\> cscript //nologo C:\Windows\System32\slmgr.vbs /dli
+
+Name: Windows(R), ServerDatacenterEval edition
+Description: Windows(R) Operating System, TIMEBASED_EVAL channel
+Partial Product Key: J2T92
+License Status: Licensed
+Timebased activation expiration: 258780 minute(s) (180 day(s))
+
+

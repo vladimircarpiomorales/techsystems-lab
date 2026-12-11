@@ -1,0 +1,11 @@
+PS C:\> Get-Process | Sort-Object WS -Descending | Select-Object -First 5 Name,Id,@{n="WS_MB";e={[math]::Round($_.WS/1MB)}} | Format-Table -AutoSize
+
+Name         Id WS_MB
+----         -- -----
+MsMpEng    2540   299
+powershell 1428    88
+svchost    1432    74
+Registry     96    65
+LogonUI    1036    62
+
+
