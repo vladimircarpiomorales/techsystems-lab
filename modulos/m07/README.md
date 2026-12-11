@@ -36,6 +36,12 @@ Un guion, [`practica-m07.sh`](practica-m07.sh), con las fases `rol`, `ambitos`, 
 
 *Failover de DHCP entre DC1 y SRV2: load balance y hot standby, lo que se replica y lo que no*
 
+## Capturas
+
+![Consola DHCP: los scopes de Madrid y Valencia; el de Madrid con la failover relationship `DC1-SRV2`.](capturas/dhcp-failover.png)
+
+*Consola DHCP: los scopes de Madrid y Valencia; el de Madrid con la failover relationship `DC1-SRV2`.*
+
 ## Salidas reales
 
 El cliente recién pasado a DHCP coge la primera dirección libre tras la exclusión

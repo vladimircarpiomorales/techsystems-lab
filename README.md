@@ -34,6 +34,17 @@ su seguridad y, al final, se extiende a Azure.
 | SRV2 | Servidor miembro: Hyper-V anidado, Storage Replica, nodo del clúster | 192.168.80.22 |
 | CLI | Cliente Windows 11 Enterprise unido al dominio | 192.168.80.50 / DHCP |
 
+## Así se ve
+
+| | |
+|---|---|
+| ![Las 20 GPO del lab en Group Policy Management](modulos/m05/capturas/gpmc-gpos.png) | ![Clúster CLU1 en Failover Cluster Manager](modulos/m10/capturas/cluster-resumen.png) |
+| *Las 20 GPO del dominio (m05)* | *Clúster CLU1 con file share witness (m10)* |
+| ![Zonas DNS con DNSSEC](modulos/m06/capturas/dns-zonas.png) | ![Silo de autenticación Tier 0](modulos/m13/capturas/silo-tier0.png) |
+| *Zonas DNS, una firmada con DNSSEC (m06)* | *Silo Tier 0 en modo enforce (m13)* |
+
+Cada módulo tiene sus **esquemas**, **capturas** y **salidas reales** en su README.
+
 ## Qué hay montado
 
 | Módulo | Qué se monta y se prueba | Estado |
@@ -102,6 +113,8 @@ Fallos que aparecieron al montar el lab de verdad. Cada uno está explicado en e
 - Una **instantánea** al acabar cada módulo (`fin-m01` … `fin-m14`) permite volver a cualquier punto.
 
 ### Reproducirlo
+
+La guía completa, con requisitos, ISOs, orden de los módulos, instantáneas y problemas típicos, está en **[docs/GUIA-MONTAJE.md](docs/GUIA-MONTAJE.md)**. Resumen:
 
 Necesitas un Linux con KVM, virtualización anidada (para Hyper-V), unos 32 GB de RAM para tener todo
 encendido y las ISO de evaluación gratuitas de Microsoft (Windows Server 2025 y Windows 11 Enterprise) y de

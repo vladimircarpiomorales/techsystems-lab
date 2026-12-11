@@ -38,6 +38,16 @@ Un guion, [`practica-m06.sh`](practica-m06.sh), con las fases `zonas`, `registro
 
 *Una zona, dos zone scopes: los clientes de la subred Puestos (CLI, 192.168.80.50) reciben la intranet de SRV2 (192.168.80.22) y los servidores la de SRV1 (192.168.80.21), según la directiva de nivel zona*
 
+## Capturas
+
+![DNS Manager: zonas integradas en AD, la zona GlobalNames y `tienda.internal` firmada con DNSSEC (DC1 como Key Master).](capturas/dns-zonas.png)
+
+*DNS Manager: zonas integradas en AD, la zona GlobalNames y `tienda.internal` firmada con DNSSEC (DC1 como Key Master).*
+
+![Registros de la zona `techsystems.internal`: los DC, el clúster CLU1, el rol FS-CLU1, MX, SPF y un CNAME.](capturas/dns-registros.png)
+
+*Registros de la zona `techsystems.internal`: los DC, el clúster CLU1, el rol FS-CLU1, MX, SPF y un CNAME.*
+
 ## Salidas reales
 
 DC2 tarda hasta 180 segundos (polling interval) en ver una zona nueva de DC1

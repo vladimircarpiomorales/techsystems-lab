@@ -40,6 +40,16 @@ Todo sale de un único guion: [`practica-m04.sh`](practica-m04.sh), con las fase
 
 *Ciclo de la migración de svc-informes a dmsa-informes: estado 0 creada, 1 en migración, 2 completada*
 
+## Capturas
+
+![Active Directory Users and Computers: la estructura de OUs de TechSystems por sede (Equipos, Grupos, Usuarios) con los usuarios de Madrid.](capturas/aduc-usuarios.png)
+
+*Active Directory Users and Computers: la estructura de OUs de TechSystems por sede (Equipos, Grupos, Usuarios) con los usuarios de Madrid.*
+
+![OU de cuentas de servicio: la gMSA `gmsa-web`, la dMSA `dmsa-informes` (nueva en Windows Server 2025) y las cuentas clásicas.](capturas/aduc-cuentas-servicio.png)
+
+*OU de cuentas de servicio: la gMSA `gmsa-web`, la dMSA `dmsa-informes` (nueva en Windows Server 2025) y las cuentas clásicas.*
+
 ## Salidas reales
 
 Los grupos por ámbito y categoría ([`salidas/12-crear-grupos.txt`](salidas/12-crear-grupos.txt)):

@@ -36,6 +36,16 @@ Un guion, [`practica-m10.sh`](practica-m10.sh), con las fases `discos`, `spaces`
 
 *Storage Spaces Direct: discos locales, un pool y una copia por nodo*
 
+## Capturas
+
+![Failover Cluster Manager: CLU1 con 2 nodos, 4 roles y el file share witness en `\\DC1\Testigo-CLU1`.](capturas/cluster-resumen.png)
+
+*Failover Cluster Manager: CLU1 con 2 nodos, 4 roles y el file share witness en `\\DC1\Testigo-CLU1`.*
+
+![Roles del clúster: el file server FS-CLU1 en SRV1 y la VM de alta disponibilidad VMHA01 en SRV2.](capturas/cluster-roles.png)
+
+*Roles del clúster: el file server FS-CLU1 en SRV1 y la VM de alta disponibilidad VMHA01 en SRV2.*
+
 ## Salidas reales
 
 Tres virtual disks con protección distinta sobre el mismo pool

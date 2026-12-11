@@ -42,6 +42,12 @@ aceptan `-Credential`.
 
 *Tres columnas: sin loopback solo se aplican las GPO de usuario de la OU del usuario; en Merge se aplican las de su OU y después las de la OU del equipo, que ganan; en Replace solo las de usuario de la OU del equipo*
 
+## Capturas
+
+![Group Policy Management: las 20 GPO del lab, una con filtro WMI («Solo clientes») y otras con la parte de usuario desactivada.](capturas/gpmc-gpos.png)
+
+*Group Policy Management: las 20 GPO del lab, una con filtro WMI («Solo clientes») y otras con la parte de usuario desactivada.*
+
 ## Salidas reales
 
 Versión de cada GPO en AD y en SYSVOL: tienen que coincidir

@@ -38,6 +38,12 @@ Un guion, [`practica-m09.sh`](practica-m09.sh), con las fases `host`, `switches`
 
 *Hyper-V Replica y live migration entre SRV2 y SRV1: qué viaja, por qué puerto y qué pierdes*
 
+## Capturas
+
+![Hyper-V Manager conectado a SRV2 (Hyper-V anidado): VMHA01 en marcha y marcada como Clustered.](capturas/hyperv-srv2.png)
+
+*Hyper-V Manager conectado a SRV2 (Hyper-V anidado): VMHA01 en marcha y marcada como Clustered.*
+
 ## Salidas reales
 
 SRV2 es una VM de KVM con Hyper-V dentro: nested activado en el host y CPU en passthrough

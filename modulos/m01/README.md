@@ -40,6 +40,12 @@ maneja desde el host Linux con PowerShell, sin abrir la consola de las VMs.
 
 *El lab de TechSystems: red 192.168.80.0/24, cinco VMs, gateway con NAT y el dominio techsystems.internal*
 
+## Capturas
+
+![Server Manager en DC1 con los roles AD DS, DHCP y DNS instalados (estado final del lab).](capturas/server-manager.png)
+
+*Server Manager en DC1 con los roles AD DS, DHCP y DNS instalados (estado final del lab).*
+
 ## Salidas reales
 
 DC1 recién clonado: Datacenter Evaluation, build 26100, aún sin dominio

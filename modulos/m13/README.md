@@ -40,6 +40,12 @@ Un guion, [`practica-m13.sh`](practica-m13.sh), con las fases `pwd`, `admins`, `
 
 *Silo Tier 0: adm-portega entra desde DC1, DC2 y SRV1 con FAST y es rechazado desde CLI con el evento 105*
 
+## Capturas
+
+![Authentication policy silo `Silo-Tier0` en modo enforce: `adm-portega` solo puede iniciar sesión en DC1, DC2 y SRV1.](capturas/silo-tier0.png)
+
+*Authentication policy silo `Silo-Tier0` en modo enforce: `adm-portega` solo puede iniciar sesión en DC1, DC2 y SRV1.*
+
 ## Salidas reales
 
 La política de contraseñas resultante de cada usuario ([`salidas/06-resultante.txt`](salidas/06-resultante.txt)):

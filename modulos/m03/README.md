@@ -39,6 +39,12 @@ la práctica.
 
 *El lab de DataCorp: dos forests con un forest trust bidireccional y un conditional forwarder en cada sentido*
 
+## Capturas
+
+![AD Sites and Services: DC1 en el site Madrid; DC2 y RODC1 en Valencia; cada subnet asociada a su site.](capturas/sites-subnets.png)
+
+*AD Sites and Services: DC1 en el site Madrid; DC2 y RODC1 en Valencia; cada subnet asociada a su site.*
+
 ## Salidas reales
 
 Madrid y Valencia con su subnet ([`salidas/05-subnets.txt`](salidas/05-subnets.txt)) y DC2 ya en Valencia
